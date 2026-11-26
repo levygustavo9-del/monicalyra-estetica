@@ -159,7 +159,7 @@
         {
             id: "tratamento-flacidez",
             name: "Tratamento contra flacidez",
-            image: "imagens/TRATAMENTO CONTRA FLACIDEZ.jpeg",
+            image: "imagens/TRATAMENTO CONTRA FLACIDEZ.png",
             alt: "Avaliação da firmeza e qualidade da pele do rosto",
             summary: "A abordagem depende da região, das características da pele e da causa.",
             details: {
