@@ -1,7 +1,13 @@
 (() => {
     const elements = document.querySelectorAll(".reveal");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (!elements.length) {
+        return;
+    }
+
+    if (prefersReducedMotion) {
+        elements.forEach((element) => element.classList.add("is-visible"));
         return;
     }
 
@@ -21,7 +27,18 @@
         });
     }, { threshold: 0.12 });
 
-    elements.forEach((element) => revealObserver.observe(element));
+    const heroReveal = document.querySelector(".hero .reveal");
+    const preloaderPending = document.documentElement.classList.contains("signature-preloader-pending");
+
+    elements.forEach((element) => {
+        if (preloaderPending && element === heroReveal) {
+            window.addEventListener("signature-preloader-finished", () => {
+                revealObserver.observe(element);
+            }, { once: true });
+            return;
+        }
+        revealObserver.observe(element);
+    });
 })();
 
 (() => {

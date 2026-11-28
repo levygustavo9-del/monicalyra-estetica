@@ -40,13 +40,19 @@ As fotografias ilustrativas são servidas pelo Unsplash e as fontes pelo Google 
 
 Não há compilação, instalação de pacotes, banco de dados ou servidor de aplicação necessários.
 
+### Preloader da página inicial
+
+O componente visual e o monitoramento ficam em `assets/css/preloader.css` e `assets/js/preloader.js`; a inicialização de sessão e o limite de segurança ficam no `<head>` de `index.html`. Ele observa a imagem principal da Hero (incluindo `srcset`, se usado), a logo, as imagens de fundo da Hero, fontes e folhas de estilo locais. Recursos secundários não são aguardados, e a exibição ocorre no máximo uma vez por sessão quando `sessionStorage` está disponível. O mesmo componente pode ser incluído em outra página sem dependências externas; sua inicialização só acontece onde o bloco e o bootstrap estão presentes.
+
 ## Funcionalidades
 
 - Navegação por âncoras e menu mobile acessível por teclado.
 - Carrossel de procedimentos que agrupa automaticamente os cards em páginas de cinco, com informações individuais em janelas acessíveis.
-- Animações discretas de entrada ao rolar a página, independentes da preferência de movimento do sistema.
+- Animações discretas de entrada ao rolar a página, respeitando a preferência de movimento reduzido do sistema; os efeitos cinematográficos de parallax permanecem ativos.
 - Seção editorial da jornada de atendimento com linha do tempo e etapas editáveis em `assets/js/procedure-journey.js`.
-- Mosaico editorial do espaço com transições sequenciais entre fotografia e palavras, independente da preferência de movimento do sistema; pausa fora da tela.
+- Mosaico editorial do espaço com transições sequenciais entre fotografia e palavras; pausa fora da tela.
+- Tratamentos, logo e ilustração usam versões WebP; os PNG originais foram preservados.
+- Preloader circular independente na página inicial, atento aos recursos essenciais, com preferência por movimento reduzido e limite de segurança.
 - Formulário com validação nativa de nome, e-mail e mensagem.
 - Ano do rodapé atualizado automaticamente.
 - Links de WhatsApp preparados para ativação após configurar o telefone.

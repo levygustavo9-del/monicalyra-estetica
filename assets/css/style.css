@@ -1813,6 +1813,10 @@ img {
 
 
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
     .site-header {
         transition: none;
     }
@@ -1827,6 +1831,16 @@ img {
     .faq-icon::before,
     .faq-icon::after,
     .faq-trigger {
+        transition: none;
+    }
+
+    .reveal {
+        transition: none;
+    }
+
+    .journey-marker,
+    .journey-marker::after,
+    .about-visual img {
         transition: none;
     }
 }

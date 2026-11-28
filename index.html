@@ -8,6 +8,42 @@
     <meta name="description"
         content="Mônica Lyra — Beauté & Esthétique. Uma proposta de cuidado estético com ciência, delicadeza e beleza natural.">
     <title>MÔNICA LYRA — BEAUTÉ &amp; ESTHÉTIQUE</title>
+    <script>
+        (() => {
+            const root = document.documentElement;
+            const reducedMotion = window.matchMedia
+                && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            if (reducedMotion) {
+                return;
+            }
+
+            try {
+                if (window.sessionStorage.getItem("monica-signature-preloader-seen")) {
+                    return;
+                }
+                window.sessionStorage.setItem("monica-signature-preloader-seen", "1");
+            } catch {
+                // Continue for this page view when session storage is unavailable.
+            }
+
+            window.__signaturePreloaderStartedAt = performance.now();
+            root.classList.add("signature-preloader-pending");
+            window.__signaturePreloaderFailSafe = window.setTimeout(() => {
+                if (!root.classList.contains("signature-preloader-pending")) {
+                    return;
+                }
+                root.classList.add("signature-preloader-exiting");
+                window.setTimeout(() => {
+                    if (!root.classList.contains("signature-preloader-pending")) {
+                        return;
+                    }
+                    root.classList.remove("signature-preloader-pending", "signature-preloader-exiting");
+                    window.dispatchEvent(new Event("signature-preloader-finished"));
+                }, 700);
+            }, 3000);
+        })();
+    </script>
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:title" content="MÔNICA LYRA — BEAUTÉ &amp; ESTHÉTIQUE">
@@ -28,6 +64,8 @@
     <link rel="stylesheet" href="assets/css/components.css">
     <link rel="stylesheet" href="assets/css/responsive.css?v=treatments-20261116-1">
     <link rel="stylesheet" href="assets/css/assistant-chat.css?v=assistant-20261118-7">
+    <link rel="stylesheet" href="assets/css/preloader.css?v=signature-20261128-1">
+    <script defer src="assets/js/preloader.js?v=signature-20261128-1"></script>
     <script defer src="assets/js/main.js"></script>
     <script defer src="assets/js/navigation.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
@@ -38,12 +76,22 @@
     <script defer src="assets/js/space-mosaic.js?v=space-mosaic-7"></script>
     <script defer src="assets/js/faq-accordion.js"></script>
     <script defer src="assets/js/location-hours.js?v=hours-status-1"></script>
-    <script defer src="assets/js/animations.js?v=hero-parallax-20261114-5"></script>
+    <script defer src="assets/js/animations.js?v=hero-preloader-sync-20261128-1"></script>
     <script defer src="assets/js/service-request.js"></script>
     <script defer src="assets/js/assistant-chat.js?v=assistant-20261118-6"></script>
 </head>
 
 <body data-service-area="estetica">
+    <div class="signature-preloader" data-signature-preloader aria-hidden="true">
+        <div class="signature-preloader__mark">
+            <img class="signature-preloader__logo" src="imagens/logo-monica-lyra.webp" alt="" width="1152"
+                height="768" decoding="async">
+            <svg class="signature-preloader__ring" viewBox="0 0 100 100" focusable="false">
+                <circle class="signature-preloader__track" cx="50" cy="50" r="45"></circle>
+                <circle class="signature-preloader__progress" cx="50" cy="50" r="45"></circle>
+            </svg>
+        </div>
+    </div>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="site-header">
         <div class="wrap header-inner">
@@ -62,8 +110,8 @@
            
             </nav>
             <a class="brand" href="#inicio" aria-label="MÔNICA LYRA — BEAUTÉ & ESTHÉTIQUE, início">
-                <img class="brand-logo" src="imagens/logo-monica-lyra.png"
-                    alt="Logo Mônica Lyra Beauté" decoding="async">
+                <img class="brand-logo" src="imagens/logo-monica-lyra.webp"
+                    alt="Logo Mônica Lyra Beauté" width="1152" height="768" decoding="async">
             </a>
             <div class="header-action">
                 <a class="button button--outline" href="#contato" data-whatsapp-link>
@@ -81,7 +129,8 @@
     <main id="conteudo">
         <section class="hero" id="inicio" aria-labelledby="hero-title">
             <div class="hero-photo" aria-hidden="true">
-                <img src="imagens/monica-hero.webp" alt="" fetchpriority="high" decoding="async">
+                <img src="imagens/monica-hero.webp" alt="" width="1672" height="941" fetchpriority="high"
+                    decoding="async">
             </div>
             <div class="wrap hero-inner">
                 <div class="hero-content reveal">
@@ -306,32 +355,32 @@
                 <div class="space-mosaic" aria-describedby="space-mosaic-description">
                     <figure class="space-tile" data-space-tile>
                         <img src="imagens/conforto.jpg" alt="Recepção da clínica com poltronas em tons naturais"
-                            loading="eager" decoding="async">
+                            loading="lazy" decoding="async">
                         <figcaption class="space-tile-word" aria-hidden="true">CONFORTO</figcaption>
                     </figure>
                     <figure class="space-tile" data-space-tile>
                         <img src="imagens/tecnologia .jpeg" alt="Sala de atendimento equipada para procedimentos estéticos"
-                            loading="eager" decoding="async">
+                            loading="lazy" decoding="async">
                         <figcaption class="space-tile-word" aria-hidden="true">TECNOLOGIA</figcaption>
                     </figure>
                     <figure class="space-tile" data-space-tile>
                         <img src="imagens/acolhimento.jpeg" alt="Sala de espera com poltronas confortáveis"
-                            loading="eager" decoding="async">
+                            loading="lazy" decoding="async">
                         <figcaption class="space-tile-word" aria-hidden="true">ACOLHIMENTO</figcaption>
                     </figure>
                     <figure class="space-tile" data-space-tile>
                         <img src="imagens/privacidade.jpg" alt="Ambiente reservado para atendimento estético"
-                            loading="eager" decoding="async">
+                            loading="lazy" decoding="async">
                         <figcaption class="space-tile-word" aria-hidden="true">PRIVACIDADE</figcaption>
                     </figure>
                     <figure class="space-tile" data-space-tile>
                         <img src="imagens/cuidado.jpeg" alt="Sala de espera com decoração em madeira e assentos"
-                            loading="eager" decoding="async">
+                            loading="lazy" decoding="async">
                         <figcaption class="space-tile-word" aria-hidden="true">CUIDADO</figcaption>
                     </figure>
                     <figure class="space-tile" data-space-tile>
                         <img src="imagens/sofisticação.jpg" alt="Recepção de clínica com decoração elegante"
-                            loading="eager" decoding="async">
+                            loading="lazy" decoding="async">
                         <figcaption class="space-tile-word" aria-hidden="true">SOFISTICAÇÃO</figcaption>
                     </figure>
                 </div>
@@ -352,8 +401,9 @@
                         </div>
                         <p class="copy">Cada jornada é única. Aqui, você encontra respostas para algumas das dúvidas mais comuns.</p>
                     </div>
-                    <img class="faq-illustration" src="imagens/faq-mulher-lupa.png"
-                        alt="Ilustração de uma mulher elegante segurando uma lupa">
+                    <img class="faq-illustration" src="imagens/faq-mulher-lupa.webp"
+                        alt="Ilustração de uma mulher elegante segurando uma lupa" width="1152" height="768"
+                        loading="lazy" decoding="async">
                     <div class="faq-contact">
                         <a class="faq-contact-link"
                             href="#contato">
@@ -653,8 +703,8 @@
             <div class="footer-top">
                 <div>
                     <a class="brand" href="#inicio" aria-label="MÔNICA LYRA — BEAUTÉ & ESTHÉTIQUE, início">
-                        <img class="brand-logo" src="imagens/logo-monica-lyra.png"
-                            alt="Logo Mônica Lyra Beauté" loading="lazy" decoding="async">
+                        <img class="brand-logo" src="imagens/logo-monica-lyra.webp"
+                            alt="Logo Mônica Lyra Beauté" width="1152" height="768" loading="lazy" decoding="async">
                     </a>
                     <p class="footer-brand-copy">Uma proposta de estética regenerativa guiada por ciência, cuidado e
                         beleza natural.</p>
@@ -662,7 +712,7 @@
                 <div class="footer-column">
                     <h3>Navegue</h3>
                     <nav class="footer-nav" aria-label="Navegação do rodapé">
-                        <a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#tratamentos">Tratamentos</a><a
+                        <a href="#inicio">Início</a><a href="pages/sobre.html">Sobre</a><a href="#tratamentos">Tratamentos</a><a
                             href="#diferenciais">Diferenciais</a>
                     </nav>
                 </div>

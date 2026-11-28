@@ -3,7 +3,7 @@
         {
             id: "bioestimuladores",
             name: "Bioestimulador de colágeno",
-            image: "imagens/BIOESTIMULADORDECOLAGENO_clean.png",
+            image: "imagens/BIOESTIMULADORDECOLAGENO_clean.webp",
             alt: "Rosto feminino em tratamento estético facial",
             summary: "Uma abordagem para conversar sobre firmeza e qualidade da pele.",
             details: {
@@ -16,7 +16,7 @@
         {
             id: "hidragloss",
             name: "Hidragloss",
-            image: "imagens/hidragloss.png",
+            image: "imagens/hidragloss.webp",
             alt: "Cuidado estético de hidratação dos lábios",
             summary: "Cuidado labial planejado conforme a técnica e o protocolo propostos.",
             details: {
@@ -29,7 +29,7 @@
         {
             id: "tratamento-capilar",
             name: "Tratamento capilar (PRP)",
-            image: "imagens/TRATAMENTO CAPILAR ANTI-IDADE, QUEDA E PÓS OPERATORIO(PRP).png",
+            image: "imagens/TRATAMENTO CAPILAR ANTI-IDADE, QUEDA E PÓS OPERATORIO(PRP).webp",
             alt: "Aplicação profissional durante cuidado terapêutico do couro cabeludo",
             summary: "Cuidado do couro cabeludo com investigação da causa e avaliação individual.",
             details: {
@@ -42,7 +42,7 @@
         {
             id: "enzimas-metabolicas",
             name: "Enzimas de ativação metabólica",
-            image: "./imagens/ENZIMASDEATIVADORMETABOLICO_clean_1080.png",
+            image: "./imagens/ENZIMASDEATIVADORMETABOLICO_clean_1080.webp",
             alt: "Avaliação estética da região abdominal",
             summary: "Entenda a composição e a finalidade antes de considerar qualquer protocolo.",
             details: {
@@ -55,7 +55,7 @@
         {
             id: "skinbooster",
             name: "Skinbooster",
-            image: "imagens/SKINBOOSTER.png",
+            image: "imagens/SKINBOOSTER.webp",
             alt: "Aplicação estética facial com foco na qualidade da pele",
             summary: "Uma abordagem de hidratação e qualidade da pele, sem foco em mudar traços.",
             details: {
@@ -68,7 +68,7 @@
         {
             id: "preenchimento-facial",
             name: "Preenchimento facial",
-            image: "imagens/preenchimento facial.png",
+            image: "imagens/preenchimento facial.webp",
             alt: "Procedimento de preenchimento estético na região dos lábios",
             summary: "Planejamento cuidadoso de volume e contorno, respeitando a anatomia.",
             details: {
@@ -81,7 +81,7 @@
         {
             id: "prp",
             name: "PRP – Plasma Rico em Plaquetas",
-            image: "imagens/PRP - PLASMA RICO ENM PLAQUETAS.png",
+            image: "imagens/PRP - PLASMA RICO ENM PLAQUETAS.webp",
             alt: "Atendimento estético facial relacionado ao plasma rico em plaquetas",
             summary: "Uma opção que utiliza material preparado do próprio sangue, após avaliação.",
             details: {
@@ -94,7 +94,7 @@
         {
             id: "peelings",
             name: "Peelings",
-            image: "imagens/peeling.png",
+            image: "imagens/peeling.webp",
             alt: "Tratamento profissional de renovação da pele",
             summary: "Renovação cutânea escolhida conforme o tipo e o momento da pele.",
             details: {
@@ -107,7 +107,7 @@
         {
             id: "nutraceuticos",
             name: "Nutracêuticos",
-            image: "imagens/nutraceuticos.png",
+            image: "imagens/nutraceuticos.webp",
             alt: "Suplementos apresentados em contexto de cuidado e bem-estar",
             summary: "Suplementação só faz sentido quando avaliada em contexto de saúde e rotina.",
             details: {
@@ -120,7 +120,7 @@
         {
             id: "emagrecimento-intradermoterapia",
             name: "Emagrecimento – Intradermoterapia",
-            image: "imagens/EMGRACIMENTO-INTRADERMOTERAPIA_final_1080.png",
+            image: "imagens/EMGRACIMENTO-INTRADERMOTERAPIA_final_1080.webp",
             alt: "Procedimento corporal realizado por profissional em região localizada",
             summary: "Esclareça substâncias, limites e riscos; não é uma solução garantida para emagrecer.",
             details: {
@@ -133,7 +133,7 @@
         {
             id: "toxina-botulinica",
             name: "Toxina botulínica",
-            image: "imagens/TOXINA BUTOLINICA.png",
+            image: "imagens/TOXINA BUTOLINICA.webp",
             alt: "Aplicação estética facial planejada por profissional habilitado",
             summary: "A indicação e a aplicação dependem da avaliação dos músculos e da expressão.",
             details: {
@@ -146,7 +146,7 @@
         {
             id: "harmonizacao-corporal",
             name: "Harmonização corporal",
-            image: "imagens/harmonizacao corpotal clean.png",
+            image: "imagens/harmonizacao corpotal clean.webp",
             alt: "Avaliação estética profissional de uma região corporal",
             summary: "Um plano corporal precisa especificar cada procedimento e seus limites.",
             details: {
@@ -159,7 +159,7 @@
         {
             id: "tratamento-flacidez",
             name: "Tratamento contra flacidez",
-            image: "imagens/TRATAMENTO CONTRA FLACIDEZ.png",
+            image: "imagens/TRATAMENTO CONTRA FLACIDEZ.webp",
             alt: "Avaliação da firmeza e qualidade da pele do rosto",
             summary: "A abordagem depende da região, das características da pele e da causa.",
             details: {
@@ -172,7 +172,7 @@
         {
             id: "fios-pdo",
             name: "Fios de PDO para sustentação",
-            image: "imagens/FIOSDEPDOPARASUSTENTACAO_clean.png",
+            image: "imagens/FIOSDEPDOPARASUSTENTACAO_clean.webp",
             alt: "Representação estética de sustentação facial com fios",
             summary: "Fios absorvíveis podem ser considerados apenas após avaliar indicação e limites.",
             details: {
