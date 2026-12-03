@@ -1829,6 +1829,12 @@ img {
     .faq-trigger {
         transition: none;
     }
+
+    .journey-marker,
+    .journey-marker::after,
+    .about-visual img {
+        transition: none;
+    }
 }
 
 
@@ -2596,19 +2602,49 @@ img {
 
 
 .reveal {
+    --reveal-x: 0px;
+    --reveal-y: 20px;
+    --reveal-scale: 1;
     opacity: 1;
     transform: none;
-    transition: opacity .95s var(--ease-smooth), transform .95s var(--ease-smooth);
+    transition: opacity .8s var(--ease-smooth), transform .8s var(--ease-smooth);
 }
 
 .motion-ready .reveal {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translate3d(var(--reveal-x), var(--reveal-y), 0) scale(var(--reveal-scale));
 }
 
 .reveal.is-visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.reveal--up {
+    --reveal-y: 20px;
+}
+
+.reveal--fade {
+    --reveal-y: 0px;
+}
+
+.reveal--down {
+    --reveal-y: -24px;
+}
+
+.reveal--left {
+    --reveal-x: 24px;
+    --reveal-y: 0px;
+}
+
+.reveal--right {
+    --reveal-x: -24px;
+    --reveal-y: 0px;
+}
+
+.reveal--zoom {
+    --reveal-y: 8px;
+    --reveal-scale: .94;
 }
 
 

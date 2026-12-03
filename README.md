@@ -40,13 +40,22 @@ As fotografias ilustrativas são servidas pelo Unsplash e as fontes pelo Google 
 
 Não há compilação, instalação de pacotes, banco de dados ou servidor de aplicação necessários.
 
+### Transição cinematográfica entre marcas
+
+As páginas compartilham o overlay em `assets/css/preloader.css` e o controlador `assets/js/brand-transition.js`. O bootstrap síncrono `assets/js/brand-transition-bootstrap.js` define o estado e a marca de destino no `<head>`, antes da primeira pintura. A navegação progride pelos estados `idle`, `covering`, `covered`, `navigating`, `loading`, `revealing` e `complete`; a cortina cobre a página antes da navegação e se recolhe para revelar a Hero de destino.
+
+O controlador aguarda a imagem principal e a logo (incluindo decodificação quando suportada), fontes e folhas de estilo críticas. O anel reflete apenas recursos confirmados; erros são informados e um limite de segurança evita bloqueio indefinido. `sessionStorage` preserva a continuidade visual entre documentos, com parâmetros temporários na URL como fallback quando o armazenamento não estiver disponível. A transição respeita movimento reduzido, foco, teclado, links modificados, navegação pelo histórico e restauração via bfcache. A tela de entrada de primeiro acesso é exibida no máximo uma vez por marca e por sessão.
+
 ## Funcionalidades
 
 - Navegação por âncoras e menu mobile acessível por teclado.
+- Alternância entre Esthétique e Beauté com transição cinematográfica e tela de entrada identificada para cada marca.
 - Carrossel de procedimentos que agrupa automaticamente os cards em páginas de cinco, com informações individuais em janelas acessíveis.
-- Animações discretas de entrada ao rolar a página, independentes da preferência de movimento do sistema.
+- Animações discretas de entrada ao rolar a página, respeitando a preferência de movimento reduzido do sistema; os efeitos cinematográficos de parallax permanecem ativos.
 - Seção editorial da jornada de atendimento com linha do tempo e etapas editáveis em `assets/js/procedure-journey.js`.
-- Mosaico editorial do espaço com transições sequenciais entre fotografia e palavras, independente da preferência de movimento do sistema; pausa fora da tela.
+- Mosaico editorial do espaço com transições sequenciais entre fotografia e palavras; pausa fora da tela.
+- Tratamentos, logo e ilustração usam versões WebP; os PNG originais foram preservados.
+- Transição compartilhada entre Esthétique e Beauté, com cortina cinematográfica, monitoramento de recursos críticos e revelação coordenada das Hero Sections.
 - Formulário com validação nativa de nome, e-mail e mensagem.
 - Ano do rodapé atualizado automaticamente.
 - Links de WhatsApp preparados para ativação após configurar o telefone.

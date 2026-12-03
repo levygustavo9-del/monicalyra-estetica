@@ -17,13 +17,13 @@
         content="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=85">
     <meta property="og:image:alt" content="Imagem ilustrativa de um cuidado facial em ambiente de estética">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Italianno&family=Manrope:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=about-credentials-circles-20261110-2">
+    <link rel="stylesheet" href="/assets/css/style.css?v=scroll-effects-20261203-1">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/responsive.css">
     <link rel="stylesheet" href="../assets/css/assistant-chat.css?v=assistant-20261118-7">
@@ -31,15 +31,13 @@
     <script defer src="/assets/js/navigation.js"></script>
     <script defer src="/assets/js/about-carousel.js"></script>
     <script defer src="/assets/js/about-accordion.js"></script>
-    <script defer src="/assets/js/animations.js"></script>
+    <script defer src="/assets/js/animations.js?v=hero-parallax-20261203-1"></script>
     <script defer src="/assets/js/forms.js"></script>
     <script defer src="../assets/js/treatments.js"></script>
     <script defer src="../assets/js/assistant-chat.js?v=assistant-20261118-6"></script>
 </head>
 
 <body data-service-area="estetica">
-
-    <body>
         <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
         <header class="site-header">
             <div class="wrap header-inner">
@@ -56,9 +54,9 @@
                     <a href="/#diferenciais">Diferenciais</a>
                     <a href="/#contato">Contato</a>
                 </nav>
-                <a class="brand" href="#inicio" aria-label="MÔNICA LYRA — BEAUTÉ & ESTHÉTIQUE, início">
-                    <img class="brand-logo" src="../imagens/logo-monica-lyra.png" alt="Logo Mônica Lyra Beauté"
-                        decoding="async">
+                <a class="brand" href="/index.html#inicio" aria-label="MÔNICA LYRA — BEAUTÉ & ESTHÉTIQUE, início">
+                    <img class="brand-logo" src="../imagens/logo-monica-lyra.webp" alt="Logo Mônica Lyra Beauté"
+                        width="1152" height="768" decoding="async">
                 </a>
                 <div class="header-action">
                     <a class="button button--outline" href="#contato" data-whatsapp-link>
@@ -74,17 +72,19 @@
             </div>
         </header>
 
+        <main id="conteudo">
         <section class="about" id="sobre" aria-labelledby="about-title">
             <div class="wrap about-grid">
-                <div class="about-visual reveal">
+                <div class="about-visual reveal reveal--left">
                     <div class="about-slideshow" data-about-carousel role="group"
                         aria-label="Fotografias de Mônica Lyra" aria-roledescription="apresentação de slides">
                         <img class="about-slide is-active" src="/imagens/monica3.jpeg"
-                            alt="Mônica Lyra em retrato profissional" loading="eager" decoding="async">
+                            alt="Mônica Lyra em retrato profissional" width="960" height="1280" loading="eager"
+                            decoding="async">
                         <img class="about-slide" src="/imagens/monica1.jpeg" alt="Mônica Lyra em retrato elegante"
-                            loading="eager" decoding="async" aria-hidden="true">
+                            width="960" height="1280" loading="eager" decoding="async" aria-hidden="true">
                         <img class="about-slide" src="/imagens/monica2.jpeg" alt="Retrato próximo de Mônica Lyra"
-                            loading="eager" decoding="async" aria-hidden="true">
+                            width="960" height="1280" loading="eager" decoding="async" aria-hidden="true">
                     </div>
                     <div class="about-stamp" aria-label="Cuidado individualizado e acolhedor">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"
@@ -95,10 +95,10 @@
                         <span>Cuidado que valoriza sua essência</span>
                     </div>
                 </div>
-                <div class="about-copy reveal reveal-delay-1">
+                <div class="about-copy reveal reveal--down reveal-delay-1">
                     <span class="eyebrow">Sobre a Mônica</span>
-                    <h2 class="display" id="about-title">Uma trajetória entre a beleza, a ciência e o <em>cuidado.</em>
-                    </h2>
+                    <h1 class="display" id="about-title">Uma trajetória entre a beleza, a ciência e o <em>cuidado.</em>
+                    </h1>
                     <p class="copy">Biomédica, maquiadora e beauty artist, Mônica atua nas áreas de estética facial,
                         corporal e capilar, maquiagem e penteados. Sua proposta reúne naturalidade, cuidado
                         individualizado e inovação regenerativa.</p>
@@ -263,14 +263,15 @@
                 </div>
             </div>
         </section>
+        </main>
 
         <footer class="site-footer">
             <div class="wrap">
                 <div class="footer-top">
                     <div>
-                        <a class="brand" href="#inicio" aria-label="MÔNICA LYRA — BEAUTÉ & ESTHÉTIQUE, início">
-                            <img class="brand-logo" src="../imagens/logo-monica-lyra.png" alt="Logo Mônica Lyra Beauté"
-                                loading="lazy" decoding="async">
+                        <a class="brand" href="/index.html#inicio" aria-label="MÔNICA LYRA — BEAUTÉ & ESTHÉTIQUE, início">
+                            <img class="brand-logo" src="../imagens/logo-monica-lyra.webp" alt="Logo Mônica Lyra Beauté"
+                                width="1152" height="768" loading="lazy" decoding="async">
                         </a>
                         <p class="footer-brand-copy">Uma proposta de estética regenerativa guiada por ciência, cuidado e
                             beleza natural.</p>
@@ -278,8 +279,8 @@
                     <div class="footer-column">
                         <h3>Navegue</h3>
                         <nav class="footer-nav" aria-label="Navegação do rodapé">
-                            <a href="#inicio">Início</a><a href="#sobre">Sobre</a><a
-                                href="#tratamentos">Tratamentos</a><a href="#diferenciais">Diferenciais</a>
+                            <a href="/index.html#inicio">Início</a><a href="#sobre">Sobre</a><a
+                                href="/index.html#tratamentos">Tratamentos</a><a href="/index.html#diferenciais">Diferenciais</a>
                         </nav>
                     </div>
                     <div class="footer-column">
@@ -295,8 +296,8 @@
                     </div>
                     <div class="footer-column">
                         <h3>Informações legais</h3>
-                        <a href="pages/politica-de-privacidade.html">Política de Privacidade</a>
-                        <a href="pages/termos-de-uso.html">Termos de Uso</a>
+                        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+                        <a href="termos-de-uso.html">Termos de Uso</a>
                     </div>
                 </div>
                 <div class="footer-bottom">

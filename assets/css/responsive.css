@@ -16,6 +16,20 @@
                 font-size: 8px;
             }
 
+            .header-action {
+                gap: 8px;
+            }
+
+            .site-experience-switch {
+                padding: 3px;
+                font-size: 7px;
+            }
+
+            .site-experience-switch a,
+            .site-experience-switch span {
+                padding: 6px 7px;
+            }
+
             .treatment-card {
                 min-height: 360px;
             }
@@ -82,8 +96,8 @@
 
             .header-inner {
                 min-height: 78px;
-                grid-template-columns: 44px 1fr 44px;
-                gap: 10px;
+                grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+                gap: 8px;
             }
 
             .menu-toggle {
@@ -105,26 +119,16 @@
             .header-action {
                 grid-column: 3;
                 grid-row: 1;
+                min-width: 0;
+                justify-self: end;
+            }
+
+            .site-experience-switch--desktop {
+                display: none;
             }
 
             .header-action .button {
-                width: 42px;
-                height: 42px;
-                min-height: 42px;
-                flex: 0 0 42px;
-                justify-content: center;
-                gap: 0;
-                padding: 0;
-                overflow: hidden;
-                font-size: 0;
-                line-height: 0;
-            }
-
-            .header-action .button svg {
-                display: block;
-                width: 17px;
-                height: 17px;
-                flex: 0 0 17px;
+                display: none;
             }
 
             .desktop-nav {
@@ -158,6 +162,43 @@
 
             .desktop-nav > a::after {
                 display: none;
+            }
+
+            .site-experience-switch--mobile {
+                display: flex;
+                align-items: center;
+                justify-self: end;
+                margin: 0;
+                padding: 2px;
+            }
+
+            .site-experience-switch--mobile a {
+                display: inline-flex;
+                min-height: 36px;
+                align-items: center;
+                gap: 4px;
+                padding: 0 7px;
+                font-size: 8px;
+                letter-spacing: .035em;
+                text-transform: none;
+                white-space: nowrap;
+            }
+
+            .site-experience-switch--mobile a span {
+                padding: 0;
+                font-size: 11px;
+                line-height: 1;
+            }
+
+            .site-experience-switch--mobile a:focus-visible {
+                outline: 2px solid currentColor;
+                outline-offset: 3px;
+            }
+
+            .reveal--left,
+            .reveal--right {
+                --reveal-x: 0px;
+                --reveal-y: 16px;
             }
 
             .hero,
@@ -632,6 +673,36 @@
             }
         }
 
+        @media (min-width: 761px) and (max-width: 850px) {
+                    .header-inner {
+                        gap: 10px;
+                    }
+
+                    .desktop-nav {
+                        gap: 12px;
+                    }
+
+                    .header-action .button {
+                        width: 42px;
+                        height: 42px;
+                        min-height: 42px;
+                        flex: 0 0 42px;
+                        justify-content: center;
+                        gap: 0;
+                        padding: 0;
+                        overflow: hidden;
+                        font-size: 0;
+                        line-height: 0;
+                    }
+
+                    .header-action .button svg {
+                        display: block;
+                        width: 17px;
+                        height: 17px;
+                        flex: 0 0 17px;
+                    }
+                }
+
         @media (max-width: 390px) {
             .wrap {
                 width: calc(100% - 32px);
@@ -665,6 +736,23 @@
 
             .treatment-content h3 {
                 font-size: 20px;
+            }
+        }
+
+        @media (max-width: 340px) {
+            .site-experience-switch--mobile {
+                padding: 1px;
+            }
+
+            .site-experience-switch--mobile a {
+                gap: 2px;
+                padding-inline: 4px;
+                font-size: 7px;
+                letter-spacing: .015em;
+            }
+
+            .site-experience-switch--mobile a span {
+                font-size: 10px;
             }
         }
 
