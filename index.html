@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-brand="esthetique" data-brand-transition-state="idle">
 
 <head>
     <meta charset="utf-8">
@@ -8,42 +8,7 @@
     <meta name="description"
         content="Mônica Lyra — Beauté & Esthétique. Uma proposta de cuidado estético com ciência, delicadeza e beleza natural.">
     <title>MÔNICA LYRA — BEAUTÉ &amp; ESTHÉTIQUE</title>
-    <script>
-        (() => {
-            const root = document.documentElement;
-            const reducedMotion = window.matchMedia
-                && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-            if (reducedMotion) {
-                return;
-            }
-
-            try {
-                if (window.sessionStorage.getItem("monica-signature-preloader-seen")) {
-                    return;
-                }
-                window.sessionStorage.setItem("monica-signature-preloader-seen", "1");
-            } catch {
-                // Continue for this page view when session storage is unavailable.
-            }
-
-            window.__signaturePreloaderStartedAt = performance.now();
-            root.classList.add("signature-preloader-pending");
-            window.__signaturePreloaderFailSafe = window.setTimeout(() => {
-                if (!root.classList.contains("signature-preloader-pending")) {
-                    return;
-                }
-                root.classList.add("signature-preloader-exiting");
-                window.setTimeout(() => {
-                    if (!root.classList.contains("signature-preloader-pending")) {
-                        return;
-                    }
-                    root.classList.remove("signature-preloader-pending", "signature-preloader-exiting");
-                    window.dispatchEvent(new Event("signature-preloader-finished"));
-                }, 700);
-            }, 3000);
-        })();
-    </script>
+    <script src="assets/js/brand-transition-bootstrap.js?v=cinematic-transition-1"></script>
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:title" content="MÔNICA LYRA — BEAUTÉ &amp; ESTHÉTIQUE">
@@ -59,15 +24,20 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Italianno&family=Manrope:wght@400;500;600;700&display=swap"
         rel="stylesheet">
+    <link rel="preload" as="image" href="imagens/logo-monica-lyra.webp" fetchpriority="high">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
-    <link rel="stylesheet" href="assets/css/style.css?v=treatments-20261116-1">
-    <link rel="stylesheet" href="assets/css/components.css">
-    <link rel="stylesheet" href="assets/css/responsive.css?v=treatments-20261116-1">
+    <link rel="stylesheet" href="assets/css/style.css?v=scroll-effects-20261203-1"
+        data-transition-critical>
+    <link rel="stylesheet" href="assets/css/components.css?v=brand-switch-20261129-1"
+        data-transition-critical>
+    <link rel="stylesheet" href="assets/css/responsive.css?v=mobile-reveal-20261203-1"
+        data-transition-critical>
     <link rel="stylesheet" href="assets/css/assistant-chat.css?v=assistant-20261118-7">
-    <link rel="stylesheet" href="assets/css/preloader.css?v=signature-20261128-1">
-    <script defer src="assets/js/preloader.js?v=signature-20261128-1"></script>
+    <link rel="stylesheet" href="assets/css/preloader.css?v=brand-effects-1"
+        data-transition-critical>
     <script defer src="assets/js/main.js"></script>
     <script defer src="assets/js/navigation.js"></script>
+    <script defer src="assets/js/brand-transition.js?v=brand-effects-1"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
     <script defer src="assets/js/treatments.js"></script>
     <script defer src="assets/js/treatments-carousel.js"></script>
@@ -76,20 +46,38 @@
     <script defer src="assets/js/space-mosaic.js?v=space-mosaic-7"></script>
     <script defer src="assets/js/faq-accordion.js"></script>
     <script defer src="assets/js/location-hours.js?v=hours-status-1"></script>
-    <script defer src="assets/js/animations.js?v=hero-preloader-sync-20261128-1"></script>
+    <script defer src="assets/js/animations.js?v=scroll-effects-20261203-7"></script>
     <script defer src="assets/js/service-request.js"></script>
     <script defer src="assets/js/assistant-chat.js?v=assistant-20261118-6"></script>
 </head>
 
 <body data-service-area="estetica">
-    <div class="signature-preloader" data-signature-preloader aria-hidden="true">
-        <div class="signature-preloader__mark">
-            <img class="signature-preloader__logo" src="imagens/logo-monica-lyra.webp" alt="" width="1152"
-                height="768" decoding="async">
-            <svg class="signature-preloader__ring" viewBox="0 0 100 100" focusable="false">
-                <circle class="signature-preloader__track" cx="50" cy="50" r="45"></circle>
-                <circle class="signature-preloader__progress" cx="50" cy="50" r="45"></circle>
-            </svg>
+    <div class="brand-transition-overlay" data-brand-transition-overlay role="dialog" aria-modal="true"
+        aria-labelledby="brand-transition-name" aria-describedby="brand-transition-status" tabindex="-1"
+        aria-hidden="true">
+        <div class="brand-transition__composition">
+            <div class="brand-transition__mark">
+                <svg class="brand-transition__rings" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                    <circle class="brand-transition__track" cx="100" cy="100" r="90"></circle>
+                    <circle class="brand-transition__inner-ring" cx="100" cy="100" r="78"></circle>
+                    <circle class="brand-transition__progress" data-transition-progress cx="100" cy="100" r="90"
+                        transform="rotate(-90 100 100)"></circle>
+                    <g class="brand-transition__orbit">
+                        <circle class="brand-transition__orbit-dot" cx="100" cy="10" r="2"></circle>
+                    </g>
+                </svg>
+                <img class="brand-transition__logo" data-transition-logo src="imagens/logo-monica-lyra.webp"
+                    alt="" width="1152" height="768" decoding="async" fetchpriority="high">
+            </div>
+            <p class="brand-transition__name" id="brand-transition-name">
+                <span class="brand-transition__name-brand">MONICA LYRA</span>
+                <span class="brand-transition__name-destination" data-transition-brand-name>ESTHÉTIQUE</span>
+            </p>
+            <p class="brand-transition__status" id="brand-transition-status">
+                PREPARANDO SUA EXPERIÊNCIA
+            </p>
+            <p class="brand-transition__announcement" data-transition-announcement role="status" aria-live="polite"
+                aria-atomic="true"></p>
         </div>
     </div>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -107,13 +95,24 @@
                 <a href="#tratamentos">Tratamentos</a>
                 <a href="#depoimentos">Depoimentos</a>
                 <a href="#diferenciais">Diferenciais</a>
-           
             </nav>
             <a class="brand" href="#inicio" aria-label="MÔNICA LYRA — BEAUTÉ & ESTHÉTIQUE, início">
                 <img class="brand-logo" src="imagens/logo-monica-lyra.webp"
                     alt="Logo Mônica Lyra Beauté" width="1152" height="768" decoding="async">
             </a>
             <div class="header-action">
+                <div class="site-experience-switch site-experience-switch--desktop" role="group"
+                    aria-label="Trocar entre Esthétique e Beauté">
+                    <span aria-current="page">Esthétique</span>
+                    <a href="beaute/" data-brand-transition="beaute"
+                        aria-label="Acessar Mônica Lyra Beauté">Beauté</a>
+                </div>
+                <div class="site-experience-switch site-experience-switch--mobile" role="group"
+                    aria-label="Trocar de marca">
+                    <a href="beaute/" data-brand-transition="beaute" aria-label="Ir para Beauté">
+                        Ir para Beauté<span aria-hidden="true">→</span>
+                    </a>
+                </div>
                 <a class="button button--outline" href="#contato" data-whatsapp-link>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                         <path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.1-3.4A8.4 8.4 0 1 1 20 11.5Z" />
@@ -129,11 +128,12 @@
     <main id="conteudo">
         <section class="hero" id="inicio" aria-labelledby="hero-title">
             <div class="hero-photo" aria-hidden="true">
-                <img src="imagens/monica-hero.webp" alt="" width="1672" height="941" fetchpriority="high"
+                <img src="imagens/monica-hero.webp" data-transition-critical-image alt="" width="1672" height="941"
+                    fetchpriority="high"
                     decoding="async">
             </div>
             <div class="wrap hero-inner">
-                <div class="hero-content reveal">
+                <div class="hero-content reveal reveal--up">
                     <span class="eyebrow">Estética regenerativa</span>
                     <h1 class="hero-title" id="hero-title">Embelezar é a minha <em>arte</em>.</h1>
                     <p class="hero-copy">Ciência, cuidado e delicadeza em uma jornada de beleza que respeita a sua
@@ -174,7 +174,7 @@
 
         <section class="section" id="tratamentos" aria-labelledby="treatments-title">
             <div class="wrap">
-                <div class="section-heading reveal">
+                <div class="section-heading reveal reveal--down">
                     <div>
                         <span class="eyebrow">Cuidado sob medida</span>
                         <h2 class="display" id="treatments-title">Tratamentos para a sua <em>beleza natural.</em></h2>
@@ -233,12 +233,12 @@
 
         <section class="differentials" id="diferenciais" aria-labelledby="differentials-title">
             <div class="wrap">
-                <div class="reveal">
+                <div class="reveal reveal--fade">
                     <span class="eyebrow">O que nos guia</span>
                     <h2 class="display" id="differentials-title">Cuidado em cada <em>detalhe.</em></h2>
                 </div>
                 <div class="differential-grid">
-                    <article class="differential-item reveal">
+                    <article class="differential-item reveal reveal--up">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                             <path d="M12 21s8-4 8-11V5l-8-3-8 3v5c0 7 8 11 8 11Z" />
                             <path d="m9 12 2 2 4-4" />
@@ -246,7 +246,7 @@
                         <h3>Segurança</h3>
                         <p>Informação clara e atenção responsável em todas as etapas.</p>
                     </article>
-                    <article class="differential-item reveal reveal-delay-1">
+                    <article class="differential-item reveal reveal--up reveal-delay-1">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                             <path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z" />
                             <path d="M8.5 12h7" />
@@ -254,7 +254,7 @@
                         <h3>Beleza natural</h3>
                         <p>Uma proposta que celebra a individualidade sem apagar quem você é.</p>
                     </article>
-                    <article class="differential-item reveal reveal-delay-2">
+                    <article class="differential-item reveal reveal--up reveal-delay-2">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                             <path
                                 d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" />
@@ -263,7 +263,7 @@
                         <h3>Tecnologia</h3>
                         <p>Conhecimento e recursos atuais aplicados com critério e avaliação.</p>
                     </article>
-                    <article class="differential-item reveal reveal-delay-3">
+                    <article class="differential-item reveal reveal--up reveal-delay-3">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                             <path d="M12 21s8-4 8-11V5l-8-3-8 3v5c0 7 8 11 8 11Z" />
                             <path d="M8 12c2-3 6-3 8 0m-8 3c2-2 6-2 8 0" />
@@ -277,7 +277,7 @@
 
         <section class="testimonials" id="depoimentos" aria-labelledby="testimonials-title">
             <div class="wrap">
-                <div class="testimonial-heading reveal">
+                <div class="testimonial-heading reveal reveal--left">
                     <span class="eyebrow">Experiências</span>
                     <h2 class="display" id="testimonials-title">Beleza que conta <em>histórias.</em></h2>
                     <p class="copy">Conheça experiências e resultados de quem confiou seus cuidados à Mônica Lyra.</p>
@@ -329,7 +329,7 @@
                 </g>
             </svg>
             <div class="wrap">
-                <div class="journey-heading reveal">
+                <div class="journey-heading reveal reveal--right">
                     <span class="eyebrow">Nossa experiência</span>
                     <div class="journey-heading-main">
                         <h2 class="display" id="journey-title">Uma jornada de cuidado, do primeiro contato ao <em>acompanhamento.</em></h2>
@@ -615,7 +615,7 @@
         </section>
 
         <section class="contact" id="contato" aria-labelledby="contact-title">
-            <div class="wrap contact-inner reveal">
+            <div class="wrap contact-inner reveal reveal--fade">
                 <div>
                     <span class="eyebrow">Vamos conversar</span>
                     <h2 class="display" id="contact-title">Sua jornada de cuidado começa com uma <em>conversa.</em></h2>

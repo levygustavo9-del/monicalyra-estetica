@@ -47,6 +47,8 @@
         return;
     }
 
+    const isBeaute = document.body.dataset.serviceArea === "beaute";
+
     new Swiper(carousel, {
         slidesPerView: 1,
         autoHeight: true,
@@ -61,9 +63,11 @@
             nextEl: nextButton
         },
         a11y: {
-            prevSlideMessage: "Procedimentos anteriores",
-            nextSlideMessage: "Próximos procedimentos",
-            slideLabelMessage: "Procedimentos {{index}} de {{slidesLength}}"
+            prevSlideMessage: isBeaute ? "Serviços anteriores" : "Procedimentos anteriores",
+            nextSlideMessage: isBeaute ? "Próximos serviços" : "Próximos procedimentos",
+            slideLabelMessage: isBeaute
+                ? "Serviços {{index}} de {{slidesLength}}"
+                : "Procedimentos {{index}} de {{slidesLength}}"
         },
         on: {
             init: updatePageIndicator,

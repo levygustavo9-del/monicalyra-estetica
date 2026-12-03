@@ -5,8 +5,31 @@
         return;
     }
 
-    // Replace these clearly marked templates with client content only after authorization.
-    const experiences = [
+    const isBeaute = document.body.dataset.serviceArea === "beaute";
+    const experiences = isBeaute ? [
+        {
+            id: "beaute-maquiagem",
+            demo: true,
+            procedure: "Maquiagem para ocasião",
+            detail: "Referência demonstrativa. Fotografia autoral será incluída após envio e autorização.",
+            clientName: "Conteúdo demonstrativo · sem cliente"
+        },
+        {
+            id: "beaute-penteado",
+            demo: true,
+            procedure: "Penteado",
+            detail: "Referência demonstrativa. Fotografia autoral será incluída após envio e autorização.",
+            clientName: "Conteúdo demonstrativo · sem cliente"
+        },
+        {
+            id: "beaute-noiva",
+            demo: true,
+            procedure: "Produção para noiva",
+            detail: "Referência demonstrativa. Fotografia autoral será incluída após envio e autorização.",
+            clientName: "Conteúdo demonstrativo · sem cliente"
+        }
+    ] : [
+        // Replace these clearly marked templates with client content only after authorization.
         {
             id: "modelo-01",
             demo: true,
@@ -97,10 +120,13 @@
             const placeholder = document.createElement("div");
             placeholder.className = "result-photo-placeholder";
             placeholder.setAttribute("role", "img");
-            placeholder.setAttribute("aria-label", `${label}: inserir foto autorizada`);
+            placeholder.setAttribute(
+                "aria-label",
+                isBeaute ? `${label}: fotografia autoral a inserir` : `${label}: inserir foto autorizada`
+            );
 
             const caption = document.createElement("span");
-            caption.textContent = "Inserir foto autorizada";
+            caption.textContent = isBeaute ? "Fotografia autoral a inserir" : "Inserir foto autorizada";
             placeholder.append(caption);
             figure.append(placeholder);
         } else {
@@ -119,15 +145,18 @@
     const createCard = (experience, index) => {
         const card = document.createElement("article");
         card.className = "result-slide";
-        card.setAttribute("aria-label", `Experiência: ${experience.procedure}`);
+        card.setAttribute("aria-label", `${isBeaute ? "Referência Beauté" : "Experiência"}: ${experience.procedure}`);
 
         const gallery = document.createElement("div");
         gallery.className = "result-gallery";
         gallery.setAttribute("role", "group");
-        gallery.setAttribute("aria-label", `Fotos de antes e depois: ${experience.procedure}`);
+        gallery.setAttribute(
+            "aria-label",
+            isBeaute ? `Fotografias de referência: ${experience.procedure}` : `Fotos de antes e depois: ${experience.procedure}`
+        );
         gallery.append(
-            createPhoto(experience, "ANTES", experience.beforeImage, experience.beforeAlt, index),
-            createPhoto(experience, "DEPOIS", experience.afterImage, experience.afterAlt, index)
+            createPhoto(experience, isBeaute ? "PRODUÇÃO" : "ANTES", experience.beforeImage, experience.beforeAlt, index),
+            createPhoto(experience, isBeaute ? "DETALHE" : "DEPOIS", experience.afterImage, experience.afterAlt, index)
         );
         card.append(gallery);
 
@@ -137,7 +166,9 @@
         if (experience.demo) {
             const notice = document.createElement("span");
             notice.className = "result-demo-notice";
-            notice.textContent = `Modelo demonstrativo ${String(index + 1).padStart(2, "0")} · substituir`;
+            notice.textContent = isBeaute
+                ? `Referência ilustrativa ${String(index + 1).padStart(2, "0")} · substituir`
+                : `Modelo demonstrativo ${String(index + 1).padStart(2, "0")} · substituir`;
             details.append(notice);
         }
 
@@ -145,7 +176,7 @@
         procedure.className = "result-procedure";
         const procedureLabel = document.createElement("span");
         procedureLabel.className = "result-kicker";
-        procedureLabel.textContent = "Procedimento";
+        procedureLabel.textContent = isBeaute ? "Serviço" : "Procedimento";
         const procedureName = document.createElement("h3");
         procedureName.textContent = experience.procedure;
         procedure.append(procedureLabel, procedureName);
@@ -224,9 +255,11 @@
     track.hidden = false;
     controls.hidden = validExperiences.length < 2;
     if (sectionNote) {
-        sectionNote.textContent = validExperiences.some((experience) => experience.demo)
-            ? "Os cartões identificados como modelos são apenas demonstrativos e não representam clientes, procedimentos ou resultados reais. Substitua-os por conteúdo autorizado antes de publicar."
-            : "Resultados são individuais e variam de cliente para cliente. Fotografias comparativas devem manter o enquadramento e não ser alteradas digitalmente.";
+        sectionNote.textContent = isBeaute
+            ? "Os cartões são apenas referências de estrutura e não representam trabalhos realizados. Inclua fotografias autorais somente após confirmação e autorização."
+            : validExperiences.some((experience) => experience.demo)
+                ? "Os cartões identificados como modelos são apenas demonstrativos e não representam clientes, procedimentos ou resultados reais. Substitua-os por conteúdo autorizado antes de publicar."
+                : "Resultados são individuais e variam de cliente para cliente. Fotografias comparativas devem manter o enquadramento e não ser alteradas digitalmente.";
     }
     wrapper.replaceChildren(...validExperiences.map((experience, index) => {
         const slide = createCard(experience, index);
@@ -264,9 +297,11 @@
             }
         },
         a11y: {
-            prevSlideMessage: "Experiências anteriores",
-            nextSlideMessage: "Próximas experiências",
-            slideLabelMessage: "Experiência {{index}} de {{slidesLength}}"
+            prevSlideMessage: isBeaute ? "Referências anteriores" : "Experiências anteriores",
+            nextSlideMessage: isBeaute ? "Próximas referências" : "Próximas experiências",
+            slideLabelMessage: isBeaute
+                ? "Referência {{index}} de {{slidesLength}}"
+                : "Experiência {{index}} de {{slidesLength}}"
         },
         on: {
             init: updateControls,

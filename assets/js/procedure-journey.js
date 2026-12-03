@@ -6,7 +6,33 @@
         return;
     }
 
-    const journeySteps = [
+    const journeySteps = document.body.dataset.serviceArea === "beaute" ? [
+        {
+            number: "01",
+            title: "Primeiro contato",
+            description: "Conte a ocasião, a data e o serviço que você tem em mente."
+        },
+        {
+            number: "02",
+            title: "Alinhamento",
+            description: "Compartilhe suas referências, preferências e expectativas para a produção."
+        },
+        {
+            number: "03",
+            title: "Planejamento",
+            description: "Disponibilidade e detalhes da produção são conversados diretamente com a profissional."
+        },
+        {
+            number: "04",
+            title: "Sua produção",
+            description: "Maquiagem e penteado são realizados conforme o estilo e a ocasião combinados."
+        },
+        {
+            number: "05",
+            title: "Preparação para o momento",
+            description: "As orientações pertinentes à produção são alinhadas com a profissional."
+        }
+    ] : [
         {
             number: "01",
             title: "O primeiro contato",

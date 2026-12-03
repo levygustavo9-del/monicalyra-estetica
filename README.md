@@ -40,19 +40,22 @@ As fotografias ilustrativas são servidas pelo Unsplash e as fontes pelo Google 
 
 Não há compilação, instalação de pacotes, banco de dados ou servidor de aplicação necessários.
 
-### Preloader da página inicial
+### Transição cinematográfica entre marcas
 
-O componente visual e o monitoramento ficam em `assets/css/preloader.css` e `assets/js/preloader.js`; a inicialização de sessão e o limite de segurança ficam no `<head>` de `index.html`. Ele observa a imagem principal da Hero (incluindo `srcset`, se usado), a logo, as imagens de fundo da Hero, fontes e folhas de estilo locais. Recursos secundários não são aguardados, e a exibição ocorre no máximo uma vez por sessão quando `sessionStorage` está disponível. O mesmo componente pode ser incluído em outra página sem dependências externas; sua inicialização só acontece onde o bloco e o bootstrap estão presentes.
+As páginas compartilham o overlay em `assets/css/preloader.css` e o controlador `assets/js/brand-transition.js`. O bootstrap síncrono `assets/js/brand-transition-bootstrap.js` define o estado e a marca de destino no `<head>`, antes da primeira pintura. A navegação progride pelos estados `idle`, `covering`, `covered`, `navigating`, `loading`, `revealing` e `complete`; a cortina cobre a página antes da navegação e se recolhe para revelar a Hero de destino.
+
+O controlador aguarda a imagem principal e a logo (incluindo decodificação quando suportada), fontes e folhas de estilo críticas. O anel reflete apenas recursos confirmados; erros são informados e um limite de segurança evita bloqueio indefinido. `sessionStorage` preserva a continuidade visual entre documentos, com parâmetros temporários na URL como fallback quando o armazenamento não estiver disponível. A transição respeita movimento reduzido, foco, teclado, links modificados, navegação pelo histórico e restauração via bfcache. A tela de entrada de primeiro acesso é exibida no máximo uma vez por marca e por sessão.
 
 ## Funcionalidades
 
 - Navegação por âncoras e menu mobile acessível por teclado.
+- Alternância entre Esthétique e Beauté com transição cinematográfica e tela de entrada identificada para cada marca.
 - Carrossel de procedimentos que agrupa automaticamente os cards em páginas de cinco, com informações individuais em janelas acessíveis.
 - Animações discretas de entrada ao rolar a página, respeitando a preferência de movimento reduzido do sistema; os efeitos cinematográficos de parallax permanecem ativos.
 - Seção editorial da jornada de atendimento com linha do tempo e etapas editáveis em `assets/js/procedure-journey.js`.
 - Mosaico editorial do espaço com transições sequenciais entre fotografia e palavras; pausa fora da tela.
 - Tratamentos, logo e ilustração usam versões WebP; os PNG originais foram preservados.
-- Preloader circular independente na página inicial, atento aos recursos essenciais, com preferência por movimento reduzido e limite de segurança.
+- Transição compartilhada entre Esthétique e Beauté, com cortina cinematográfica, monitoramento de recursos críticos e revelação coordenada das Hero Sections.
 - Formulário com validação nativa de nome, e-mail e mensagem.
 - Ano do rodapé atualizado automaticamente.
 - Links de WhatsApp preparados para ativação após configurar o telefone.
