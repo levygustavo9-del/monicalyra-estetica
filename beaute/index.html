@@ -25,7 +25,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Italianno&family=Manrope:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="preload" as="image" href="imgs/frames/FRAMES/beaute-001.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="imgs/beaute-hero.webp" fetchpriority="high">
     <link rel="preload" as="image" href="../imagens/logo-monica-lyra.webp" fetchpriority="high">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
     <link rel="stylesheet" href="../assets/css/style.css?v=scroll-effects-20261203-1" data-transition-critical>
@@ -33,14 +33,13 @@
         data-transition-critical>
     <link rel="stylesheet" href="../assets/css/responsive.css?v=mobile-reveal-20261203-1"
         data-transition-critical>
-    <link rel="stylesheet" href="../assets/css/beaute.css?v=mobile-hero-zoomout-20261203-1">
+    <link rel="stylesheet" href="../assets/css/beaute.css?v=esthetique-mobile-hero-20261203-6">
     <link rel="stylesheet" href="../assets/css/preloader.css?v=brand-effects-1"
         data-transition-critical>
     <script defer src="../assets/js/navigation.js"></script>
     <script defer src="../assets/js/brand-transition.js?v=brand-effects-1"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
-    <script defer src="../assets/js/animations.js?v=scroll-effects-20261203-7"></script>
-    <script defer src="../assets/js/beaute-hero-frames.js?v=beaute-effects-4"></script>
+    <script defer src="../assets/js/animations.js?v=hero-parallax-20261203-1"></script>
     <script defer src="../assets/js/treatments-carousel.js?v=beaute-layout-1"></script>
     <script defer src="../assets/js/experiences-carousel.js?v=beaute-layout-1"></script>
     <script defer src="../assets/js/procedure-journey.js?v=beaute-layout-1"></script>
@@ -125,23 +124,16 @@
     </header>
 
     <main id="conteudo">
-        <section class="hero hero--brush-scroll" id="inicio" aria-labelledby="beaute-title"
-            data-brush-hero data-frame-count="180"
-            data-frame-source="imgs/frames/FRAMES/beaute-{index}.webp">
-            <div class="hero-scroll-track" data-brush-track>
-                <div class="hero-stage" data-brush-stage>
-                    <div class="hero-photo" aria-hidden="true">
-                        <img src="imgs/frames/FRAMES/beaute-001.webp" data-transition-critical-image
-                            data-brush-frame alt="" width="1280" height="720" fetchpriority="high"
-                            decoding="async">
-                    </div>
-                    <div class="wrap hero-inner">
-                        <div class="hero-content">
-                            <h1 class="hero-title" id="beaute-title">Embelezar é a nossa arte!</h1>
-                            <p class="hero-copy">A cada pincelada, um traço seu ganha destaque.</p>
-                            <a class="button" href="#contato">Reserve sua data <span aria-hidden="true">↗</span></a>
-                        </div>
-                    </div>
+        <section class="hero" id="inicio" aria-labelledby="beaute-title">
+            <div class="hero-photo" aria-hidden="true">
+                <img src="../beaute/imgs/hero-mobile.png" data-transition-critical-image alt="" width="1280" height="720"
+                    fetchpriority="high" decoding="async">
+            </div>
+            <div class="wrap hero-inner">
+                <div class="hero-content">
+                    <h1 class="hero-title" id="beaute-title">Embelezar é a nossa arte!</h1>
+                    <p class="hero-copy">A cada pincelada, um traço seu ganha destaque.</p>
+                    <a class="button" href="#contato">Reserve sua data <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
         </section>

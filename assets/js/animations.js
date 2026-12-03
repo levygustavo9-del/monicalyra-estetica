@@ -73,39 +73,6 @@
         return false;
     }
 
-    function crossesBrushHero(startY, endY) {
-        const hero = document.querySelector("[data-brush-hero]");
-        const track = hero?.querySelector("[data-brush-track]");
-        const stage = hero?.querySelector("[data-brush-stage]");
-
-        if (!track || !stage) {
-            return false;
-        }
-
-        const range = track.offsetHeight - stage.offsetHeight;
-        if (range <= 0) {
-            return false;
-        }
-
-        const heroStart = track.getBoundingClientRect().top + window.scrollY;
-        const heroEnd = heroStart + range;
-        const movementStart = Math.min(startY, endY);
-        const movementEnd = Math.max(startY, endY);
-
-        return movementEnd >= heroStart && movementStart <= heroEnd;
-    }
-
-    function stopScrollAnimation() {
-        if (!animationFrame) {
-            return;
-        }
-
-        window.cancelAnimationFrame(animationFrame);
-        animationFrame = 0;
-        targetScrollY = window.scrollY;
-        document.documentElement.style.scrollBehavior = originalScrollBehavior;
-    }
-
     function animateScroll() {
         targetScrollY = Math.max(0, Math.min(maxScrollY, targetScrollY));
         const currentScrollY = window.scrollY;
@@ -154,11 +121,6 @@
             return;
         }
 
-        if (crossesBrushHero(window.scrollY, window.scrollY + delta)) {
-            stopScrollAnimation();
-            return;
-        }
-
         event.preventDefault();
 
         if (!animationFrame) {
@@ -178,10 +140,12 @@
 (() => {
     const hero = document.querySelector(".hero");
 
-    if (!hero || hero.hasAttribute("data-brush-hero")) {
+    if (!hero) {
         return;
     }
 
+    const header = document.querySelector(".beaute-site .site-header");
+    const trackHeaderSurface = header?.classList.contains("is-over-hero") ?? false;
     const smallScreen = window.matchMedia("(max-width: 760px)");
     let animationFrame = 0;
     let currentPhase = 0;
@@ -191,6 +155,13 @@
         animationFrame = 0;
 
         const bounds = hero.getBoundingClientRect();
+        if (trackHeaderSurface) {
+            header.classList.toggle(
+                "is-over-hero",
+                bounds.top < header.offsetHeight && bounds.bottom > header.offsetHeight
+            );
+        }
+
         const range = (window.innerHeight + bounds.height) / 2;
         const targetPhase = Math.max(-1, Math.min(1,
             (window.innerHeight / 2 - (bounds.top + bounds.height / 2)) / range
