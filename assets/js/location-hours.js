@@ -1,4 +1,16 @@
 (() => {
+    const locationMap = document.querySelector(".hours-section--esthetique .location-map");
+
+    if (locationMap && "IntersectionObserver" in window) {
+        const mapVisibilityObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                document.body.classList.toggle("location-map-in-view", entry.isIntersecting);
+            });
+        });
+
+        mapVisibilityObserver.observe(locationMap);
+    }
+
     const status = document.querySelector("[data-opening-status]");
     const statusText = status?.querySelector("[data-opening-status-text]");
 

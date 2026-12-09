@@ -26,13 +26,13 @@
         rel="stylesheet">
     <link rel="preload" as="image" href="imagens/logo-monica-lyra.webp" fetchpriority="high">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
-    <link rel="stylesheet" href="assets/css/style.css?v=journey-cta-step6-20261207-1"
+    <link rel="stylesheet" href="assets/css/style.css?v=location-agenda-dark-20261209-4"
         data-transition-critical>
     <link rel="stylesheet" href="assets/css/components.css?v=brand-switch-20261129-1"
         data-transition-critical>
     <link rel="stylesheet" href="assets/css/responsive.css?v=mobile-reveal-20261203-1"
         data-transition-critical>
-    <link rel="stylesheet" href="assets/css/assistant-chat.css?v=assistant-20261118-7">
+    <link rel="stylesheet" href="assets/css/assistant-chat.css?v=assistant-location-map-20261209-1">
     <link rel="stylesheet" href="assets/css/preloader.css?v=brand-effects-1"
         data-transition-critical>
     <script defer src="assets/js/navigation.js"></script>
@@ -45,7 +45,7 @@
     <script defer src="assets/js/main.js"></script>
     <script defer src="assets/js/space-mosaic.js?v=space-mosaic-7"></script>
     <script defer src="assets/js/faq-accordion.js"></script>
-    <script defer src="assets/js/location-hours.js?v=hours-status-1"></script>
+    <script defer src="assets/js/location-hours.js?v=hours-location-map-20261209-1"></script>
     <script defer src="assets/js/animations.js?v=hero-parallax-20261203-1"></script>
     <script defer src="assets/js/service-request.js"></script>
     <script defer src="assets/js/assistant-chat.js?v=assistant-20261118-6"></script>
@@ -522,17 +522,24 @@
             </div>
         </section>
 
-        <section class="hours-section" id="localizacao" aria-labelledby="location-hours-title">
+        <section class="hours-section hours-section--esthetique" id="localizacao"
+            aria-labelledby="location-hours-title">
             <div class="wrap">
                 <span id="horarios-atendimento" class="hours-anchor" aria-hidden="true"></span>
-                <header class="hours-heading">
-                    <span class="eyebrow">Nosso espaço &amp; atendimento</span>
-                    <h2 class="display" id="location-hours-title">Seu cuidado começa <em>por aqui.</em></h2>
-                    <p class="copy hours-intro">Encontre nosso espaço em Maceió e confira os horários para planejar sua visita com tranquilidade.</p>
+                <header class="hours-heading reveal reveal--down">
+                    <span class="eyebrow">Nosso espaço</span>
+                    <h2 class="display" id="location-hours-title">Horários e <em>localização</em></h2>
                 </header>
                 <div class="hours-layout">
-                    <div class="hours-content">
-                        <h3 class="hours-subheading">Horários de atendimento</h3>
+                    <div class="hours-content reveal reveal--up reveal-delay-1">
+                        <h3 class="hours-subheading">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+                                aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="M12 7v5l3.2 2"></path>
+                            </svg>
+                            Atendimento
+                        </h3>
                         <dl class="hours-list">
                             <div class="hours-row">
                                 <dt>Terça-feira</dt>
@@ -543,38 +550,39 @@
                                 <dd><time datetime="07:00">7h</time> às <time datetime="13:00">13h</time></dd>
                             </div>
                             <div class="hours-row hours-row--appointment">
-                                <dt>Outros dias</dt>
-                                <dd>Somente com hora marcada</dd>
+                                <dt>Seg., qua., sex. e sáb.</dt>
+                                <dd>Sob agendamento</dd>
                             </div>
                             <div class="hours-row">
                                 <dt>Domingo</dt>
                                 <dd>Fechado</dd>
                             </div>
                         </dl>
-                        <p class="hours-note">
-                            Segunda, quarta, sexta e sábado: atendimento somente com hora marcada. Aos domingos, fechado.
-                        </p>
-                        <p class="hours-status" data-opening-status data-state="unknown" role="status" aria-live="polite">
+                        <p class="sr-only" data-opening-status data-state="unknown" role="status" aria-live="polite">
                             <span data-opening-status-text>Horários sujeitos à confirmação</span>
                         </p>
-                        <a class="hours-contact-link"
-                            href="#contato">
+                        <a class="hours-contact-link hours-contact-link--whatsapp" href="#contato"
+                            data-whatsapp-link aria-label="Agendar pelo WhatsApp">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
                                 aria-hidden="true">
                                 <path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.1-3.4A8.4 8.4 0 1 1 20 11.5Z" />
                                 <path
                                     d="M8.8 8.5c.3-.6.5-.6.8-.6h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.5.8 1.3 1.5 2.1 1.9.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .3-.1.8-.4 1.1-.4.4-1.1.7-1.8.6-.8-.1-1.8-.5-2.9-1.2-1.3-.8-2.4-2.1-2.8-2.8-.5-.8-.8-1.7-.7-2.3.1-.4.4-.8.9-1Z" />
                             </svg>
-                            <span>Fale conosco</span>
-                            <svg class="hours-contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.5" aria-hidden="true">
-                                <path d="M7 17 17 7M8 7h9v9" />
-                            </svg>
+                            <span>Agendar pelo WhatsApp</span>
+                            <span class="hours-cta-arrow" aria-hidden="true">↗</span>
                         </a>
                     </div>
-                    <div class="location-content">
+                    <div class="location-content reveal reveal--up reveal-delay-2">
                         <div class="location-details">
-                            <span class="eyebrow">Onde estamos</span>
+                            <h3 class="hours-subheading">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+                                    aria-hidden="true">
+                                    <path d="M19 10.2c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"></path>
+                                    <circle cx="12" cy="10" r="2.4"></circle>
+                                </svg>
+                                Onde estamos
+                            </h3>
                             <address class="location-address">
                                 <strong>Record Offices, sala 422</strong>
                                 <span>Rua Engenheiro Mário de Gusmão, 988</span>
@@ -588,24 +596,31 @@
                                 loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
                         </div>
                         <div class="location-links">
-                            <a href="https://www.google.com/maps/search/?api=1&amp;query=Record%20Offices%2C%20sala%20422%2C%20Rua%20Engenheiro%20M%C3%A1rio%20de%20Gusm%C3%A3o%2C%20988%2C%20Ponta%20Verde%2C%20Macei%C3%B3%20-%20AL"
-                                target="_blank" rel="noopener noreferrer">
-                                Visualizar mapa
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                    aria-hidden="true">
-                                    <path d="M7 17 17 7M8 7h9v9" />
-                                </svg>
-                            </a>
                             <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Record%20Offices%2C%20sala%20422%2C%20Rua%20Engenheiro%20M%C3%A1rio%20de%20Gusm%C3%A3o%2C%20988%2C%20Ponta%20Verde%2C%20Macei%C3%B3%20-%20AL"
-                                target="_blank" rel="noopener noreferrer">
-                                Traçar rota
+                                target="_blank" rel="noopener noreferrer" aria-label="Traçar rota até o Record Offices">
+                                <span>Traçar rota</span>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                                     aria-hidden="true">
                                     <path d="M4 20 20 4M7 4h13v13" />
                                 </svg>
                             </a>
+                            <a href="https://www.google.com/maps/search/?api=1&amp;query=Record%20Offices%2C%20sala%20422%2C%20Rua%20Engenheiro%20M%C3%A1rio%20de%20Gusm%C3%A3o%2C%20988%2C%20Ponta%20Verde%2C%20Macei%C3%B3%20-%20AL"
+                                target="_blank" rel="noopener noreferrer" aria-label="Ver endereço no Google Maps">
+                                <span>Ver no Maps</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    aria-hidden="true">
+                                    <path d="M7 17 17 7M8 7h9v9" />
+                                </svg>
+                            </a>
                         </div>
-                        <a class="location-email" href="mailto:mlcliniqueadm@gmail.com">mlcliniqueadm@gmail.com</a>
+                        <a class="location-email" href="mailto:mlcliniqueadm@gmail.com">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+                                aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14" rx="1"></rect>
+                                <path d="m4 7 8 6 8-6"></path>
+                            </svg>
+                            <span>mlcliniqueadm@gmail.com</span>
+                        </a>
                     </div>
                 </div>
             </div>
