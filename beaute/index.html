@@ -29,12 +29,12 @@
     <link rel="preload" as="image" href="imgs/hero-mobile.png" media="(max-width: 760px)" fetchpriority="high">
     <link rel="preload" as="image" href="../imagens/logo-monica-lyra.webp" fetchpriority="high">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
-    <link rel="stylesheet" href="../assets/css/style.css?v=journey-cta-step6-20261207-1" data-transition-critical>
+    <link rel="stylesheet" href="../assets/css/style.css?v=location-agenda-dark-20261209-4" data-transition-critical>
     <link rel="stylesheet" href="../assets/css/components.css?v=brand-switch-20261129-1"
         data-transition-critical>
     <link rel="stylesheet" href="../assets/css/responsive.css?v=mobile-reveal-20261203-1"
         data-transition-critical>
-    <link rel="stylesheet" href="../assets/css/beaute.css?v=beaute-team-mobile-grid-20261207-2">
+    <link rel="stylesheet" href="../assets/css/beaute.css?v=beaute-location-dark-20261209-4">
     <link rel="stylesheet" href="../assets/css/preloader.css?v=brand-effects-1"
         data-transition-critical>
     <script defer src="../assets/js/navigation.js"></script>
@@ -173,7 +173,7 @@
                                     <div class="beaute-photo-placeholder beaute-photo-placeholder--makeup"
                                         data-photo-slot="makeup" role="img"
                                         aria-label="Mônica Lyra aplicando maquiagem em uma cliente">
-                                        <img src="imgs/maquiagem-servicos.png" alt=""
+                                        <img src="imgs/maquiagem-servicos.webp" alt=""
                                             class="beaute-service-photo" loading="lazy" decoding="async">
                                         <span class="beaute-photo-placeholder__mark">01</span>
                                     </div>
@@ -684,38 +684,116 @@
             </div>
         </section>
 
-        <section class="hours-section" id="localizacao" aria-labelledby="beaute-regions-title">
+        <section class="hours-section beaute-location-section" id="localizacao"
+            aria-labelledby="beaute-regions-title">
             <div class="wrap">
-                <header class="hours-heading">
-                    <span class="eyebrow">Atendimento por consulta</span>
-                    <h2 class="display" id="beaute-regions-title">A beleza encontra <em>você.</em></h2>
-                    <p class="copy hours-intro">
-                        Conheça as regiões divulgadas pela Beauté e consulte a disponibilidade para sua ocasião.
-                    </p>
+                <header class="hours-heading reveal reveal--down">
+                    <span class="eyebrow">Localização e agenda</span>
+                    <h2 class="display" id="beaute-regions-title">Onde <em>atendemos</em></h2>
                 </header>
-                <div class="hours-layout">
-                    <div class="hours-content">
-                        <h3 class="hours-subheading">Regiões divulgadas</h3>
-                        <dl class="hours-list">
-                            <div class="hours-row"><dt>Maceió</dt><dd>AL</dd></div>
-                            <div class="hours-row"><dt>Milagres</dt><dd>AL</dd></div>
-                            <div class="hours-row"><dt>BSM</dt><dd>AL</dd></div>
-                            <div class="hours-row"><dt>São Paulo</dt><dd>SP</dd></div>
-                        </dl>
-                        <p class="hours-note">
-                            Locais, deslocamento e disponibilidade devem ser confirmados diretamente com a profissional.
-                        </p>
+                <div class="hours-layout beaute-location-layout">
+                    <div class="hours-content beaute-location-regions reveal reveal--up reveal-delay-1">
+                        <section class="beaute-location-group" aria-labelledby="beaute-alagoas-title">
+                            <h3 class="hours-subheading" id="beaute-alagoas-title">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+                                    aria-hidden="true">
+                                    <path d="M19 10.2c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"></path>
+                                    <circle cx="12" cy="10" r="2.4"></circle>
+                                </svg>
+                                Alagoas
+                            </h3>
+                            <dl class="beaute-location-list">
+                                <div class="beaute-location-row">
+                                    <dt>Maceió</dt>
+                                    <dd>
+                                        <a class="beaute-location-link"
+                                            href="https://www.google.com/maps/dir/?api=1&amp;destination=Macei%C3%B3%2C+Alagoas%2C+Brasil"
+                                            target="_blank" rel="noopener noreferrer"
+                                            aria-label="Traçar rota para Maceió, Alagoas">
+                                            <span>Traçar rota</span>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" aria-hidden="true">
+                                                <path d="M7 17 17 7M8 7h9v9" />
+                                            </svg>
+                                        </a>
+                                    </dd>
+                                </div>
+                                <div class="beaute-location-row">
+                                    <dt>São Miguel dos Milagres</dt>
+                                    <dd>
+                                        <a class="beaute-location-link"
+                                            href="https://www.google.com/maps/dir/?api=1&amp;destination=S%C3%A3o+Miguel+dos+Milagres%2C+Alagoas%2C+Brasil"
+                                            target="_blank" rel="noopener noreferrer"
+                                            aria-label="Traçar rota para São Miguel dos Milagres, Alagoas">
+                                            <span>Traçar rota</span>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" aria-hidden="true">
+                                                <path d="M7 17 17 7M8 7h9v9" />
+                                            </svg>
+                                        </a>
+                                    </dd>
+                                </div>
+                                <div class="beaute-location-row">
+                                    <dt>Barra de São Miguel</dt>
+                                    <dd>
+                                        <a class="beaute-location-link"
+                                            href="https://www.google.com/maps/dir/?api=1&amp;destination=Barra+de+S%C3%A3o+Miguel%2C+Alagoas%2C+Brasil"
+                                            target="_blank" rel="noopener noreferrer"
+                                            aria-label="Traçar rota para Barra de São Miguel, Alagoas">
+                                            <span>Traçar rota</span>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" aria-hidden="true">
+                                                <path d="M7 17 17 7M8 7h9v9" />
+                                            </svg>
+                                        </a>
+                                    </dd>
+                                </div>
+                            </dl>
+                        </section>
+                        <section class="beaute-location-group" aria-labelledby="beaute-sao-paulo-title">
+                            <h3 class="hours-subheading" id="beaute-sao-paulo-title">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+                                    aria-hidden="true">
+                                    <path d="M19 10.2c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"></path>
+                                    <circle cx="12" cy="10" r="2.4"></circle>
+                                </svg>
+                                São Paulo
+                            </h3>
+                            <dl class="beaute-location-list">
+                                <div class="beaute-location-row">
+                                    <dt>São Paulo – SP</dt>
+                                    <dd>
+                                        <a class="beaute-location-link"
+                                            href="https://www.google.com/maps/dir/?api=1&amp;destination=S%C3%A3o+Paulo%2C+SP%2C+Brasil"
+                                            target="_blank" rel="noopener noreferrer"
+                                            aria-label="Traçar rota para São Paulo, SP">
+                                            <span>Traçar rota</span>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" aria-hidden="true">
+                                                <path d="M7 17 17 7M8 7h9v9" />
+                                            </svg>
+                                        </a>
+                                    </dd>
+                                </div>
+                            </dl>
+                        </section>
                     </div>
-                    <div class="location-content">
-                        <div class="location-details">
-                            <span class="eyebrow">Reserve sua data</span>
-                            <p class="copy">
-                                Compartilhe a data, a cidade e os detalhes da produção desejada para consultar a disponibilidade.
-                            </p>
-                        </div>
-                        <a class="hours-contact-link" href="https://www.instagram.com/monicalyra_beaute/"
-                            target="_blank" rel="noopener noreferrer">
-                            <span>Consultar pelo Instagram</span><span aria-hidden="true">↗</span>
+                    <div class="beaute-location-hours reveal reveal--up reveal-delay-2">
+                        <h3 class="hours-subheading">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+                                aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="M12 7v5l3.2 2"></path>
+                            </svg>
+                            Horários
+                        </h3>
+                        <p>Atendimento exclusivamente mediante agendamento.</p>
+                        <a class="beaute-location-cta" href="#beaute-inquiry-form">
+                            <span>Consultar disponibilidade</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" />
+                            </svg>
                         </a>
                     </div>
                 </div>

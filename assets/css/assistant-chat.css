@@ -103,6 +103,13 @@
     display: none;
 }
 
+body.location-map-in-view .assistant-invite,
+body.location-map-in-view .assistant-launcher:not([aria-expanded="true"]) {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+}
+
 .assistant-invite-dismiss {
     display: grid;
     width: 26px;
