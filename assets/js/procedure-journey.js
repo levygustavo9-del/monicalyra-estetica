@@ -10,27 +10,36 @@
         {
             number: "01",
             title: "Primeiro contato",
-            description: "Conte a ocasião, a data e o serviço que você tem em mente."
+            description: "Conte a ocasião, a data e o serviço que você tem em mente. Compartilhe também o resultado que deseja e qualquer detalhe importante para entender o que procura."
         },
         {
             number: "02",
             title: "Alinhamento",
-            description: "Compartilhe suas referências, preferências e expectativas para a produção."
+            description: "Compartilhe suas referências, preferências e expectativas para a produção. Conversem sobre cores, acabamento e detalhes que ajudam a definir o estilo ideal para você."
         },
         {
             number: "03",
             title: "Planejamento",
-            description: "Disponibilidade e detalhes da produção são conversados diretamente com a profissional."
+            description: "Disponibilidade e detalhes da produção são conversados diretamente com a profissional. Alinhem os serviços escolhidos, a sequência do atendimento e os preparativos necessários."
         },
         {
             number: "04",
             title: "Sua produção",
-            description: "Maquiagem e penteado são realizados conforme o estilo e a ocasião combinados."
+            description: "Maquiagem e penteado são realizados conforme o estilo e a ocasião combinados. Cada etapa segue as escolhas definidas no planejamento, com atenção ao acabamento e ao seu conforto."
         },
         {
             number: "05",
             title: "Preparação para o momento",
-            description: "As orientações pertinentes à produção são alinhadas com a profissional."
+            description: "As orientações pertinentes à produção são alinhadas com a profissional. Revise os últimos detalhes e prepare-se para aproveitar a ocasião com tranquilidade."
+        },
+        {
+            number: "06",
+            title: "Próxima ocasião",
+            description: "Consulte a disponibilidade e alinhe os detalhes para reservar sua próxima produção.",
+            action: {
+                label: "Solicitar agendamento",
+                href: "#contato"
+            }
         }
     ] : [
         {
@@ -57,6 +66,16 @@
             number: "05",
             title: "Acompanhamento",
             description: "Após o procedimento, são fornecidas orientações e acompanhamento conforme as necessidades do atendimento."
+        },
+        {
+            number: "06",
+            title: "Seu próximo passo",
+            description: "Vamos planejar a continuidade do seu cuidado de acordo com as suas necessidades.",
+            action: {
+                label: "Agendar pelo WhatsApp",
+                href: "#contato",
+                whatsapp: true
+            }
         }
     ];
 
@@ -82,6 +101,30 @@
         description.textContent = step.description;
 
         copy.append(title, description);
+        if (step.action) {
+            const action = document.createElement("a");
+            action.className = "journey-step-cta";
+            action.href = step.action.href;
+            action.textContent = step.action.label;
+            if (step.action.whatsapp) {
+                action.dataset.whatsappLink = "";
+            }
+
+            const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            arrow.setAttribute("viewBox", "0 0 24 24");
+            arrow.setAttribute("fill", "none");
+            arrow.setAttribute("stroke", "currentColor");
+            arrow.setAttribute("stroke-width", "1.6");
+            arrow.setAttribute("aria-hidden", "true");
+
+            const arrowPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            arrowPath.setAttribute("d", "M4 12h15m-6-6 6 6-6 6");
+            arrow.append(arrowPath);
+            action.append(arrow);
+            copy.append(action);
+            item.classList.add("journey-step--cta");
+        }
+
         item.append(marker, copy);
         journeyList.append(item);
 

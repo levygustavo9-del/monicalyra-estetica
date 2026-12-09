@@ -25,25 +25,26 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Italianno&family=Manrope:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="preload" as="image" href="imgs/beaute-hero.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="imgs/beaute-hero.webp" media="(min-width: 761px)" fetchpriority="high">
+    <link rel="preload" as="image" href="imgs/hero-mobile.png" media="(max-width: 760px)" fetchpriority="high">
     <link rel="preload" as="image" href="../imagens/logo-monica-lyra.webp" fetchpriority="high">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
-    <link rel="stylesheet" href="../assets/css/style.css?v=scroll-effects-20261203-1" data-transition-critical>
+    <link rel="stylesheet" href="../assets/css/style.css?v=journey-cta-step6-20261207-1" data-transition-critical>
     <link rel="stylesheet" href="../assets/css/components.css?v=brand-switch-20261129-1"
         data-transition-critical>
     <link rel="stylesheet" href="../assets/css/responsive.css?v=mobile-reveal-20261203-1"
         data-transition-critical>
-    <link rel="stylesheet" href="../assets/css/beaute.css?v=esthetique-mobile-hero-20261203-6">
+    <link rel="stylesheet" href="../assets/css/beaute.css?v=beaute-team-mobile-grid-20261207-2">
     <link rel="stylesheet" href="../assets/css/preloader.css?v=brand-effects-1"
         data-transition-critical>
     <script defer src="../assets/js/navigation.js"></script>
     <script defer src="../assets/js/brand-transition.js?v=brand-effects-1"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
-    <script defer src="../assets/js/animations.js?v=hero-parallax-20261203-1"></script>
+    <script defer src="../assets/js/animations.js?v=hero-parallax-journey-20261205-1"></script>
     <script defer src="../assets/js/treatments-carousel.js?v=beaute-layout-1"></script>
-    <script defer src="../assets/js/experiences-carousel.js?v=beaute-layout-1"></script>
-    <script defer src="../assets/js/procedure-journey.js?v=beaute-layout-1"></script>
-    <script defer src="../assets/js/space-mosaic.js?v=beaute-layout-1"></script>
+    <script defer src="../assets/js/beaute-portfolio.js?v=beaute-album-cleanup-20261207-1"></script>
+    <script defer src="../assets/js/procedure-journey.js?v=journey-cta-step6-20261207-1"></script>
+    <script defer src="../assets/js/space-mosaic.js?v=beaute-team-sequence-1"></script>
     <script defer src="../assets/js/faq-accordion.js"></script>
     <script defer src="../assets/js/beaute.js?v=beaute-premium-1"></script>
 </head>
@@ -90,7 +91,7 @@
             </button>
             <nav class="desktop-nav" id="primary-navigation" aria-label="Navegação principal">
                 <a href="#inicio">Início</a>
-                <a href="#espaco">Sobre</a>
+                <a href="/beaute/sobre_beaute.html">Sobre</a>
                 <a href="#servicos">Serviços</a>
                 <a href="#depoimentos">Portfólio</a>
                 <a href="#diferenciais">Diferenciais</a>
@@ -126,8 +127,11 @@
     <main id="conteudo">
         <section class="hero" id="inicio" aria-labelledby="beaute-title">
             <div class="hero-photo" aria-hidden="true">
-                <img src="../beaute/imgs/hero-mobile.png" data-transition-critical-image alt="" width="1280" height="720"
-                    fetchpriority="high" decoding="async">
+                <picture>
+                    <source media="(max-width: 760px)" srcset="../beaute/imgs/hero-mobile.png">
+                    <img src="../beaute/imgs/beaute-hero.webp" data-transition-critical-image alt="" width="1280"
+                        height="720" fetchpriority="high" decoding="async">
+                </picture>
             </div>
             <div class="wrap hero-inner">
                 <div class="hero-content">
@@ -192,7 +196,7 @@
                                     <div class="beaute-photo-placeholder beaute-photo-placeholder--hair"
                                         data-photo-slot="hair" role="img"
                                         aria-label="Mônica Lyra fazendo o penteado de uma cliente">
-                                        <img src="imgs/penteados_servico.png" alt=""
+                                        <img src="imgs/penteados_servico.webp" alt=""
                                             class="beaute-service-photo" loading="lazy" decoding="async">
                                         <span class="beaute-photo-placeholder__mark">02</span>
                                     </div>
@@ -211,7 +215,7 @@
                                     <div class="beaute-photo-placeholder beaute-photo-placeholder--bride"
                                         data-photo-slot="bride" role="img"
                                         aria-label="Noiva com vestido branco segurando um buquê">
-                                        <img src="imgs/noiva-servico.png" alt=""
+                                        <img src="imgs/noiva-servico.webp" alt=""
                                             class="beaute-service-photo" loading="lazy" decoding="async">
                                         <span class="beaute-photo-placeholder__mark">03</span>
                                     </div>
@@ -230,7 +234,7 @@
                                     <div class="beaute-photo-placeholder beaute-photo-placeholder--bridesmaid"
                                         data-photo-slot="bridesmaid" role="img"
                                         aria-label="Madrinha com vestido elegante e penteado sofisticado">
-                                        <img src="imgs/madrinha_servicos.png" alt=""
+                                        <img src="imgs/madrinha_servicos.webp" alt=""
                                             class="beaute-service-photo" loading="lazy" decoding="async">
                                         <span class="beaute-photo-placeholder__mark">04</span>
                                     </div>
@@ -378,43 +382,121 @@
             </div>
         </section>
 
-        <section class="testimonials" id="depoimentos" aria-labelledby="beaute-portfolio-title">
+        <section class="testimonials beaute-editorial-portfolio" id="depoimentos"
+            aria-labelledby="beaute-portfolio-title" data-beaute-portfolio>
             <div class="wrap">
-                <div class="testimonial-heading reveal reveal--left">
-                    <span class="eyebrow">Portfólio editorial</span>
-                    <h2 class="display" id="beaute-portfolio-title">Belezas que <em>contam histórias.</em></h2>
-                    <p class="copy">
-                        Um espaço para trabalhos autorais da Mônica Lyra Beauté. As fotografias serão incluídas após
-                        envio e autorização.
-                    </p>
+                <header class="beaute-editorial-heading reveal reveal--up">
+                    <h2 class="display" id="beaute-portfolio-title">Produções em destaque</h2>
+                </header>
+                <div class="beaute-editorial-feature reveal reveal--up reveal-delay-1"
+                    data-portfolio-feature role="region" aria-label="Produção em destaque" aria-live="off" hidden>
+                    <span class="beaute-editorial-feature__arc" aria-hidden="true"></span>
+                    <figure class="beaute-editorial-feature__media" data-portfolio-media>
+                        <div class="beaute-editorial-feature__track" data-portfolio-track></div>
+                    </figure>
                 </div>
-                <div class="experience-carousel" data-experience-carousel>
-                    <p class="experience-empty" data-experience-empty hidden>
-                        Nenhum trabalho autorizado cadastrado até o momento.
-                    </p>
-                    <div class="experience-track swiper experience-swiper" data-experience-track role="region"
-                        aria-label="Carrossel de referências de serviços Beauté">
-                        <div class="swiper-wrapper"></div>
-                    </div>
-                    <div class="experience-carousel-controls" data-experience-controls>
-                        <button class="experience-arrow experience-prev" type="button"
-                            aria-label="Ver referência anterior" disabled>
+                <p class="beaute-editorial-empty" data-portfolio-empty>
+                    As produções serão publicadas após a confirmação das fotografias, dos créditos e da autorização de uso.
+                </p>
+                <div class="beaute-editorial-controls" data-portfolio-controls role="group"
+                    aria-label="Navegação das produções em destaque" hidden>
+                    <div class="beaute-editorial-progress" data-portfolio-progress
+                        role="progressbar" aria-label="Progresso da produção em destaque"
+                        aria-valuemin="0" aria-valuemax="4000" aria-valuenow="0"></div>
+                    <div class="beaute-editorial-controls__row">
+                        <button class="beaute-editorial-arrow" type="button" data-portfolio-previous
+                            aria-label="Ver produção anterior">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                                 aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6" /></svg>
                         </button>
-                        <div class="experience-pagination" data-experience-pagination role="group"
-                            aria-label="Navegar pelas referências"></div>
-                        <span class="experience-page" data-experience-page aria-live="polite"
-                            aria-atomic="true">0 / 0</span>
-                        <button class="experience-arrow experience-next" type="button"
-                            aria-label="Ver próxima referência" disabled>
+                        <span class="beaute-editorial-count" data-portfolio-count aria-live="polite"
+                            aria-atomic="true"></span>
+                        <button class="beaute-editorial-arrow" type="button" data-portfolio-next
+                            aria-label="Ver próxima produção">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                                 aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
                         </button>
                     </div>
                 </div>
-                <p class="testimonials-note" data-experience-note></p>
+                <section class="beaute-editorial-gallery" aria-labelledby="beaute-portfolio-gallery-title">
+                    <div class="beaute-editorial-gallery__heading">
+                        <div>
+                            <span class="eyebrow">Arquivo de beleza</span>
+                            <h3 id="beaute-portfolio-gallery-title">Explore por <em>ocasião</em></h3>
+                        </div>
+                        <div class="beaute-editorial-album-controls" data-portfolio-album-controls
+                            role="group" aria-label="Controles dos álbuns por ocasião">
+                            <button class="beaute-editorial-arrow" type="button" data-portfolio-album-previous
+                                aria-label="Ver álbum anterior">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6" /></svg>
+                            </button>
+                            <button class="beaute-editorial-arrow" type="button" data-portfolio-album-next
+                                aria-label="Ver próximo álbum">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                            </button>
+                            <button class="beaute-editorial-arrow" type="button" data-portfolio-album-pause
+                                aria-label="Pausar rolagem automática dos álbuns" aria-pressed="false" hidden>
+                                <svg data-portfolio-album-pause-icon viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                    <path d="M8 5v14M16 5v14" />
+                                </svg>
+                                <svg data-portfolio-album-play-icon viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.5" aria-hidden="true" hidden>
+                                    <path d="m8 5 11 7-11 7z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="beaute-editorial-albums__track" data-portfolio-album-track role="list"
+                        aria-label="Álbuns por ocasião"></div>
+                    <p class="beaute-editorial-gallery__empty" data-portfolio-album-empty hidden>
+                        Novos álbuns aparecerão aqui assim que suas fotografias forem cadastradas.
+                    </p>
+                </section>
             </div>
+            <dialog class="beaute-portfolio-dialog" id="beaute-portfolio-dialog" data-portfolio-dialog
+                aria-labelledby="beaute-portfolio-dialog-title">
+                <div class="beaute-portfolio-dialog__inner">
+                    <div class="beaute-portfolio-dialog__visual">
+                        <div class="beaute-portfolio-dialog__image-stage">
+                            <button class="beaute-portfolio-dialog__arrow" type="button"
+                                data-portfolio-dialog-previous aria-label="Foto anterior">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6" /></svg>
+                            </button>
+                            <img class="beaute-portfolio-dialog__image" data-portfolio-dialog-image alt=""
+                                decoding="async">
+                            <button class="beaute-portfolio-dialog__arrow" type="button"
+                                data-portfolio-dialog-next aria-label="Próxima foto">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                            </button>
+                        </div>
+                        <div class="beaute-portfolio-dialog__gallery-controls">
+                            <span class="beaute-portfolio-dialog__position" data-portfolio-dialog-position
+                                aria-live="polite" aria-atomic="true"></span>
+                            <div class="beaute-portfolio-dialog__thumbnails" data-portfolio-dialog-thumbnails
+                                role="group" aria-label="Fotos deste álbum"></div>
+                        </div>
+                    </div>
+                    <div class="beaute-portfolio-dialog__details">
+                        <button class="beaute-portfolio-dialog__close" type="button"
+                            data-portfolio-dialog-close aria-label="Fechar galeria">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                        </button>
+                        <span class="eyebrow">Portfólio editorial</span>
+                        <h3 id="beaute-portfolio-dialog-title" data-portfolio-dialog-title></h3>
+                        <p class="beaute-portfolio-dialog__occasion" data-portfolio-dialog-occasion></p>
+                        <p class="beaute-portfolio-dialog__credit" data-portfolio-dialog-credit></p>
+                        <a class="beaute-editorial-link" href="#contato" data-portfolio-reference>
+                            Quero usar este look como referência <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </div>
+            </dialog>
         </section>
 
         <section class="journey" id="experiencia" aria-labelledby="beaute-journey-title">
@@ -447,59 +529,46 @@
                     </div>
                 </div>
                 <div class="journey-experience">
-                    <ol class="journey-list" data-journey-list aria-label="Etapas da experiência Beauté"></ol>
+                    <ol class="journey-list" data-journey-list aria-label="Etapas da experiência Beauté, até o agendamento"></ol>
                 </div>
             </div>
         </section>
 
-        <section class="studio-space" id="espaco" aria-labelledby="beaute-backstage-title" data-space-mosaic>
+        <section class="studio-space" id="espaco" aria-labelledby="beaute-team-title"
+            data-space-mosaic data-beaute-team-mosaic>
             <div class="wrap">
-                <header class="studio-space-heading">
-                    <span class="eyebrow">O olhar Beauté</span>
-                    <div class="studio-space-intro">
-                        <h2 class="display" id="beaute-backstage-title">
-                            Beleza como forma de <em>expressão.</em>
-                        </h2>
-                        <p class="copy">
-                            Maquiagens e penteados pensados para valorizar a individualidade em cada ocasião.
-                        </p>
-                    </div>
+                <header class="studio-space-heading beaute-team-heading">
+                    <h2 class="display" id="beaute-team-title">
+                        Nossa equipe,<br><em>no seu espaço.</em>
+                    </h2>
+                    <p class="copy">
+                        Levamos a equipe e os equipamentos de<br class="beaute-team-support-break">
+                        maquiagem e penteado até o local combinado.
+                    </p>
                 </header>
-                <div class="space-mosaic" aria-describedby="beaute-mosaic-description">
-                    <figure class="space-tile" data-space-tile>
-                        <img src="../imagens/monica1.jpeg" alt="Retrato editorial de Mônica Lyra"
-                            loading="lazy" decoding="async">
-                        <figcaption class="space-tile-word" aria-hidden="true">EXPRESSÃO</figcaption>
+                <div class="space-mosaic beaute-team-mosaic">
+                    <figure class="space-tile beaute-team-tile beaute-team-tile--team" data-space-tile>
+                        <img src="imgs/espaco-equipe.webp"
+                            alt="Equipe de profissionais de beleza reunida"
+                            width="1800" height="1425" loading="lazy" decoding="async">
+                        <span class="space-tile-word" aria-hidden="true">Quem cuida da sua produção</span>
+                        <figcaption class="beaute-team-caption">Quem cuida da sua produção</figcaption>
                     </figure>
-                    <figure class="space-tile" data-space-tile>
-                        <img src="../imagens/monica2.jpeg" alt="Retrato editorial de Mônica Lyra"
-                            loading="lazy" decoding="async">
-                        <figcaption class="space-tile-word" aria-hidden="true">BELEZA</figcaption>
+                    <figure class="space-tile beaute-team-tile beaute-team-tile--equipment" data-space-tile>
+                        <img src="imgs/espaco-equipamentos.webp"
+                            alt="Maleta aberta com produtos de maquiagem, pincéis e ferramentas"
+                            width="1774" height="887" loading="lazy" decoding="async">
+                        <span class="space-tile-word" aria-hidden="true">O que levamos</span>
+                        <figcaption class="beaute-team-caption">O que levamos</figcaption>
                     </figure>
-                    <figure class="space-tile" data-space-tile>
-                        <img src="../imagens/monica3.jpeg" alt="Retrato editorial de Mônica Lyra"
-                            loading="lazy" decoding="async">
-                        <figcaption class="space-tile-word" aria-hidden="true">PRESENÇA</figcaption>
-                    </figure>
-                    <figure class="space-tile" data-space-tile>
-                        <img src="../beaute/imgs/hero-beaute.png" alt="Retrato editorial de beleza"
-                            loading="lazy" decoding="async">
-                        <figcaption class="space-tile-word" aria-hidden="true">ESTILO</figcaption>
-                    </figure>
-                    <figure class="space-tile" data-space-tile>
-                        <img src="../imagens/monica1.jpeg" alt="Retrato editorial de Mônica Lyra"
-                            loading="lazy" decoding="async">
-                        <figcaption class="space-tile-word" aria-hidden="true">ESSÊNCIA</figcaption>
-                    </figure>
-                    <figure class="space-tile" data-space-tile>
-                        <img src="../imagens/monica2.jpeg" alt="Retrato editorial de Mônica Lyra"
-                            loading="lazy" decoding="async">
-                        <figcaption class="space-tile-word" aria-hidden="true">ELEGÂNCIA</figcaption>
+                    <figure class="space-tile beaute-team-tile beaute-team-tile--arrival" data-space-tile>
+                        <img src="imgs/espaco-chegada.webp"
+                            alt="Profissional de beleza chegando ao local com uma maleta de atendimento"
+                            width="1672" height="941" loading="lazy" decoding="async">
+                        <span class="space-tile-word" aria-hidden="true">Chegada ao local</span>
+                        <figcaption class="beaute-team-caption">Chegada ao local</figcaption>
                     </figure>
                 </div>
-                <p class="space-mosaic-note" id="beaute-mosaic-description">
-                    Retratos editoriais da Mônica Lyra. Fotografias de trabalhos e bastidores serão incluídas após envio e autorização.
-                </p>
             </div>
         </section>
 

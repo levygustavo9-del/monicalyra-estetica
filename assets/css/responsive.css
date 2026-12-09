@@ -63,12 +63,12 @@
             .journey-step {
                 grid-template-columns: 62px minmax(0, 1fr);
                 gap: 12px;
-                min-height: 286px;
-                padding-bottom: 72px;
+                min-height: 260px;
+                padding-bottom: 56px;
             }
 
             .journey-step:last-child {
-                min-height: 210px;
+                min-height: 190px;
             }
 
             .journey-marker {
@@ -242,12 +242,12 @@
             .hero-title {
                 max-width: 480px;
                 margin-top: 22px;
-                font-size: clamp(59px, 13vw, 82px);
+                font-size: clamp(50px, 12vw, 64px);
             }
 
             .hero-copy {
                 max-width: 365px;
-                font-size: 13px;
+                font-size: 12px;
             }
 
             .hero-note {
@@ -255,7 +255,7 @@
             }
 
             .intro-strip {
-                padding-block: 19px;
+                padding-block: 14px;
             }
 
             .intro-strip-inner {
@@ -278,17 +278,17 @@
             }
 
             .section {
-                padding-block: 78px;
+                padding-block: 56px;
             }
 
             .section-heading {
                 display: block;
-                margin-bottom: 32px;
+                margin-bottom: 26px;
             }
 
             .section-heading .display {
                 margin: 15px 0;
-                font-size: clamp(46px, 11vw, 60px);
+                font-size: clamp(40px, 9.5vw, 48px);
             }
 
             .section-heading .copy {
@@ -302,7 +302,7 @@
 
             .treatment-card,
             .treatment-card:nth-child(n+4) {
-                min-height: 320px;
+                min-height: 300px;
                 grid-column: span 1;
             }
 
@@ -340,12 +340,12 @@
             }
 
             .about {
-                padding-block: 76px;
+                padding-block: 56px;
             }
 
             .about-grid {
                 grid-template-columns: 1fr;
-                gap: 55px;
+                gap: 40px;
             }
 
             .about-visual {
@@ -365,17 +365,17 @@
             }
 
             .about-copy .display {
-                font-size: clamp(48px, 11vw, 63px);
+                font-size: clamp(40px, 9.5vw, 50px);
             }
 
             .about-credentials {
-                margin-top: 65px;
-                padding-top: 38px;
+                margin-top: 48px;
+                padding-top: 30px;
             }
 
             .about-accordion-section {
-                margin-top: 65px;
-                padding-top: 38px;
+                margin-top: 48px;
+                padding-top: 30px;
             }
 
             .about-credentials-heading {
@@ -428,12 +428,12 @@
             }
 
             .differentials {
-                padding-block: 76px;
+                padding-block: 56px;
             }
 
             .differentials .display {
-                margin-bottom: 35px;
-                font-size: clamp(46px, 10vw, 60px);
+                margin-bottom: 28px;
+                font-size: clamp(40px, 9.5vw, 48px);
             }
 
             .differential-grid {
@@ -441,8 +441,8 @@
             }
 
             .differential-item {
-                min-height: 195px;
-                padding: 25px 16px 20px 0;
+                min-height: 175px;
+                padding: 22px 16px 18px 0;
                 border-bottom: .5px solid rgba(255, 255, 255, .16);
             }
 
@@ -459,7 +459,7 @@
             }
 
             .differential-item svg {
-                margin-bottom: 18px;
+                margin-bottom: 14px;
             }
 
             .differential-item h3 {
@@ -467,7 +467,7 @@
             }
 
             .journey {
-                padding-block: 82px;
+                padding-block: 60px;
             }
 
             .journey-artwork {
@@ -478,7 +478,7 @@
 
             .journey-heading {
                 display: block;
-                margin-bottom: 40px;
+                margin-bottom: 32px;
             }
 
             .journey-heading .eyebrow {
@@ -491,7 +491,7 @@
 
             .journey-heading .display {
                 margin: 0;
-                font-size: clamp(39px, 10.4vw, 58px);
+                font-size: clamp(36px, 9.2vw, 44px);
                 line-height: .98;
             }
 
@@ -517,12 +517,12 @@
             .journey-step {
                 grid-template-columns: 47px minmax(0, 1fr);
                 gap: 12px;
-                min-height: 275px;
-                padding-bottom: 52px;
+                min-height: 230px;
+                padding-bottom: 36px;
             }
 
             .journey-step:last-child {
-                min-height: 205px;
+                min-height: 180px;
                 padding-bottom: 0;
             }
 
@@ -554,20 +554,20 @@
             }
 
             .studio-space {
-                padding-block: 78px;
+                padding-block: 56px;
             }
 
             .studio-space-heading {
-                margin-bottom: 28px;
+                margin-bottom: 24px;
             }
 
             .studio-space-intro {
                 grid-template-columns: 1fr;
-                gap: 16px;
+                gap: 12px;
             }
 
             .studio-space-intro .display {
-                font-size: clamp(40px, 10vw, 58px);
+                font-size: clamp(36px, 9vw, 44px);
             }
 
             .studio-space-intro .copy {
@@ -590,15 +590,15 @@
             }
 
             .testimonials {
-                padding-block: 78px;
+                padding-block: 56px;
             }
 
             .testimonial-heading {
-                margin-bottom: 32px;
+                margin-bottom: 24px;
             }
 
             .testimonial-heading .display {
-                font-size: clamp(45px, 10vw, 58px);
+                font-size: clamp(38px, 9vw, 46px);
             }
 
             .experience-carousel-controls {
@@ -626,8 +626,36 @@
                 font-size: 29px;
             }
 
+            .faq {
+                padding-block: 64px;
+            }
+
+            .faq > .wrap {
+                gap: 28px;
+            }
+
+            .faq-heading .display {
+                font-size: clamp(40px, 9vw, 48px);
+            }
+
+            .hours-section {
+                padding-block: 58px;
+            }
+
+            .hours-heading {
+                margin-bottom: 28px;
+            }
+
+            .hours-heading .display {
+                font-size: clamp(38px, 9vw, 48px);
+            }
+
+            .hours-layout {
+                gap: 32px;
+            }
+
             .contact {
-                padding-block: 66px;
+                padding-block: 56px;
             }
 
             .contact-inner {
@@ -637,12 +665,12 @@
             }
 
             .contact .display {
-                font-size: clamp(43px, 10vw, 56px);
+                font-size: clamp(37px, 9vw, 46px);
             }
 
             .footer-top {
                 grid-template-columns: repeat(2, 1fr);
-                gap: 36px 22px;
+                gap: 28px 18px;
             }
 
             .footer-top> :first-child {
@@ -718,7 +746,7 @@
             }
 
             .hero-title {
-                font-size: 56px;
+                font-size: 48px;
             }
 
             .intro-item {
@@ -731,7 +759,11 @@
 
             .treatment-card,
             .treatment-card:nth-child(n+4) {
-                min-height: 285px;
+                min-height: 265px;
+            }
+
+            .treatment-card:last-child:nth-child(odd) {
+                min-height: 250px;
             }
 
             .treatment-content h3 {
