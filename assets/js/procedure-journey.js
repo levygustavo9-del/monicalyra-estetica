@@ -10,53 +10,72 @@
         {
             number: "01",
             title: "Primeiro contato",
-            description: "Conte a ocasião, a data e o serviço que você tem em mente."
+            description: "Conte a ocasião, a data e o serviço desejado."
         },
         {
             number: "02",
             title: "Alinhamento",
-            description: "Compartilhe suas referências, preferências e expectativas para a produção."
+            description: "Compartilhe referências e preferências para definir o estilo."
         },
         {
             number: "03",
             title: "Planejamento",
-            description: "Disponibilidade e detalhes da produção são conversados diretamente com a profissional."
+            description: "A disponibilidade e os detalhes são alinhados diretamente."
         },
         {
             number: "04",
             title: "Sua produção",
-            description: "Maquiagem e penteado são realizados conforme o estilo e a ocasião combinados."
+            description: "Maquiagem e penteado seguem o estilo combinado para a ocasião."
         },
         {
             number: "05",
             title: "Preparação para o momento",
-            description: "As orientações pertinentes à produção são alinhadas com a profissional."
+            description: "Revise os últimos detalhes e prepare-se para o momento."
+        },
+        {
+            number: "06",
+            title: "Próxima ocasião",
+            description: "Consulte a disponibilidade e alinhe os detalhes para reservar sua próxima produção.",
+            action: {
+                label: "Solicitar agendamento",
+                href: "#contato"
+            }
         }
     ] : [
         {
             number: "01",
             title: "O primeiro contato",
-            description: "Você conhece a marca e entra em contato pelo Instagram, WhatsApp, site, por indicação ou presencialmente."
+            description: "Entre em contato pelo canal que preferir."
         },
         {
             number: "02",
             title: "Atendimento personalizado",
-            description: "Entendemos suas expectativas, necessidades e objetivos, esclarecendo as primeiras dúvidas."
+            description: "Conversamos sobre suas necessidades e objetivos."
         },
         {
             number: "03",
             title: "Agendamento e preparação",
-            description: "Organizamos as próximas etapas do atendimento e as orientações necessárias."
+            description: "Alinhamos a data e as orientações necessárias."
         },
         {
             number: "04",
             title: "Dia do procedimento",
-            description: "Você é recebida para a realização do procedimento, com atenção, cuidado e profissionalismo."
+            description: "Realizamos o procedimento com atenção e cuidado."
         },
         {
             number: "05",
             title: "Acompanhamento",
-            description: "Após o procedimento, são fornecidas orientações e acompanhamento conforme as necessidades do atendimento."
+            description: "Receba orientações e acompanhe conforme o cuidado indicado."
+        },
+        {
+            number: "06",
+            title: "Seu próximo passo",
+            description: "Vamos planejar a continuidade do seu cuidado de acordo com as suas necessidades.",
+            action: {
+                label: "Agendar pelo WhatsApp",
+                href: "#contato",
+                whatsapp: true
+            }
         }
     ];
 
@@ -82,6 +101,30 @@
         description.textContent = step.description;
 
         copy.append(title, description);
+        if (step.action) {
+            const action = document.createElement("a");
+            action.className = "journey-step-cta";
+            action.href = step.action.href;
+            action.textContent = step.action.label;
+            if (step.action.whatsapp) {
+                action.dataset.whatsappLink = "";
+            }
+
+            const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            arrow.setAttribute("viewBox", "0 0 24 24");
+            arrow.setAttribute("fill", "none");
+            arrow.setAttribute("stroke", "currentColor");
+            arrow.setAttribute("stroke-width", "1.6");
+            arrow.setAttribute("aria-hidden", "true");
+
+            const arrowPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            arrowPath.setAttribute("d", "M4 12h15m-6-6 6 6-6 6");
+            arrow.append(arrowPath);
+            action.append(arrow);
+            copy.append(action);
+            item.classList.add("journey-step--cta");
+        }
+
         item.append(marker, copy);
         journeyList.append(item);
 

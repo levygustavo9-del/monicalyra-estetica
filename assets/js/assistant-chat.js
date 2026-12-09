@@ -236,9 +236,13 @@
         invite.classList.add("is-dismissed");
         invite.setAttribute("aria-hidden", "true");
         launcher.removeAttribute("aria-describedby");
-    } else {
+    } else if (!window.matchMedia("(max-width: 768px)").matches) {
         invite.setAttribute("aria-hidden", "false");
         inviteTimer = window.setTimeout(() => invite.classList.add("is-visible"), 850);
+    } else {
+        invite.classList.add("is-dismissed");
+        invite.setAttribute("aria-hidden", "true");
+        launcher.removeAttribute("aria-describedby");
     }
 
     const scrollToLatest = () => {
