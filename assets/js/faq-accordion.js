@@ -42,4 +42,34 @@
             });
         });
     });
+
+    const mobileQuery = window.matchMedia("(max-width: 768px)");
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "faq-more-toggle";
+    toggle.textContent = "Ver outras dúvidas";
+
+    const syncFaqMobileState = () => {
+        if (mobileQuery.matches) {
+            if (!toggle.isConnected) {
+                accordion.append(toggle);
+            }
+            accordion.classList.remove("is-expanded");
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.textContent = "Ver outras dúvidas";
+        } else {
+            accordion.classList.remove("is-expanded");
+            toggle.remove();
+        }
+    };
+
+    toggle.addEventListener("click", () => {
+        const expanded = !accordion.classList.contains("is-expanded");
+        accordion.classList.toggle("is-expanded", expanded);
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.textContent = expanded ? "Recolher dúvidas" : "Ver outras dúvidas";
+    });
+
+    syncFaqMobileState();
+    mobileQuery.addEventListener?.("change", syncFaqMobileState);
 })();

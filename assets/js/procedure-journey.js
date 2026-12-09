@@ -10,27 +10,27 @@
         {
             number: "01",
             title: "Primeiro contato",
-            description: "Conte a ocasião, a data e o serviço que você tem em mente. Compartilhe também o resultado que deseja e qualquer detalhe importante para entender o que procura."
+            description: "Conte a ocasião, a data e o serviço desejado."
         },
         {
             number: "02",
             title: "Alinhamento",
-            description: "Compartilhe suas referências, preferências e expectativas para a produção. Conversem sobre cores, acabamento e detalhes que ajudam a definir o estilo ideal para você."
+            description: "Compartilhe referências e preferências para definir o estilo."
         },
         {
             number: "03",
             title: "Planejamento",
-            description: "Disponibilidade e detalhes da produção são conversados diretamente com a profissional. Alinhem os serviços escolhidos, a sequência do atendimento e os preparativos necessários."
+            description: "A disponibilidade e os detalhes são alinhados diretamente."
         },
         {
             number: "04",
             title: "Sua produção",
-            description: "Maquiagem e penteado são realizados conforme o estilo e a ocasião combinados. Cada etapa segue as escolhas definidas no planejamento, com atenção ao acabamento e ao seu conforto."
+            description: "Maquiagem e penteado seguem o estilo combinado para a ocasião."
         },
         {
             number: "05",
             title: "Preparação para o momento",
-            description: "As orientações pertinentes à produção são alinhadas com a profissional. Revise os últimos detalhes e prepare-se para aproveitar a ocasião com tranquilidade."
+            description: "Revise os últimos detalhes e prepare-se para o momento."
         },
         {
             number: "06",
@@ -45,27 +45,27 @@
         {
             number: "01",
             title: "O primeiro contato",
-            description: "Você conhece a marca e entra em contato pelo Instagram, WhatsApp, site, por indicação ou presencialmente."
+            description: "Entre em contato pelo canal que preferir."
         },
         {
             number: "02",
             title: "Atendimento personalizado",
-            description: "Entendemos suas expectativas, necessidades e objetivos, esclarecendo as primeiras dúvidas."
+            description: "Conversamos sobre suas necessidades e objetivos."
         },
         {
             number: "03",
             title: "Agendamento e preparação",
-            description: "Organizamos as próximas etapas do atendimento e as orientações necessárias."
+            description: "Alinhamos a data e as orientações necessárias."
         },
         {
             number: "04",
             title: "Dia do procedimento",
-            description: "Você é recebida para a realização do procedimento, com atenção, cuidado e profissionalismo."
+            description: "Realizamos o procedimento com atenção e cuidado."
         },
         {
             number: "05",
             title: "Acompanhamento",
-            description: "Após o procedimento, são fornecidas orientações e acompanhamento conforme as necessidades do atendimento."
+            description: "Receba orientações e acompanhe conforme o cuidado indicado."
         },
         {
             number: "06",
