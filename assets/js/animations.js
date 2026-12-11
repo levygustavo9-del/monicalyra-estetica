@@ -14,7 +14,10 @@
 
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-            entry.target.classList.toggle("is-visible", entry.isIntersecting);
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+            }
         });
     }, { threshold: 0.12, rootMargin: "0px 0px -4% 0px" });
 

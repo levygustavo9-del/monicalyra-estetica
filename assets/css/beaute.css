@@ -212,6 +212,14 @@ body.beaute-site {
     transition: transform .35s var(--bt-ease);
 }
 
+.beaute-header-cta .icon-arrow,
+.beaute-text-link .icon-arrow,
+.beaute-button .icon-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .beaute-header-cta:hover span,
 .beaute-text-link:hover span,
 .beaute-button:hover span {
@@ -3078,7 +3086,7 @@ html[data-brand="beaute"] {
     }
 
     .beaute-site .beaute-editorial-portfolio {
-        padding: 56px 16px 48px;
+        padding: 0px 16px 48px;
         overflow-x: clip;
     }
 
@@ -3390,8 +3398,11 @@ html[data-brand="beaute"] {
 }
 
 .beaute-site .beaute-editorial-feature__more {
+    display: inline-flex;
     position: relative;
     z-index: 3;
+    align-items: center;
+    gap: 4px;
     min-height: 44px;
     margin-top: 2px;
     padding: 6px 0;
@@ -3657,9 +3668,13 @@ html[data-brand="beaute"] {
 .beaute-site .beaute-team-tile__details {
     position: absolute;
     z-index: 4;
-    top: 12px;
-    right: 12px;
-    padding: 6px 0 6px 6px;
+    inset: 0;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 12px;
     border: 0;
     color: var(--bt-white);
     background: transparent;
@@ -3964,8 +3979,7 @@ html[data-brand="beaute"] {
     }
 
     .beaute-site .beaute-team-tile__details {
-        top: 7px;
-        right: 8px;
+        padding: 7px 8px;
         font-size: 10px;
     }
 
