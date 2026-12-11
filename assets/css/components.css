@@ -315,6 +315,233 @@
     background: rgba(255, 253, 250, .45);
 }
 
+.form-error,
+.beaute-form-error {
+    display: none;
+    margin: 0;
+    color: #9c3434;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.form-error:not(:empty),
+.beaute-form-error:not(:empty) {
+    display: block;
+}
+
+.contact-cta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 460px;
+    overflow: hidden;
+    color: var(--contact-cta-ink, var(--ink));
+    background: var(--contact-cta-background, var(--sand));
+}
+
+.contact-cta__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(34px, 6vw, 88px);
+}
+
+.contact-cta__brand {
+    margin-bottom: 24px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.contact-cta__copy h2 {
+    max-width: 610px;
+    margin: 0 0 16px;
+    font-family: var(--contact-cta-serif, var(--serif));
+    font-size: clamp(40px, 5vw, 66px);
+    font-weight: 400;
+    line-height: 1.04;
+}
+
+.contact-cta__copy h2 em {
+    font-weight: 400;
+}
+
+.contact-cta__copy p {
+    max-width: 490px;
+    margin: 0;
+    color: var(--contact-cta-copy, var(--ink-soft));
+    font-size: clamp(14px, 1.25vw, 17px);
+    line-height: 1.75;
+}
+
+.contact-cta__button {
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 28px;
+    padding: 13px 20px;
+    border: 1px solid var(--contact-cta-button-background, var(--ink));
+    color: var(--contact-cta-button-ink, var(--white));
+    background: var(--contact-cta-button-background, var(--ink));
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    transition: transform .3s ease, color .3s ease, background-color .3s ease;
+}
+
+.contact-cta__button:hover {
+    transform: translateY(-2px);
+    color: var(--contact-cta-button-hover-ink, var(--ink));
+    background: var(--contact-cta-button-hover-background, transparent);
+}
+
+.contact-cta__button svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+}
+
+.contact-cta__button:focus-visible,
+.intake-back:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+.contact-cta__image {
+    height: clamp(460px, 48vw, 560px);
+    min-width: 0;
+    overflow: hidden;
+}
+
+.contact-cta__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.intake-page {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    color: var(--intake-ink, var(--ink));
+    background: var(--intake-background, var(--paper));
+}
+
+.intake-header {
+    border-bottom: 1px solid var(--intake-line, var(--line));
+}
+
+.intake-header__inner {
+    display: flex;
+    width: min(calc(100% - 40px), var(--content));
+    min-height: 76px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-inline: auto;
+}
+
+.intake-brand {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+}
+
+.intake-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+}
+
+.intake-back svg {
+    width: 16px;
+    height: 16px;
+}
+
+.intake-main {
+    width: min(calc(100% - 40px), 900px);
+    flex: 1;
+    margin: 0 auto;
+    padding-block: clamp(34px, 6vw, 70px) 76px;
+}
+
+.intake-heading {
+    max-width: 760px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.intake-heading .eyebrow {
+    margin-bottom: 14px;
+}
+
+.intake-heading h1 {
+    margin: 0 0 14px;
+    font-family: var(--contact-cta-serif, var(--serif));
+    font-size: clamp(40px, 5.2vw, 62px);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.intake-heading p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--intake-soft, var(--ink-soft));
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.intake-panel {
+    padding: clamp(20px, 4vw, 42px);
+    border: 1px solid var(--intake-line, var(--line));
+    background: var(--intake-surface, var(--white));
+}
+
+.intake-page .contact-form {
+    width: 100%;
+    max-width: none;
+    flex: none;
+}
+
+.intake-page .form-field label {
+    font-size: 11px;
+}
+
+.intake-page .form-field input,
+.intake-page .form-field select,
+.intake-page .form-field textarea {
+    min-height: 48px;
+    font-size: 14px;
+}
+
+.intake-page .service-request-availability-note,
+.intake-page .beaute-form-note {
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.intake-page .form-field :focus-visible {
+    outline: 2px solid var(--intake-accent, var(--bronze));
+    outline-offset: 2px;
+}
+
+.intake-footer {
+    padding: 18px 20px;
+    color: var(--intake-soft, var(--ink-soft));
+    font-size: 11px;
+    text-align: center;
+}
+
+.intake-footer p {
+    margin: 0;
+}
+
 .legal-page {
     min-height: 100vh;
     padding-block: 34px 72px;
@@ -543,6 +770,63 @@
     .service-request-form {
         grid-template-columns: 1fr;
         gap: 12px;
+    }
+
+    .intake-header__inner {
+        width: min(calc(100% - 32px), var(--content));
+        min-height: 66px;
+    }
+
+    .intake-back {
+        font-size: 11px;
+    }
+
+    .intake-main {
+        width: min(calc(100% - 32px), 900px);
+        padding-block: 34px 48px;
+    }
+
+    .intake-heading {
+        margin-bottom: 22px;
+        text-align: left;
+    }
+
+    .intake-heading p {
+        margin-inline: 0;
+        font-size: 13px;
+    }
+
+    .intake-panel {
+        padding: 18px 15px;
+    }
+}
+
+@media (max-width: 760px) {
+    .contact-cta {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-cta__copy {
+        order: 1;
+        padding: 34px 24px 28px;
+    }
+
+    .contact-cta__copy h2 {
+        font-size: clamp(38px, 10vw, 52px);
+    }
+
+    .contact-cta__button {
+        margin-top: 22px;
+    }
+
+    .contact-cta__image,
+    .contact-cta__image img {
+        min-height: 0;
+        height: clamp(260px, 72vw, 330px);
+    }
+
+    .contact-cta__image {
+        order: 2;
     }
 }
 

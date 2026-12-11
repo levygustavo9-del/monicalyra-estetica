@@ -2313,6 +2313,138 @@ img {
     gap: 36px;
 }
 
+.contact-cta.contact-cta--esthetique {
+    --contact-cta-background: var(--cream);
+    --contact-cta-ink: var(--ink);
+    --contact-cta-copy: var(--ink-soft);
+    --contact-cta-button-background: var(--ink);
+    --contact-cta-button-ink: var(--white);
+    --contact-cta-button-hover-background: transparent;
+    --contact-cta-button-hover-ink: var(--ink);
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--ink);
+    background: var(--cream);
+}
+
+.contact-cta--esthetique::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(247, 243, 237, .28) 0%, rgba(247, 243, 237, .12) 42%, transparent 68%),
+        linear-gradient(0deg, var(--ink) 0%, rgba(95, 45, 20, .64) 12%, transparent 36%);
+    content: "";
+    pointer-events: none;
+}
+
+.contact-cta--esthetique .contact-cta__image {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: var(--cream);
+}
+
+.contact-cta--esthetique .contact-cta__image picture,
+.contact-cta--esthetique .contact-cta__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.contact-cta--esthetique .contact-cta__image img {
+    object-fit: cover;
+    object-position: center 48%;
+}
+
+.contact-cta--esthetique .contact-cta__copy {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: min(760px, 58%);
+    height: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(20px, 5svh, 64px) clamp(24px, 6vw, 92px);
+    color: var(--ink);
+}
+
+.contact-cta--esthetique .contact-cta__brand {
+    margin-bottom: clamp(8px, 2.2svh, 18px);
+    color: var(--ink-soft);
+}
+
+.contact-cta--esthetique .contact-cta__copy h2 {
+    max-width: 620px;
+    margin-bottom: clamp(8px, 1.5svh, 16px);
+    color: var(--ink);
+    font-size: clamp(32px, min(4.2vw, 8svh), 66px);
+}
+
+.contact-cta--esthetique .contact-cta__copy p {
+    max-width: 490px;
+    color: var(--ink-soft);
+    font-size: clamp(14px, 1.2vw, 17px);
+}
+
+.contact-cta--esthetique .contact-cta__button {
+    min-height: clamp(46px, 6.8svh, 52px);
+    margin-top: clamp(12px, 2.4svh, 24px);
+}
+
+@media (max-width: 768px) {
+    .contact-cta--esthetique::after {
+        background:
+            linear-gradient(0deg, var(--ink) 0%, rgba(95, 45, 20, .76) 12%,
+                rgba(28, 19, 14, .96) 30%, rgba(28, 19, 14, .82) 48%, rgba(28, 19, 14, .08) 82%);
+    }
+
+    .contact-cta--esthetique .contact-cta__image img {
+        object-position: center;
+    }
+
+    .contact-cta--esthetique .contact-cta__copy {
+        --contact-cta-button-background: var(--cream);
+        --contact-cta-button-ink: var(--ink);
+        --contact-cta-button-hover-ink: var(--white);
+        width: 100%;
+        justify-content: flex-end;
+        padding: clamp(18px, 3svh, 28px) 24px max(60px, calc(env(safe-area-inset-bottom) + 28px));
+        color: var(--white);
+    }
+
+    .contact-cta--esthetique .contact-cta__brand {
+        color: var(--sand);
+    }
+
+    .contact-cta--esthetique .contact-cta__copy h2 {
+        color: var(--white);
+    }
+
+    .contact-cta--esthetique .contact-cta__copy p {
+        color: rgba(255, 253, 250, .9);
+    }
+
+    .contact-cta--esthetique .contact-cta__copy h2 {
+        font-size: clamp(30px, min(8.8vw, 5.5svh), 48px);
+    }
+
+    .contact-cta--esthetique .contact-cta__button {
+        min-height: clamp(46px, 6svh, 52px);
+        margin-top: clamp(12px, 2.4svh, 20px);
+    }
+}
+
 
 
 .contact .display {
@@ -2655,19 +2787,19 @@ img {
 
 .hours-section.hours-section--esthetique {
     padding-block: clamp(72px, 7vw, 96px);
-    color: var(--white);
-    background-color: var(--ink);
+    color: var(--ink);
+    background-color: var(--cream);
     background-image:
         radial-gradient(circle at 100% 0,
             transparent 0 150px,
-            rgba(231, 205, 182, .22) 151px 152px,
+            rgba(173, 106, 61, .16) 151px 152px,
             transparent 153px 188px,
-            rgba(231, 205, 182, .14) 189px 190px,
+            rgba(173, 106, 61, .11) 189px 190px,
             transparent 191px 232px,
-            rgba(231, 205, 182, .09) 233px 234px,
+            rgba(173, 106, 61, .07) 233px 234px,
             transparent 235px),
-        radial-gradient(ellipse at 88% 12%, rgba(173, 106, 61, .2), transparent 38%),
-        linear-gradient(132deg, rgba(112, 64, 38, .68), transparent 48%, rgba(28, 19, 14, .42));
+        radial-gradient(ellipse at 88% 12%, rgba(173, 106, 61, .08), transparent 38%),
+        linear-gradient(132deg, rgba(255, 253, 250, .75), transparent 48%, rgba(232, 217, 200, .38));
 }
 
 .hours-section--esthetique .hours-heading {
@@ -2678,17 +2810,17 @@ img {
 
 .hours-section--esthetique .hours-heading .eyebrow {
     margin-bottom: 12px;
-    color: #d5ab87;
+    color: var(--bronze);
 }
 
 .hours-section--esthetique .hours-heading .display {
     margin: 0;
-    color: var(--white);
+    color: var(--ink);
     font-size: clamp(44px, 5vw, 60px);
 }
 
 .hours-section--esthetique .hours-heading .display em {
-    color: #d5ab87;
+    color: var(--bronze);
 }
 
 .hours-section--esthetique .hours-layout {
@@ -2707,7 +2839,7 @@ img {
     width: 30px;
     height: 30px;
     flex: 0 0 30px;
-    color: #d5ab87;
+    color: var(--bronze);
 }
 
 .hours-section--esthetique .hours-list {
@@ -2719,18 +2851,18 @@ img {
     align-items: center;
     gap: 12px;
     padding-block: 9px;
-    border-color: rgba(255, 253, 250, .16);
+    border-color: var(--line);
     font-size: 15px;
     transition: background-color .25s var(--ease-smooth), color .25s var(--ease-smooth);
 }
 
 .hours-section--esthetique .hours-row dd {
     max-width: 100%;
-    color: rgba(255, 253, 250, .78);
+    color: var(--ink-soft);
 }
 
 .hours-section--esthetique .hours-row--appointment dd {
-    color: var(--sand);
+    color: var(--bronze);
     letter-spacing: 0;
 }
 
@@ -2743,9 +2875,9 @@ img {
     gap: 10px;
     margin-top: 20px;
     padding: 10px 18px;
-    border-color: var(--sand);
-    background: var(--sand);
-    color: var(--ink);
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--white);
     font-size: 14px;
     letter-spacing: 0;
     text-align: center;
@@ -2754,9 +2886,9 @@ img {
 
 .hours-section--esthetique .hours-contact-link--whatsapp:hover {
     transform: translateY(-1px);
-    border-color: var(--white);
-    background: var(--white);
-    color: var(--ink);
+    border-color: var(--bronze);
+    background: var(--bronze);
+    color: var(--white);
 }
 
 .hours-section--esthetique .hours-contact-link--whatsapp:active {
@@ -2785,7 +2917,7 @@ img {
 
 .hours-section--esthetique .location-content {
     padding-top: 22px;
-    border-top: .5px solid rgba(255, 253, 250, .2);
+    border-top: .5px solid var(--line);
 }
 
 .hours-section--esthetique .location-details {
@@ -2800,18 +2932,18 @@ img {
 }
 
 .hours-section--esthetique .location-address strong {
-    color: var(--white);
+    color: var(--ink);
     font-weight: 600;
 }
 
 .hours-section--esthetique .location-address span {
-    color: rgba(255, 253, 250, .76);
+    color: var(--ink-soft);
     font-size: 14px;
 }
 
 .hours-section--esthetique .location-map {
     height: clamp(260px, 23vw, 310px);
-    border-color: rgba(255, 253, 250, .2);
+    border-color: var(--line);
 }
 
 .hours-section--esthetique .location-links {
@@ -2826,7 +2958,7 @@ img {
     border: 0;
     border-radius: 0;
     padding: 8px 0;
-    color: var(--sand);
+    color: var(--ink);
     font-size: 14px;
     letter-spacing: 0;
     text-decoration: underline;
@@ -2838,7 +2970,7 @@ img {
 .hours-section--esthetique .location-links a:first-child {
     min-width: 150px;
     padding-inline: 16px;
-    border: 1px solid rgba(232, 217, 200, .66);
+    border: 1px solid var(--bronze-light);
     border-radius: 999px;
     text-decoration: none;
 }
@@ -2849,13 +2981,13 @@ img {
 }
 
 .hours-section--esthetique .location-links a:hover {
-    color: var(--white);
+    color: var(--bronze);
 }
 
 .hours-section--esthetique .location-links a:first-child:hover {
-    border-color: var(--white);
-    background: var(--white);
-    color: var(--ink);
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--white);
 }
 
 .hours-section--esthetique .location-email {
@@ -2864,7 +2996,7 @@ img {
     align-items: center;
     gap: 12px;
     margin-top: 14px;
-    color: rgba(255, 253, 250, .82);
+    color: var(--ink-soft);
     font-size: 14px;
 }
 
@@ -2872,27 +3004,27 @@ img {
     width: 20px;
     height: 20px;
     flex: 0 0 20px;
-    color: #d5ab87;
+    color: var(--bronze);
     transition: transform .25s var(--ease-smooth), color .25s var(--ease-smooth);
 }
 
 .hours-section--esthetique .location-email:hover {
-    color: var(--white);
+    color: var(--bronze);
 }
 
 .hours-section--esthetique .location-links a:focus-visible,
 .hours-section--esthetique .location-email:focus-visible,
 .hours-section--esthetique .hours-contact-link--whatsapp:focus-visible {
-    outline-color: var(--sand);
+    outline-color: var(--bronze);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .hours-section--esthetique .hours-row:hover {
-        background-color: rgba(232, 217, 200, .08);
+        background-color: rgba(95, 45, 20, .04);
     }
 
     .hours-section--esthetique .hours-row:hover dt {
-        color: var(--sand);
+        color: var(--bronze);
     }
 
     .hours-section--esthetique .hours-contact-link--whatsapp:hover {
@@ -2905,7 +3037,7 @@ img {
 
     .hours-section--esthetique .location-email:hover svg {
         transform: translateX(2px);
-        color: var(--bronze-light);
+        color: var(--bronze);
     }
 }
 

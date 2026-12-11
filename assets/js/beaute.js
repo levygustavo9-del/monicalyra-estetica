@@ -54,6 +54,25 @@
     const dialogClose = document.querySelector(".beaute-dialog__close");
     const dialogContact = document.querySelector("[data-dialog-contact]");
     let activeServiceTrigger = null;
+    const serviceField = document.querySelector("#beaute-service");
+    const requestedService = new URLSearchParams(window.location.search).get("service");
+
+    if (serviceField && requestedService
+        && [...serviceField.options].some(({ value }) => value === requestedService)) {
+        serviceField.value = requestedService;
+    }
+    const notesField = document.querySelector("#beaute-notes");
+    if (notesField) {
+        try {
+            const reference = window.sessionStorage.getItem("beaute-pre-atendimento-reference");
+            if (reference) {
+                notesField.value = reference;
+                window.sessionStorage.removeItem("beaute-pre-atendimento-reference");
+            }
+        } catch (error) {
+            console.warn("Não foi possível recuperar a referência da produção nesta sessão.", error);
+        }
+    }
 
     if (dialog && typeof dialog.showModal === "function") {
         document.querySelectorAll("[data-service]").forEach((button) => {
@@ -65,6 +84,7 @@
                 }
 
                 activeServiceTrigger = button;
+                dialogContact.href = `pre-atendimento.html?service=${encodeURIComponent(button.dataset.service)}`;
                 dialogTitle.textContent = details.title;
                 dialogDescription.textContent = details.description;
                 dialogOccasion.textContent = details.occasion;
@@ -131,6 +151,28 @@
     const copyButton = document.querySelector("[data-copy-message]");
 
     if (inquiryForm && formStatus && messagePreview && messageField) {
+        inquiryForm.querySelectorAll("input, select, textarea").forEach((field) => {
+            const error = inquiryForm.querySelector(`#${field.id}-error`);
+            if (!error) {
+                return;
+            }
+            const updateError = () => {
+                field.setAttribute("aria-invalid", String(!field.validity.valid));
+                error.textContent = field.validity.valid ? "" : field.validationMessage;
+            };
+            field.addEventListener("invalid", updateError);
+            field.addEventListener("input", () => {
+                if (field.getAttribute("aria-invalid") === "true") {
+                    updateError();
+                }
+            });
+            field.addEventListener("change", () => {
+                if (field.getAttribute("aria-invalid") === "true") {
+                    updateError();
+                }
+            });
+        });
+
         inquiryForm.addEventListener("submit", (event) => {
             event.preventDefault();
             if (!inquiryForm.reportValidity()) {
@@ -142,7 +184,7 @@
                 ["Nome", formData.get("name")],
                 ["WhatsApp", formData.get("whatsapp")],
                 ["E-mail", formData.get("email")],
-                ["Serviço", formData.get("service")],
+                ["Serviço", inquiryForm.querySelector("#beaute-service").selectedOptions[0].textContent.trim()],
                 ["Ocasião", formData.get("occasion")],
                 ["Data", formData.get("date")],
                 ["Cidade ou local", formData.get("city")],

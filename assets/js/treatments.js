@@ -193,14 +193,6 @@
     const closeButton = dialog?.querySelector(".treatment-dialog-close");
     const contactLink = dialog?.querySelector(".treatment-dialog-contact");
 
-    const resolveServiceArea = () => {
-        const context = `${document.body.dataset.serviceArea || ""} ${window.location.pathname}`
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .toLowerCase();
-        return context.includes("beaute") ? "Beauté" : "Estética";
-    };
-
     if (!grid && !dialog) {
         return;
     }
@@ -268,22 +260,8 @@
                 dialogContent.append(sectionTitle, paragraph);
             });
 
-            const whatsappPhone = contactLink?.dataset.whatsappPhone;
-            if (contactLink && /^\d{8,15}$/.test(whatsappPhone || "")) {
-                const area = treatment.area || resolveServiceArea();
-                const message = [
-                    `Olá! Estava navegando pelo site da Mônica Lyra na área de ${area} e gostaria de saber mais informações sobre o serviço ${treatment.name}.`,
-                    "",
-                    `Poderiam me explicar um pouco mais sobre esse procedimento e como funciona o atendimento?`
-                ].join("\n");
-                contactLink.href = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`;
-                contactLink.target = "_blank";
-                contactLink.rel = "noopener noreferrer";
-            } else if (contactLink) {
-                contactLink.href = "#contato";
-                contactLink.removeAttribute("target");
-                contactLink.removeAttribute("rel");
-                console.error("Não foi possível preparar o contato do tratamento pelo WhatsApp.");
+            if (contactLink) {
+                contactLink.href = `pages/pre-atendimento.html?service=${encodeURIComponent(treatment.id)}`;
             }
 
             dialog.showModal();

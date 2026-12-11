@@ -26,29 +26,29 @@
         rel="stylesheet">
     <link rel="preload" as="image" href="imagens/logo-monica-lyra.webp" fetchpriority="high">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
-    <link rel="stylesheet" href="assets/css/style.css?v=vector-arrows-20261211-1"
+    <link rel="stylesheet" href="assets/css/style.css?v=esthetique-cta-fade-location-20261211-1"
         data-transition-critical>
-    <link rel="stylesheet" href="assets/css/components.css?v=vector-arrows-20261211-1"
+    <link rel="stylesheet" href="assets/css/components.css?v=intake-flow-20261211-2"
         data-transition-critical>
-    <link rel="stylesheet" href="assets/css/responsive.css?v=vector-arrows-20261211-1"
+    <link rel="stylesheet" href="assets/css/responsive.css?v=intake-flow-20261211-2"
         data-transition-critical>
-    <link rel="stylesheet" href="assets/css/assistant-chat.css?v=assistant-location-map-20261209-1">
+    <link rel="stylesheet" href="assets/css/assistant-chat.css?v=intake-flow-20261211-2">
     <link rel="stylesheet" href="assets/css/preloader.css?v=brand-effects-1"
         data-transition-critical>
     <script defer src="assets/js/navigation.js"></script>
     <script defer src="assets/js/brand-transition.js?v=brand-effects-1"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
-    <script defer src="assets/js/treatments.js"></script>
+    <script defer src="assets/js/treatments.js?v=intake-flow-20261211-2"></script>
     <script defer src="assets/js/treatments-carousel.js"></script>
     <script defer src="assets/js/experiences-carousel.js?v=journey-motion-20261110-1"></script>
-    <script defer src="assets/js/procedure-journey.js?v=journey-cta-step6-20261207-1"></script>
-    <script defer src="assets/js/main.js"></script>
+    <script defer src="assets/js/procedure-journey.js?v=intake-flow-20261211-2"></script>
+    <script defer src="assets/js/main.js?v=intake-flow-20261211-2"></script>
     <script defer src="assets/js/space-mosaic.js?v=space-mosaic-7"></script>
     <script defer src="assets/js/faq-accordion.js"></script>
     <script defer src="assets/js/location-hours.js?v=hours-location-map-20261209-1"></script>
     <script defer src="assets/js/animations.js?v=scroll-reveal-once-20261211-1"></script>
-    <script defer src="assets/js/service-request.js"></script>
-    <script defer src="assets/js/assistant-chat.js?v=assistant-20261118-6"></script>
+    <script defer src="assets/js/service-request.js?v=intake-flow-20261211-2"></script>
+    <script defer src="assets/js/assistant-chat.js?v=esthetique-mobile-invite-20261211-1"></script>
 </head>
 
 <body data-service-area="estetica">
@@ -118,7 +118,7 @@
                         </svg>
                     </a>
                 </div>
-                <a class="button button--outline" href="#contato" data-whatsapp-link>
+                <a class="button button--outline" href="pages/pre-atendimento.html">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                         <path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.1-3.4A8.4 8.4 0 1 1 20 11.5Z" />
                         <path
@@ -143,7 +143,7 @@
                     <h1 class="hero-title" id="hero-title">Embelezar é a minha <em>arte</em>.</h1>
                     <p class="hero-copy">Ciência, cuidado e delicadeza em uma jornada de beleza que respeita a sua
                         essência.</p>
-                    <a class="button" href="#contato">
+                    <a class="button" href="pages/pre-atendimento.html">
                         Agende sua consulta
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
                             aria-hidden="true">
@@ -229,7 +229,7 @@
                 <h2 class="display" id="treatment-dialog-title"></h2>
                 <div class="treatment-dialog-content"></div>
                 <p class="treatment-dialog-notice">As informações são gerais e não substituem uma avaliação profissional. Indicação, técnica, cuidados e resultados variam conforme cada pessoa.</p>
-                <a class="button treatment-dialog-contact" href="#contato">Converse sobre esse tratamento</a>
+                <a class="button treatment-dialog-contact" href="pages/pre-atendimento.html">Converse sobre esse tratamento</a>
             </div>
         </dialog>
 
@@ -408,7 +408,7 @@
                         loading="lazy" decoding="async">
                     <div class="faq-contact">
                         <a class="faq-contact-link"
-                            href="#contato">
+                            href="pages/pre-atendimento.html">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
                                 aria-hidden="true">
                                 <path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.1-3.4A8.4 8.4 0 1 1 20 11.5Z" />
@@ -566,8 +566,8 @@
                         <p class="sr-only" data-opening-status data-state="unknown" role="status" aria-live="polite">
                             <span data-opening-status-text>Horários sujeitos à confirmação</span>
                         </p>
-                        <a class="hours-contact-link hours-contact-link--whatsapp" href="#contato"
-                            data-whatsapp-link aria-label="Agendar pelo WhatsApp">
+                        <a class="hours-contact-link hours-contact-link--whatsapp" href="pages/pre-atendimento.html"
+                            aria-label="Agendar pelo WhatsApp">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
                                 aria-hidden="true">
                                 <path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.1-3.4A8.4 8.4 0 1 1 20 11.5Z" />
@@ -635,86 +635,30 @@
             </div>
         </section>
 
-        <section class="contact" id="contato" aria-labelledby="contact-title">
-            <div class="wrap contact-inner reveal reveal--fade">
-                <div>
-                    <span class="eyebrow">Vamos conversar</span>
-                    <h2 class="display" id="contact-title">Agende sua <em>avaliação</em></h2>
-                    
-                </div>
-                <form class="contact-form service-request-form" id="service-request-form"
-                    data-service-request-form aria-labelledby="contact-title"
-                    aria-describedby="service-request-availability-note service-request-privacy service-request-status">
-                    <div class="form-field service-request-field--wide">
-                        <label for="service-request-name">Nome completo</label>
-                        <input id="service-request-name" name="fullName" type="text" autocomplete="off"
-                            maxlength="120" required>
-                    </div>
-                    <div class="form-field">
-                        <label for="service-request-cpf">CPF</label>
-                        <input id="service-request-cpf" name="cpf" type="text" inputmode="numeric"
-                            autocomplete="off" placeholder="000.000.000-00" maxlength="14" required>
-                    </div>
-                    <div class="form-field">
-                        <label for="service-request-email">E-mail</label>
-                        <input id="service-request-email" name="email" type="email" autocomplete="off"
-                            maxlength="254" required>
-                    </div>
-                    <div class="form-field">
-                        <label for="service-request-phone">Telefone / WhatsApp</label>
-                        <input id="service-request-phone" name="phone" type="tel" inputmode="tel"
-                            autocomplete="off" placeholder="(00) 00000-0000" maxlength="15" required>
-                    </div>
-                    <div class="form-field">
-                        <label for="service-request-birthdate">Data de nascimento</label>
-                        <input id="service-request-birthdate" name="birthDate" type="date"
-                            autocomplete="off" required>
-                    </div>
-                    <div class="form-field service-request-field--wide">
-                        <label for="service-request-area">Atendimento para</label>
-                        <select id="service-request-area" name="serviceArea" required>
-                            <option value="estetica">Estética</option>
-                            <option value="beaute">Beauté</option>
-                        </select>
-                    </div>
-                    <div class="form-field service-request-field--wide">
-                        <label for="service-request-treatment">Tratamento ou serviço de interesse</label>
-                        <select id="service-request-treatment" name="treatment" required>
-                            <option value="" selected disabled>Selecione a área de atendimento</option>
-                        </select>
-                    </div>
-                    <div class="form-field service-request-field--wide">
-                        <label for="service-request-availability">Dia e horário de preferência</label>
-                        <select id="service-request-availability" name="availability" required>
-                            <option value="" selected disabled>Selecione uma opção</option>
-                            <option value="Terça-feira, das 13h às 19h30">Terça-feira — 13h às 19h30</option>
-                            <option value="Quinta-feira, das 7h às 13h">Quinta-feira — 7h às 13h</option>
-                            <option value="Segunda, quarta, sexta ou sábado — somente com hora marcada">
-                                Seg, qua., sex. ou sáb. — somente com hora marcada
-                            </option>
-                            <option value="Somente informações, sem preferência">Somente informações, sem preferência</option>
-                        </select>
-                    </div>
-                    <p class="form-note service-request-availability-note" id="service-request-availability-note">
-                        Terças, das 13h às 19h30; quintas, das 7h às 13h. Segunda, quarta, sexta e sábado somente
-                        com hora marcada; domingo fechado. A preferência não confirma disponibilidade.
-                    </p>
-                    
-                    <div class="service-request-consent">
-                        <input id="service-request-consent" name="whatsappConsent" type="checkbox" required>
-                        <label for="service-request-consent">
-                            Autorizo incluir os dados informados na mensagem pré-preenchida do WhatsApp e aceito
-                            os termos da <a href="pages/politica-de-privacidade.html">Política de Privacidade</a>.
-                        </label>
-                    </div>
-                    <p class="form-status service-request-status" id="service-request-status" role="status"
-                        aria-live="polite">
-                        A mensagem será aberta no WhatsApp para revisão; a clínica só a receberá após você enviá-la.
-                    </p>
-                    <button class="button service-request-submit" type="submit" disabled>
-                        Continuar pelo WhatsApp
-                    </button>
-                </form>
+        <section class="contact-cta contact-cta--esthetique" id="contato" aria-labelledby="contact-title">
+            <div class="contact-cta__image">
+                <picture>
+                    <source media="(max-width: 768px)" type="image/webp"
+                        srcset="imagens/cta_forte_esthetique_mobile.webp">
+                    <source media="(max-width: 768px)"
+                        srcset="imagens/cta_forte_esthetique_mobile.png">
+                    <source type="image/webp" srcset="imagens/cta_forte_esthetique.webp">
+                    <img src="imagens/cta_forte_esthetique.png"
+                        alt="Close-up de uma mulher com produto cosmético facial aplicado no rosto"
+                        width="1672" height="941" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            <div class="contact-cta__copy">
+                <span class="contact-cta__brand">Mônica Lyra Esthétique</span>
+                <h2 id="contact-title">Vamos conversar sobre o <em>seu cuidado?</em></h2>
+                <p>Conte o que você gostaria de cuidar e fale diretamente com a Mônica sobre sua avaliação.</p>
+                <a class="contact-cta__button" href="pages/pre-atendimento.html">
+                    Solicitar minha avaliação
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        aria-hidden="true" focusable="false">
+                        <path d="M4 20 20 4M7 4h13v13" />
+                    </svg>
+                </a>
             </div>
         </section>
     </main>
@@ -741,12 +685,12 @@
                     <h3>Contato</h3>
                     <p>Atendimento com hora marcada</p>
                     <p>WhatsApp: +55 11 99274-8218</p>
-                    <a href="#contato">Agendamento pelo WhatsApp</a>
+                    <a href="pages/pre-atendimento.html">Agendamento pelo WhatsApp</a>
                 </div>
                 <div class="footer-column">
                     <h3>Redes sociais</h3>
                     <p>Instagram: perfil a confirmar</p>
-                    <a href="#contato">Fale pelo WhatsApp</a>
+                    <a href="pages/pre-atendimento.html">Fale pelo WhatsApp</a>
                 </div>
                 <div class="footer-column">
                     <h3>Informações legais</h3>
