@@ -5,7 +5,7 @@
         return;
     }
 
-    const FEATURE_CYCLE_INTERVAL = 4000;
+    const FEATURE_CYCLE_INTERVAL = 2000;
     const FEATURE_TRANSITION_DURATION = 800;
     const ALBUM_SCROLL_SPEED = 36;
     const ALBUM_SCROLL_MANUAL_SETTLE = 450;

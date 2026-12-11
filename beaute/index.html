@@ -541,29 +541,66 @@
                     </p>
                 </header>
                 <div class="space-mosaic beaute-team-mosaic">
-                    <figure class="space-tile beaute-team-tile beaute-team-tile--team" data-space-tile>
-                        <img src="imgs/espaco-equipe.webp"
-                            alt="Equipe de profissionais de beleza reunida"
-                            width="1800" height="1425" loading="lazy" decoding="async">
-                        <span class="space-tile-word" aria-hidden="true">Quem cuida da sua produção</span>
-                        <figcaption class="beaute-team-caption">Quem cuida da sua produção</figcaption>
-                    </figure>
-                    <figure class="space-tile beaute-team-tile beaute-team-tile--equipment" data-space-tile>
-                        <img src="imgs/espaco-equipamentos.webp"
-                            alt="Maleta aberta com produtos de maquiagem, pincéis e ferramentas"
-                            width="1774" height="887" loading="lazy" decoding="async">
-                        <span class="space-tile-word" aria-hidden="true">O que levamos</span>
-                        <figcaption class="beaute-team-caption">O que levamos</figcaption>
-                    </figure>
-                    <figure class="space-tile beaute-team-tile beaute-team-tile--arrival" data-space-tile>
-                        <img src="imgs/espaco-chegada.webp"
-                            alt="Profissional de beleza chegando ao local com uma maleta de atendimento"
-                            width="1672" height="941" loading="lazy" decoding="async">
-                        <span class="space-tile-word" aria-hidden="true">Chegada ao local</span>
-                        <figcaption class="beaute-team-caption">Chegada ao local</figcaption>
-                    </figure>
+                    <div class="beaute-team-card beaute-team-card--team">
+                        <figure class="space-tile beaute-team-tile" data-space-tile>
+                            <img src="imgs/espaco-equipe.webp"
+                                alt="Equipe de profissionais de beleza reunida"
+                                width="1800" height="1425" loading="lazy" decoding="async">
+                            <span class="space-tile-word" aria-hidden="true">Quem cuida da sua produção</span>
+                            <figcaption class="beaute-team-caption">Quem cuida da sua produção</figcaption>
+                            <button class="beaute-team-tile__details" type="button" data-space-dialog-trigger
+                                data-space-dialog="team" aria-haspopup="dialog" aria-controls="beaute-team-dialog"
+                                aria-label="Mais detalhes sobre a equipe de profissionais">Mais detalhes</button>
+                        </figure>
+                    </div>
+                    <div class="beaute-team-card beaute-team-card--equipment">
+                        <figure class="space-tile beaute-team-tile" data-space-tile>
+                            <img src="imgs/espaco-equipamentos.webp"
+                                alt="Maleta aberta com produtos de maquiagem, pincéis e ferramentas"
+                                width="1774" height="887" loading="lazy" decoding="async">
+                            <span class="space-tile-word" aria-hidden="true">O que levamos</span>
+                            <figcaption class="beaute-team-caption">O que levamos</figcaption>
+                            <button class="beaute-team-tile__details" type="button" data-space-dialog-trigger
+                                data-space-dialog="equipment" aria-haspopup="dialog" aria-controls="beaute-team-dialog"
+                                aria-label="Mais detalhes sobre os materiais levados">Mais detalhes</button>
+                        </figure>
+                    </div>
+                    <div class="beaute-team-card beaute-team-card--arrival">
+                        <figure class="space-tile beaute-team-tile" data-space-tile>
+                            <img src="imgs/espaco-chegada.webp"
+                                alt="Profissional de beleza chegando ao local com uma maleta de atendimento"
+                                width="1672" height="941" loading="lazy" decoding="async">
+                            <span class="space-tile-word" aria-hidden="true">Chegada ao local</span>
+                            <figcaption class="beaute-team-caption">Chegada ao local</figcaption>
+                            <button class="beaute-team-tile__details" type="button" data-space-dialog-trigger
+                                data-space-dialog="arrival" aria-haspopup="dialog" aria-controls="beaute-team-dialog"
+                                aria-label="Mais detalhes sobre a chegada ao local">Mais detalhes</button>
+                        </figure>
+                    </div>
                 </div>
             </div>
+            <dialog class="beaute-team-dialog" id="beaute-team-dialog" data-space-dialog
+                aria-labelledby="beaute-team-dialog-title" aria-describedby="beaute-team-dialog-description">
+                <div class="beaute-team-dialog__inner">
+                    <div class="beaute-team-dialog__visual">
+                        <img data-space-dialog-image alt="" decoding="async">
+                    </div>
+                    <div class="beaute-team-dialog__details">
+                        <button class="beaute-team-dialog__close" type="button" data-space-dialog-close
+                            aria-label="Fechar informações">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                        </button>
+                        <span class="eyebrow" data-space-dialog-kicker></span>
+                        <h3 id="beaute-team-dialog-title" data-space-dialog-title></h3>
+                        <p id="beaute-team-dialog-description" data-space-dialog-description></p>
+                        <p class="beaute-team-dialog__notice" data-space-dialog-notice hidden>
+                            Nomes, funções e descrições fictícios para demonstração. Substitua pelos dados reais da equipe.
+                        </p>
+                        <ul class="beaute-team-dialog__people" data-space-dialog-people hidden></ul>
+                    </div>
+                </div>
+            </dialog>
         </section>
 
         <section class="faq" id="duvidas" aria-labelledby="beaute-faq-title">
