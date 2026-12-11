@@ -1471,6 +1471,138 @@ body.beaute-site {
     justify-self: start;
 }
 
+.beaute-site .contact-cta--beaute {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    align-items: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--bt-paper);
+    background: var(--bt-ink);
+    --contact-cta-serif: var(--bt-serif);
+}
+
+.beaute-site .contact-cta--beaute::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background:
+        linear-gradient(0deg, var(--bt-ink) 0%, rgba(95, 45, 20, .76) 11%, transparent 32%),
+        linear-gradient(90deg, rgba(22, 7, 5, .76) 0%, rgba(22, 7, 5, .48) 42%, transparent 76%),
+        linear-gradient(0deg, rgba(22, 7, 5, .82) 0%, transparent 72%);
+    content: "";
+    pointer-events: none;
+}
+
+.beaute-site .contact-cta--beaute .contact-cta__copy {
+    position: relative;
+    z-index: 2;
+    width: min(820px, 64%);
+    max-width: none;
+    padding: clamp(12px, 2svh, 24px) clamp(24px, 5vw, 76px);
+    color: var(--bt-paper);
+}
+
+.beaute-site .contact-cta--beaute .contact-cta__copy h2 {
+    max-width: 620px;
+    margin-bottom: clamp(8px, 1.6svh, 16px);
+    color: var(--bt-paper);
+    font-size: clamp(32px, min(3.45vw, 7.1svh), 54px);
+}
+
+.beaute-site .contact-cta--beaute .contact-cta__brand {
+    margin-bottom: clamp(8px, 2.2svh, 20px);
+}
+
+.beaute-site .contact-cta--beaute .contact-cta__copy p {
+    color: rgba(247, 243, 237, .9);
+}
+
+.beaute-site .contact-cta--beaute .contact-cta__image {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: #160705;
+}
+
+.beaute-site .contact-cta--beaute .contact-cta__image picture,
+.beaute-site .contact-cta--beaute .contact-cta__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.beaute-site .contact-cta--beaute .contact-cta__image img {
+    object-fit: cover;
+    object-position: center top;
+}
+
+.beaute-site .contact-cta--beaute .contact-cta__button {
+    min-height: clamp(46px, 6.8svh, 52px);
+    margin-top: clamp(12px, 2.3svh, 22px);
+    border-color: var(--bt-paper);
+    color: var(--bt-ink);
+    background: var(--bt-paper);
+}
+
+.beaute-site .contact-cta--beaute .contact-cta__button:hover {
+    color: var(--bt-paper);
+    background: transparent;
+}
+
+@media (max-width: 768px) {
+    .beaute-site .contact-cta--beaute {
+        align-items: flex-end;
+    }
+
+    .beaute-site .contact-cta--beaute::after {
+        background:
+            linear-gradient(0deg, var(--bt-ink) 0%, rgba(95, 45, 20, .76) 12%,
+                rgba(22, 7, 5, .96) 30%, rgba(22, 7, 5, .82) 48%, rgba(22, 7, 5, .08) 82%);
+    }
+
+    .beaute-site .contact-cta--beaute .contact-cta__copy {
+        order: 0;
+        width: 100%;
+        padding: clamp(18px, 3svh, 28px) 24px max(16px, env(safe-area-inset-bottom));
+    }
+
+    .beaute-site .contact-cta--beaute .contact-cta__copy h2 {
+        font-size: clamp(32px, min(10vw, 6svh), 52px);
+    }
+
+    .beaute-site .contact-cta--beaute .contact-cta__button {
+        min-height: clamp(46px, 6svh, 52px);
+        margin-top: clamp(12px, 2.4svh, 20px);
+    }
+
+    .beaute-site .contact-cta--beaute .contact-cta__image,
+    .beaute-site .contact-cta--beaute .contact-cta__image img {
+        height: 100%;
+        min-height: 100%;
+    }
+
+    .beaute-site .contact-cta--beaute .contact-cta__image img {
+        object-position: center;
+    }
+}
+
+.beaute-site.intake-page {
+    --intake-ink: var(--bt-ink);
+    --intake-soft: var(--bt-ink-soft);
+    --intake-accent: var(--bt-bronze);
+    --intake-surface: var(--bt-white);
+    --intake-line: var(--bt-line-light);
+    --intake-background: var(--bt-paper);
+}
+
 .beaute-form-status:empty {
     display: none;
 }
@@ -4334,19 +4466,19 @@ html[data-brand="beaute"] {
 
 .beaute-site .beaute-location-section {
     padding-block: clamp(72px, 7vw, 96px);
-    color: var(--bt-white);
-    background-color: var(--bt-ink);
+    color: var(--bt-ink);
+    background-color: var(--bt-cream);
     background-image:
         radial-gradient(circle at 100% 0,
             transparent 0 150px,
-            rgba(232, 217, 200, .22) 151px 152px,
+            rgba(173, 106, 61, .16) 151px 152px,
             transparent 153px 188px,
-            rgba(232, 217, 200, .14) 189px 190px,
+            rgba(173, 106, 61, .12) 189px 190px,
             transparent 191px 232px,
-            rgba(232, 217, 200, .09) 233px 234px,
+            rgba(173, 106, 61, .08) 233px 234px,
             transparent 235px),
-        radial-gradient(ellipse at 13% 8%, rgba(188, 138, 98, .24), transparent 40%),
-        linear-gradient(140deg, rgba(112, 64, 38, .68), transparent 48%, rgba(36, 21, 15, .46));
+        radial-gradient(ellipse at 13% 8%, rgba(188, 138, 98, .18), transparent 40%),
+        linear-gradient(140deg, rgba(255, 253, 250, .72), transparent 48%, rgba(232, 217, 200, .5));
 }
 
 .beaute-site .beaute-location-section .hours-heading {
@@ -4357,17 +4489,17 @@ html[data-brand="beaute"] {
 
 .beaute-site .beaute-location-section .hours-heading .eyebrow {
     margin-bottom: 12px;
-    color: var(--bt-sand);
+    color: var(--bt-ink-soft);
 }
 
 .beaute-site .beaute-location-section .hours-heading .display {
     margin: 0;
-    color: var(--bt-white);
+    color: var(--bt-ink);
     font-size: clamp(44px, 5vw, 60px);
 }
 
 .beaute-site .beaute-location-section .hours-heading .display em {
-    color: var(--bt-sand);
+    color: var(--bt-bronze);
 }
 
 .beaute-site .beaute-location-layout {
@@ -4378,7 +4510,7 @@ html[data-brand="beaute"] {
 .beaute-site .beaute-location-group + .beaute-location-group {
     margin-top: 18px;
     padding-top: 18px;
-    border-top: 1px solid var(--bt-line-dark);
+    border-top: 1px solid var(--bt-line-light);
 }
 
 .beaute-site .beaute-location-section .hours-subheading {
@@ -4393,7 +4525,7 @@ html[data-brand="beaute"] {
     width: 30px;
     height: 30px;
     flex: 0 0 30px;
-    color: var(--bt-sand);
+    color: var(--bt-bronze);
 }
 
 .beaute-site .beaute-location-list {
@@ -4406,7 +4538,7 @@ html[data-brand="beaute"] {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     column-gap: 12px;
-    border-bottom: 1px solid var(--bt-line-dark);
+    border-bottom: 1px solid var(--bt-line-light);
     font-size: 15px;
     line-height: 1.5;
     transition: background-color .25s var(--bt-ease), color .25s var(--bt-ease);
@@ -4425,7 +4557,7 @@ html[data-brand="beaute"] {
     justify-content: flex-end;
     gap: 5px;
     padding-inline: 3px;
-    color: var(--bt-sand);
+    color: var(--bt-ink-soft);
     font-size: 13px;
     font-weight: 500;
     text-align: right;
@@ -4444,7 +4576,7 @@ html[data-brand="beaute"] {
 }
 
 .beaute-site .beaute-location-link:hover {
-    color: var(--bt-white);
+    color: var(--bt-bronze);
 }
 
 .beaute-site .beaute-location-link:hover svg {
@@ -4453,18 +4585,18 @@ html[data-brand="beaute"] {
 
 .beaute-site .beaute-location-link:focus-visible,
 .beaute-site .beaute-location-cta:focus-visible {
-    outline: 2px solid var(--bt-sand);
+    outline: 2px solid var(--bt-bronze);
     outline-offset: 3px;
 }
 
 .beaute-site .beaute-location-hours {
     padding-top: 22px;
-    border-top: 1px solid var(--bt-line-dark);
+    border-top: 1px solid var(--bt-line-light);
 }
 
 .beaute-site .beaute-location-hours p {
     margin: 0;
-    color: rgba(255, 253, 250, .78);
+    color: var(--bt-ink-soft);
     font-size: 15px;
     line-height: 1.65;
 }
@@ -4479,8 +4611,8 @@ html[data-brand="beaute"] {
     margin-top: 22px;
     padding: 11px 18px;
     border-radius: 999px;
-    color: var(--bt-ink);
-    background: var(--bt-sand);
+    color: var(--bt-white);
+    background: var(--bt-ink);
     font-size: 15px;
     line-height: 1.4;
     text-align: center;
@@ -4490,7 +4622,7 @@ html[data-brand="beaute"] {
 
 .beaute-site .beaute-location-cta:hover {
     transform: translateY(-1px);
-    background: var(--bt-white);
+    background: var(--bt-bronze);
 }
 
 .beaute-site .beaute-location-cta:active {
@@ -4506,11 +4638,11 @@ html[data-brand="beaute"] {
 
 @media (hover: hover) and (pointer: fine) {
     .beaute-site .beaute-location-row:hover {
-        background-color: rgba(232, 217, 200, .08);
+        background-color: rgba(95, 45, 20, .05);
     }
 
     .beaute-site .beaute-location-row:hover dt {
-        color: var(--bt-sand);
+        color: var(--bt-bronze);
     }
 
     .beaute-site .beaute-location-link:hover svg,

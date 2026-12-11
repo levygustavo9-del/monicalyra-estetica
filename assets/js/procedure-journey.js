@@ -38,7 +38,7 @@
             description: "Consulte a disponibilidade e alinhe os detalhes para reservar sua próxima produção.",
             action: {
                 label: "Solicitar agendamento",
-                href: "#contato"
+                href: "pre-atendimento.html"
             }
         }
     ] : [
@@ -73,8 +73,7 @@
             description: "Vamos planejar a continuidade do seu cuidado de acordo com as suas necessidades.",
             action: {
                 label: "Agendar pelo WhatsApp",
-                href: "#contato",
-                whatsapp: true
+                href: "pages/pre-atendimento.html"
             }
         }
     ];
@@ -106,10 +105,6 @@
             action.className = "journey-step-cta";
             action.href = step.action.href;
             action.textContent = step.action.label;
-            if (step.action.whatsapp) {
-                action.dataset.whatsappLink = "";
-            }
-
             const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
             arrow.setAttribute("viewBox", "0 0 24 24");
             arrow.setAttribute("fill", "none");

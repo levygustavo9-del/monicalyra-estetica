@@ -2,9 +2,6 @@
     const catalog = window.monicaTreatmentCatalog;
     const treatments = Array.isArray(catalog) ? catalog : [];
     const treatmentsById = new Map(treatments.map((treatment) => [treatment.id, treatment]));
-    const whatsappPhone = document.body.dataset.whatsappPhone || "";
-    const hasWhatsapp = /^\d{8,15}$/.test(whatsappPhone);
-
     if (!Array.isArray(catalog)) {
         console.error("O catálogo de tratamentos não foi carregado para a assistente virtual.");
     }
@@ -108,8 +105,8 @@
         .replace(/\s+/g, " ")
         .trim();
 
-    const inPagesDirectory = /\/pages\//i.test(window.location.pathname);
-    const siteRoot = new URL(inPagesDirectory ? "../" : "./", document.baseURI);
+    const inSubdirectory = /\/(?:pages|beaute)\//i.test(window.location.pathname);
+    const siteRoot = new URL(inSubdirectory ? "../" : "./", document.baseURI);
     const imageUrl = (imagePath) => new URL(imagePath.replace(/^\.\//, ""), siteRoot).href;
 
     const launcher = createElement("button", "assistant-launcher");
@@ -232,13 +229,17 @@
         }
     };
 
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const isEsthetique = document.body.dataset.serviceArea === "estetica";
+
     if (readInviteDismissal()) {
         invite.classList.add("is-dismissed");
         invite.setAttribute("aria-hidden", "true");
         launcher.removeAttribute("aria-describedby");
-    } else if (!window.matchMedia("(max-width: 768px)").matches) {
+    } else if (!isMobile || isEsthetique) {
         invite.setAttribute("aria-hidden", "false");
-        inviteTimer = window.setTimeout(() => invite.classList.add("is-visible"), 850);
+        const delay = isMobile ? 5000 : 850;
+        inviteTimer = window.setTimeout(() => invite.classList.add("is-visible"), delay);
     } else {
         invite.classList.add("is-dismissed");
         invite.setAttribute("aria-hidden", "true");
@@ -370,31 +371,26 @@
         scrollToLatest();
     };
 
-    const makeWhatsAppUrl = (context) => {
-        if (!hasWhatsapp) {
-            return "";
+    const makeIntakeUrl = () => {
+        const beautyService = beautyServices.find(({ label }) => label === activeBeautyService);
+        const beautyPage = document.body.dataset.serviceArea === "beaute" && !activeTreatmentId;
+        const isBeauty = Boolean(beautyService) || beautyPage;
+        const path = isBeauty ? "beaute/pre-atendimento.html" : "pages/pre-atendimento.html";
+        const url = new URL(path, siteRoot);
+        const serviceId = beautyService
+            ? (beautyService.id === "maquiagem" ? "makeup" : "hair")
+            : activeTreatmentId;
+        if (serviceId) {
+            url.searchParams.set("service", serviceId);
         }
-        const message = `Olá, Mônica! Vim pelo site e gostaria de ${context}.`;
-        return `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`;
+        return url.href;
     };
 
-    const addWhatsAppLink = (bubble, context, label = "Conversar com a Mônica pelo WhatsApp") => {
-        const url = makeWhatsAppUrl(context);
-        if (!url) {
-            const unavailable = createElement("p", "assistant-chat-unavailable",
-                "O WhatsApp não está disponível no momento. Você pode usar o formulário de contato do site.");
-            const contactLink = createElement("a", "assistant-chat-link", "Ir para o formulário de contato");
-            contactLink.href = inPagesDirectory ? "../index.html#contato" : "#contato";
-            bubble.append(unavailable, contactLink);
-            return;
-        }
-
-        const link = createElement("a", "assistant-whatsapp-link", label);
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.setAttribute("aria-label", `${label}; uma mensagem será aberta para você revisar e enviar`);
-        link.innerHTML += '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.1-3.4A8.4 8.4 0 1 1 20 11.5Z"/><path d="M8.8 8.5c.3-.6.5-.6.8-.6h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.5.8 1.3 1.5 2.1 1.9.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.5.7"/></svg>';
+    const addIntakeLink = (bubble, label = "Iniciar pré-atendimento") => {
+        const link = createElement("a", "assistant-intake-link", label);
+        link.href = makeIntakeUrl();
+        link.setAttribute("aria-label", "Abrir formulário de pré-atendimento");
+        link.innerHTML += '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
         bubble.append(link);
     };
 
@@ -437,7 +433,7 @@
         if (!treatments.length) {
             addMessage("assistant", "Não consegui abrir o catálogo agora. Se preferir, posso te encaminhar à Mônica para conversar sobre as opções.");
             const bubble = thread.lastElementChild.querySelector(".assistant-message-bubble");
-            addWhatsAppLink(bubble, "conhecer os tratamentos disponíveis");
+            addIntakeLink(bubble);
             addReturnOptions(bubble);
             return;
         }
@@ -561,8 +557,7 @@
         });
         bubble.append(card);
 
-        const context = `conversar sobre ${treatment.name} e seus valores ou agendamento`;
-        addWhatsAppLink(bubble, context);
+        addIntakeLink(bubble);
         addQuickReplies(bubble, [
             { label: "Outros tratamentos", action: "category", value: "all" },
             { label: "Menu principal", action: "home" }
@@ -593,8 +588,7 @@
         activeTreatmentId = "";
         activeBeautyService = service.label;
         const bubble = addMessage("assistant", service.description);
-        addWhatsAppLink(bubble,
-            `conversar sobre ${service.label} e consultar disponibilidade, valores ou agendamento`);
+        addIntakeLink(bubble);
         addQuickReplies(bubble, [
             { label: "Outro serviço Beauté", action: "beauty" },
             { label: "Menu principal", action: "home" }
@@ -613,7 +607,7 @@
                 : currentNeed
                 ? `uma conversa sobre ${currentNeed} e opções de atendimento`
                 : "informações sobre valores e agendamento";
-        addWhatsAppLink(bubble, interest);
+        addIntakeLink(bubble);
         addReturnOptions(bubble);
     };
 
@@ -679,22 +673,9 @@
     };
 
     const showPreRegistrationDisclosure = () => {
-        if (!hasWhatsapp) {
-            const bubble = addMessage("assistant",
-                "O pré-cadastro pelo WhatsApp está indisponível no momento. Você pode usar o formulário de atendimento do site.");
-            const link = createElement("a", "assistant-chat-link", "Ir para o formulário de atendimento");
-            link.href = inPagesDirectory ? "../index.html#contato" : "#contato";
-            bubble.append(link);
-            return;
-        }
-
-        preRegistrationStep = "disclosure";
         const bubble = addMessage("assistant",
-            "Posso te guiar pelo mesmo pré-cadastro do site: nome completo, CPF, e-mail, telefone, data de nascimento, área, serviço e preferência de horário. As respostas ficam temporariamente na memória desta página e não são salvas em um cadastro pelo site. No final, uma mensagem será preparada no WhatsApp para você revisar; a clínica só recebe os dados se você decidir enviá-la.");
-        addPrivacyPolicyLink(bubble);
-        addRegistrationChoices(bubble, [
-            { label: "Concordo e continuar", action: "pre-registration-start" }
-        ]);
+            "Para preparar sua solicitação, preencha o formulário da marca. Seus dados não são coletados ou armazenados neste chat.");
+        addIntakeLink(bubble, "Preencher formulário");
     };
 
     const askPreRegistrationField = (step, prompt) => {
@@ -970,59 +951,11 @@
     };
 
     const completePreRegistration = () => {
-        const requiredFields = [
-            "fullName", "cpf", "email", "phone", "birthDate", "serviceArea", "treatment", "availability"
-        ];
-        if (!hasWhatsapp || requiredFields.some((field) => !preRegistration[field])) {
-            console.error("O pré-cadastro não contém todos os dados necessários para continuar.");
-            const bubble = addMessage("assistant",
-                "Não foi possível preparar o pré-cadastro. Você pode tentar novamente ou usar o formulário do site.");
-            addRegistrationChoices(bubble, [
-                { label: "Tentar novamente", action: "pre-registration" }
-            ]);
-            preRegistration = {};
-            preRegistrationStep = "";
-            resetChatInput();
-            privacyNote.textContent = "Não envie dados pessoais ou informações de saúde.";
-            return;
-        }
-
-        const area = preRegistration.serviceArea === "beaute" ? "Beauté" : "Estética";
-        const message = [
-            "Olá! Gostaria de solicitar atendimento com a clínica Mônica Lyra.",
-            "",
-            `Nome completo: ${preRegistration.fullName}`,
-            `CPF: ${preRegistration.cpf}`,
-            `E-mail: ${preRegistration.email}`,
-            `Telefone / WhatsApp: ${preRegistration.phone}`,
-            `Data de nascimento: ${preRegistration.birthDate}`,
-            `Atendimento para: ${area}`,
-            `Tratamento/serviço de interesse: ${preRegistration.treatment}`,
-            `Preferência de dia/horário: ${preRegistration.availability}`,
-            "",
-            "Autorizo incluir os dados informados nesta mensagem pré-preenchida do WhatsApp e aceito a Política de Privacidade."
-        ].join("\n");
-        const url = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`;
-        const bubble = addMessage("assistant",
-            "Seu pré-cadastro está pronto. Abra a mensagem para revisar os dados e envie somente se estiver tudo certo. A clínica só receberá as informações quando você enviar pelo WhatsApp.");
-        const link = createElement("a", "assistant-whatsapp-link", "Revisar e continuar pelo WhatsApp");
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.setAttribute("aria-label", "Revisar o pré-cadastro e continuar pelo WhatsApp");
-        link.innerHTML += '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.1-3.4A8.4 8.4 0 1 1 20 11.5Z"/><path d="M8.8 8.5c.3-.6.5-.6.8-.6h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.5.8 1.3 1.5 2.1 1.9.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.5.7"/></svg>';
-        link.addEventListener("click", () => {
-            window.setTimeout(() => {
-                link.removeAttribute("href");
-                preRegistration = {};
-            }, 0);
-        }, { once: true });
-        bubble.append(link);
-        preRegistrationStep = "";
         preRegistration = {};
+        preRegistrationStep = "";
         resetChatInput();
         privacyNote.textContent = "Não envie dados pessoais ou informações de saúde.";
-        addReturnOptions(bubble);
+        showPreRegistrationDisclosure();
     };
 
     const cancelPreRegistration = () => {
@@ -1124,7 +1057,7 @@
         if (/\b(efeito colateral|efeitos colaterais|reacao|alergia|contraindicacao|contraindicado|complicacao|dor intensa|inchaço|inchaco|infeccao)\b/.test(normalizedText)) {
             const bubble = addMessage("assistant",
                 "Sinto muito que esteja passando por isso. Não consigo avaliar sintomas ou reações por aqui. Converse diretamente com a Mônica; se os sintomas forem intensos ou piorarem rapidamente, procure um serviço de saúde.");
-            addWhatsAppLink(bubble, "conversar com a Mônica sobre uma dúvida que precisa de avaliação");
+            addIntakeLink(bubble);
             addReturnOptions(bubble);
             return;
         }
@@ -1132,7 +1065,7 @@
         if (/\b(horario|horarios|funciona|aberto|atendimento)\b/.test(normalizedText)) {
             const bubble = addMessage("assistant",
                 "O site informa atendimento às terças, das 13h às 19h30, e às quintas, das 7h às 13h. Nos outros dias, o atendimento é com hora marcada; aos domingos, a clínica fecha. A disponibilidade pode ser confirmada com a Mônica.");
-            addWhatsAppLink(bubble, "confirmar disponibilidade de atendimento");
+            addIntakeLink(bubble);
             addReturnOptions(bubble);
             return;
         }
@@ -1140,7 +1073,7 @@
         if (/\b(endereco|localizacao|onde fica|onde e a clinica|como chegar)\b/.test(normalizedText)) {
             const bubble = addMessage("assistant",
                 "Não encontrei o endereço da clínica nas informações do site. A Mônica pode te passar a localização correta.");
-            addWhatsAppLink(bubble, "solicitar o endereço da clínica");
+            addIntakeLink(bubble);
             addReturnOptions(bubble);
             return;
         }
@@ -1148,7 +1081,7 @@
         if (/\b(avaliacao|consulta|preciso de uma avaliacao)\b/.test(normalizedText)) {
             const bubble = addMessage("assistant",
                 "A avaliação individual é um momento para conversar sobre seus objetivos e conhecer as possibilidades com segurança. Por aqui, não consigo dizer qual serviço é indicado para você.");
-            addWhatsAppLink(bubble, "conversar sobre uma avaliação individual");
+            addIntakeLink(bubble);
             addReturnOptions(bubble);
             return;
         }
@@ -1228,37 +1161,14 @@
                 showBooking();
                 break;
             case "pre-registration":
-                showPreRegistrationDisclosure();
-                break;
             case "pre-registration-start":
-                startPreRegistration();
-                break;
             case "pre-registration-cancel":
-                cancelPreRegistration();
-                break;
             case "pre-registration-area":
-                preRegistration.serviceArea = value;
-                if (value === "estetica") {
-                    showPreRegistrationCategories();
-                } else if (value === "beaute") {
-                    showPreRegistrationTreatments();
-                } else {
-                    console.error("Área de atendimento não reconhecida no pré-cadastro.");
-                    showPreRegistrationAreaChoices();
-                }
-                break;
             case "pre-registration-category":
-                showPreRegistrationTreatments(value);
-                break;
             case "pre-registration-treatment":
-                selectPreRegistrationTreatment(value);
-                break;
             case "pre-registration-availability":
-                preRegistration.availability = value;
-                showPreRegistrationConsent();
-                break;
             case "pre-registration-consent":
-                completePreRegistration();
+                showPreRegistrationDisclosure();
                 break;
             default:
                 console.error("Ação não reconhecida na assistente virtual.");

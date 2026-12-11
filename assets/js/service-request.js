@@ -15,6 +15,7 @@
     const availabilityField = form.querySelector("#service-request-availability");
     const consentField = form.querySelector("#service-request-consent");
     const submitButton = form.querySelector(".service-request-submit");
+    const areaNote = form.querySelector("#service-request-area-note");
     const whatsappPhone = document.body.dataset.whatsappPhone;
 
     if (!status || !nameField || !cpfField || !emailField || !phoneField || !birthDateField
@@ -33,11 +34,17 @@
     areaField.value = context.includes("beaute") ? "beaute" : "estetica";
 
     const treatmentCatalog = [
-        ...[...document.querySelectorAll(".treatment-card")].map((card) => ({
-            area: "estetica",
-            value: card.id,
-            label: card.querySelector(".treatment-content h3")?.textContent.trim()
-        })).filter(({ label }) => label),
+        ...(Array.isArray(window.monicaTreatmentCatalog)
+            ? window.monicaTreatmentCatalog.map((treatment) => ({
+                area: "estetica",
+                value: treatment.id,
+                label: treatment.name
+            }))
+            : [...document.querySelectorAll(".treatment-card")].map((card) => ({
+                area: "estetica",
+                value: card.id,
+                label: card.querySelector(".treatment-content h3")?.textContent.trim()
+            })).filter(({ label }) => label)),
         { area: "estetica", value: "outro-tratamento-estetica", label: "Outro tratamento de Estética" },
         { area: "estetica", value: "avaliacao-estetica", label: "Ainda não sei, quero uma avaliação" },
         { area: "beaute", value: "maquiagem", label: "Maquiagem" },
@@ -65,7 +72,17 @@
     };
 
     populateTreatments();
-    areaField.addEventListener("change", populateTreatments);
+    const requestedService = new URLSearchParams(window.location.search).get("service");
+    const requestedTreatment = [...treatmentField.options].find(({ value }) => value === requestedService);
+    if (requestedTreatment) {
+        treatmentField.value = requestedService;
+    }
+    areaField.addEventListener("change", () => {
+        populateTreatments();
+        if (areaNote) {
+            areaNote.hidden = areaField.value !== "beaute";
+        }
+    });
 
     const today = new Date();
     today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
@@ -133,6 +150,28 @@
             : "");
     };
 
+    form.querySelectorAll("input, select, textarea").forEach((field) => {
+        const error = form.querySelector(`#${field.id}-error`);
+        if (!error) {
+            return;
+        }
+        const updateError = () => {
+            field.setAttribute("aria-invalid", String(!field.validity.valid));
+            error.textContent = field.validity.valid ? "" : field.validationMessage;
+        };
+        field.addEventListener("invalid", updateError);
+        field.addEventListener("input", () => {
+            if (field.getAttribute("aria-invalid") === "true") {
+                updateError();
+            }
+        });
+        field.addEventListener("change", () => {
+            if (field.getAttribute("aria-invalid") === "true") {
+                updateError();
+            }
+        });
+    });
+
     if (/^\d{8,15}$/.test(whatsappPhone || "")) {
         submitButton.disabled = false;
     } else {
@@ -162,6 +201,14 @@
         if (!form.reportValidity()) {
             return;
         }
+        if (areaField.value === "beaute") {
+            if (areaNote) {
+                areaNote.hidden = false;
+            }
+            status.textContent = "Para atendimento Beauté, use o formulário próprio da marca. Seus dados não foram enviados.";
+            areaField.focus();
+            return;
+        }
 
         const area = areaField.selectedOptions[0].textContent;
         const treatment = treatmentField.selectedOptions[0].textContent.trim();
@@ -177,7 +224,7 @@
             `Data de nascimento: ${birthDate}`,
             `Atendimento para: ${area}`,
             `Tratamento/serviço de interesse: ${treatment}`,
-            `Preferência de dia/horário: ${availability}`
+            `Preferência de atendimento: ${availability}`
         ].join("\n");
         const whatsappUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`;
         status.textContent = "Abrindo o WhatsApp. Revise os dados e envie a mensagem somente se estiver de acordo.";

@@ -887,38 +887,16 @@
         }
     });
     dialog.addEventListener("close", () => {
-        if (dialog.returnValue === "reference") {
-            const notes = document.querySelector("#beaute-notes");
-            if (notes && activeWork) {
-                const selectedPhoto = getPhotos(activeWork)[Number(dialogImage.dataset.photoIndex) || 0];
-                const referenceName = selectedPhoto?.person || activeWork.title;
-                const reference = `Quero usar este look como referência: ${referenceName}`;
-                const existingNotes = notes.value.trim();
-                if (!existingNotes.includes(reference)) {
-                    notes.value = [existingNotes, reference].filter(Boolean).join("\n");
-                }
-                window.requestAnimationFrame(() => {
-                    document.querySelector("#contato")?.scrollIntoView({
-                        behavior: "smooth",
-                        block: "start"
-                    });
-                    notes.focus({ preventScroll: true });
-                });
-            } else {
-                console.error("Não foi possível preparar a referência no formulário de contato.");
-            }
+        const clonedCard = activeTrigger?.closest(".beaute-editorial-album[aria-hidden='true']");
+        if (clonedCard) {
+            normalizeAlbumScroll();
+            const originalCard = Array.from(albumTrack.children).find(
+                (card) => card.dataset.albumId === clonedCard.dataset.albumId &&
+                    !card.hasAttribute("aria-hidden")
+            );
+            (originalCard?.querySelector("button") || activeTrigger).focus({ preventScroll: true });
         } else {
-            const clonedCard = activeTrigger?.closest(".beaute-editorial-album[aria-hidden='true']");
-            if (clonedCard) {
-                normalizeAlbumScroll();
-                const originalCard = Array.from(albumTrack.children).find(
-                    (card) => card.dataset.albumId === clonedCard.dataset.albumId &&
-                        !card.hasAttribute("aria-hidden")
-                );
-                (originalCard?.querySelector("button") || activeTrigger).focus({ preventScroll: true });
-            } else {
-                activeTrigger?.focus({ preventScroll: true });
-            }
+            activeTrigger?.focus({ preventScroll: true });
         }
         activeTrigger = null;
         activeWork = null;
@@ -929,13 +907,21 @@
     });
     referenceLink.addEventListener("click", (event) => {
         event.preventDefault();
-        if (!activeWork) {
-            console.error("Não foi possível identificar a produção para a referência.");
-            return;
+        if (activeWork) {
+            const selectedPhoto = getPhotos(activeWork)[Number(dialogImage.dataset.photoIndex) || 0];
+            const referenceName = selectedPhoto?.person || activeWork.title;
+            const reference = `Quero usar este look como referência: ${referenceName}`;
+            try {
+                window.sessionStorage.setItem("beaute-pre-atendimento-reference", reference);
+            } catch (error) {
+                console.warn("Não foi possível guardar a referência para esta navegação.", error);
+            }
+        } else {
+            console.error("Não foi possível identificar a produção selecionada.");
         }
-        dialog.close("reference");
+        dialog.close();
+        window.location.assign(referenceLink.href);
     });
-
     previousButton.addEventListener("click", () => selectFeature(-1));
     nextButton.addEventListener("click", () => selectFeature(1));
     albumPreviousButton.addEventListener("click", () => {

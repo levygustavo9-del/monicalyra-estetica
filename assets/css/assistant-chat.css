@@ -429,7 +429,7 @@ body.location-map-in-view .assistant-launcher:not([aria-expanded="true"]) {
     line-height: 1.7;
 }
 
-.assistant-whatsapp-link {
+.assistant-intake-link {
     display: flex;
     min-height: 40px;
     align-items: center;
@@ -447,12 +447,12 @@ body.location-map-in-view .assistant-launcher:not([aria-expanded="true"]) {
     transition: background .25s ease, box-shadow .25s ease;
 }
 
-.assistant-whatsapp-link:hover {
+.assistant-intake-link:hover {
     background: #a46139;
     box-shadow: 0 3px 9px rgba(58, 41, 33, .1);
 }
 
-.assistant-whatsapp-link svg {
+.assistant-intake-link svg {
     width: 16px;
     height: 16px;
     flex: 0 0 auto;
@@ -684,7 +684,7 @@ body.location-map-in-view .assistant-launcher:not([aria-expanded="true"]) {
     .assistant-launcher::before,
     .assistant-chat-icon-button,
     .assistant-quick-reply,
-    .assistant-whatsapp-link,
+    .assistant-intake-link,
     .assistant-chat-send,
     .assistant-message.is-entering,
     .assistant-typing span {

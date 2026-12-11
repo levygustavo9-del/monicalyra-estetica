@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f0e9">
+    <meta name="description"
+        content="Solicite sua avaliação com Mônica Lyra Esthétique. Revise sua mensagem antes de continuar pelo WhatsApp.">
+    <title>Solicite sua avaliação | Mônica Lyra Esthétique</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Italianno&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css?v=intake-flow-20261211-2">
+    <link rel="stylesheet" href="../assets/css/components.css?v=intake-flow-20261211-2">
+    <link rel="stylesheet" href="../assets/css/responsive.css?v=intake-flow-20261211-2">
+    <script defer src="../assets/js/treatments.js?v=intake-flow-20261211-2"></script>
+    <script defer src="../assets/js/main.js?v=intake-flow-20261211-2"></script>
+    <script defer src="../assets/js/service-request.js?v=intake-flow-20261211-2"></script>
+</head>
+
+<body class="intake-page" data-service-area="estetica">
+    <a class="skip-link" href="#pre-atendimento-main">Pular para o formulário</a>
+    <header class="intake-header">
+        <div class="intake-header__inner">
+            <a class="intake-brand" href="../index.html">Mônica Lyra · Esthétique</a>
+            <a class="intake-back" href="../index.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    aria-hidden="true" focusable="false">
+                    <path d="M19 12H5m6 6-6-6 6-6" />
+                </svg>
+                Voltar
+            </a>
+        </div>
+    </header>
+
+    <main class="intake-main" id="pre-atendimento-main">
+        <header class="intake-heading">
+            <span class="eyebrow">Mônica Lyra Esthétique</span>
+            <h1>Solicite sua avaliação</h1>
+            <p>
+                Preencha seus dados para preparar a solicitação. Você poderá revisar a mensagem no WhatsApp;
+                a clínica só a receberá após o envio.
+            </p>
+        </header>
+
+        <div class="intake-panel">
+            <form class="contact-form service-request-form" id="service-request-form"
+                data-service-request-form aria-label="Formulário de solicitação de avaliação"
+                aria-describedby="service-request-availability-note service-request-status">
+                <div class="form-field service-request-field--wide">
+                    <label for="service-request-name">Nome completo</label>
+                    <input id="service-request-name" name="fullName" type="text" autocomplete="off"
+                        maxlength="120" required aria-describedby="service-request-name-error">
+                    <p class="form-error" id="service-request-name-error"></p>
+                </div>
+                <div class="form-field">
+                    <label for="service-request-cpf">CPF</label>
+                    <input id="service-request-cpf" name="cpf" type="text" inputmode="numeric"
+                        autocomplete="off" placeholder="000.000.000-00" maxlength="14" required
+                        aria-describedby="service-request-cpf-error">
+                    <p class="form-error" id="service-request-cpf-error"></p>
+                </div>
+                <div class="form-field">
+                    <label for="service-request-email">E-mail</label>
+                    <input id="service-request-email" name="email" type="email" autocomplete="off"
+                        maxlength="254" required aria-describedby="service-request-email-error">
+                    <p class="form-error" id="service-request-email-error"></p>
+                </div>
+                <div class="form-field">
+                    <label for="service-request-phone">Telefone / WhatsApp</label>
+                    <input id="service-request-phone" name="phone" type="tel" inputmode="tel"
+                        autocomplete="off" placeholder="(00) 00000-0000" maxlength="15" required
+                        aria-describedby="service-request-phone-error">
+                    <p class="form-error" id="service-request-phone-error"></p>
+                </div>
+                <div class="form-field">
+                    <label for="service-request-birthdate">Data de nascimento</label>
+                    <input id="service-request-birthdate" name="birthDate" type="date"
+                        autocomplete="off" required aria-describedby="service-request-birthdate-error">
+                    <p class="form-error" id="service-request-birthdate-error"></p>
+                </div>
+                <div class="form-field service-request-field--wide">
+                    <label for="service-request-area">Atendimento para</label>
+                    <select id="service-request-area" name="serviceArea" required
+                        aria-describedby="service-request-area-error">
+                        <option value="estetica">Estética</option>
+                        <option value="beaute">Beauté</option>
+                    </select>
+                    <p class="form-error" id="service-request-area-error"></p>
+                    <p class="form-note" id="service-request-area-note" hidden>
+                        Para atendimento Beauté, use o
+                        <a href="../beaute/pre-atendimento.html">formulário de pré-atendimento Beauté</a>.
+                    </p>
+                </div>
+                <div class="form-field service-request-field--wide">
+                    <label for="service-request-treatment">Tratamento ou serviço de interesse</label>
+                    <select id="service-request-treatment" name="treatment" required
+                        aria-describedby="service-request-treatment-error">
+                        <option value="" selected disabled>Selecione um tratamento ou serviço</option>
+                    </select>
+                    <p class="form-error" id="service-request-treatment-error"></p>
+                </div>
+                <div class="form-field service-request-field--wide">
+                    <label for="service-request-availability">Dia e horário de preferência</label>
+                    <select id="service-request-availability" name="availability" required
+                        aria-describedby="service-request-availability-note service-request-availability-error">
+                        <option value="" selected disabled>Selecione sua preferência</option>
+                        <option value="Segunda-feira · horário a combinar">Segunda-feira · horário a combinar</option>
+                        <option value="Terça-feira · das 13h às 19h30">Terça-feira · das 13h às 19h30</option>
+                        <option value="Quarta-feira · horário a combinar">Quarta-feira · horário a combinar</option>
+                        <option value="Quinta-feira · das 7h às 13h">Quinta-feira · das 7h às 13h</option>
+                        <option value="Sexta-feira · horário a combinar">Sexta-feira · horário a combinar</option>
+                        <option value="Sábado · horário a combinar">Sábado · horário a combinar</option>
+                    </select>
+                    <p class="form-error" id="service-request-availability-error"></p>
+                </div>
+                <p class="form-note service-request-availability-note" id="service-request-availability-note">
+                    Escolha o dia e o horário de sua preferência. A própria Mônica confirmará com você, pelo WhatsApp,
+                    a data e o horário da avaliação.
+                </p>
+                <div class="service-request-consent">
+                    <input id="service-request-consent" name="whatsappConsent" type="checkbox" required
+                        aria-describedby="service-request-consent-error">
+                    <div>
+                        <label for="service-request-consent">
+                            Autorizo incluir os dados informados na mensagem pré-preenchida do WhatsApp e aceito
+                            os termos da <a href="politica-de-privacidade.html">Política de Privacidade</a>.
+                        </label>
+                        <p class="form-error" id="service-request-consent-error"></p>
+                    </div>
+                </div>
+                <p class="form-status service-request-status" id="service-request-status" role="status"
+                    aria-live="polite">
+                    A mensagem será aberta no WhatsApp para revisão; a clínica só a receberá após você enviá-la.
+                </p>
+                <button class="button service-request-submit" type="submit" disabled>
+                    Continuar pelo WhatsApp
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="intake-footer">
+        <p>O site apenas prepara sua solicitação; não consulta vagas nem confirma reservas automaticamente.</p>
+    </footer>
+</body>
+
+</html>
