@@ -79,7 +79,7 @@
 .treatments-carousel-controls {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: center;
     gap: 14px;
     margin-top: 24px;
 }
@@ -151,10 +151,24 @@
 }
 
 .site-experience-switch a,
-.site-experience-switch span {
+.site-experience-switch > span[aria-current="page"] {
     padding: 7px 9px;
     border-radius: 999px;
     transition: color .25s ease, background .25s ease;
+}
+
+.icon-arrow {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    vertical-align: middle;
+}
+
+.icon-arrow svg {
+    display: block;
+    flex: 0 0 auto;
 }
 
 .site-experience-switch a:hover {

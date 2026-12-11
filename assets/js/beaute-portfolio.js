@@ -12,18 +12,18 @@
     // Add only productions with confirmed credits, local photos and image-use authorization.
     const works = [
         {
-            id: "mariana-ruy-barbosa",
-            title: "Mariana Ruy Barbosa",
+            id: "marina-ruy-barbosa",
+            title: "Marina Ruy Barbosa",
             occasion: "",
             description: "Pele iluminada, blush rosado e cabelo preso.",
             credit: "Maquiagem e penteado por Mônica Lyra Beauté.",
             cover: "imgs/mariana1.webp",
             coverAlt: "Retrato de Mariana Ruy Barbosa com maquiagem iluminada diante do mar ao entardecer",
-            coverPerson: "Mariana Ruy Barbosa",
+            coverPerson: "Marina Ruy Barbosa",
             coverPosition: "center",
             detailPhoto: {
                 src: "imgs/mariana1-detail.webp",
-                alt: "Mariana Ruy Barbosa em produção de beleza diante do mar ao entardecer",
+                alt: "Marina Ruy Barbosa em produção de beleza diante do mar ao entardecer",
                 position: "center"
             },
             additionalPhotos: [
@@ -536,7 +536,23 @@
         moreButton.setAttribute("aria-haspopup", "dialog");
         moreButton.setAttribute("aria-controls", "beaute-portfolio-dialog");
         moreButton.tabIndex = isActive ? 0 : -1;
-        moreButton.textContent = "Saiba mais ↗";
+        moreButton.textContent = "Saiba mais";
+        const moreArrow = document.createElement("span");
+        moreArrow.className = "icon-arrow";
+        moreArrow.setAttribute("aria-hidden", "true");
+        const moreArrowSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        moreArrowSvg.setAttribute("width", "13");
+        moreArrowSvg.setAttribute("height", "13");
+        moreArrowSvg.setAttribute("viewBox", "0 0 24 24");
+        moreArrowSvg.setAttribute("fill", "none");
+        moreArrowSvg.setAttribute("stroke", "currentColor");
+        moreArrowSvg.setAttribute("stroke-width", "1.5");
+        moreArrowSvg.setAttribute("focusable", "false");
+        const moreArrowPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        moreArrowPath.setAttribute("d", "M4 20 20 4M7 4h13v13");
+        moreArrowSvg.append(moreArrowPath);
+        moreArrow.append(moreArrowSvg);
+        moreButton.append(moreArrow);
         caption.append(moreButton);
         slide.append(caption);
         return slide;

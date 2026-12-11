@@ -26,11 +26,11 @@
         rel="stylesheet">
     <link rel="preload" as="image" href="imagens/logo-monica-lyra.webp" fetchpriority="high">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
-    <link rel="stylesheet" href="assets/css/style.css?v=location-agenda-dark-20261209-4"
+    <link rel="stylesheet" href="assets/css/style.css?v=vector-arrows-20261211-1"
         data-transition-critical>
-    <link rel="stylesheet" href="assets/css/components.css?v=brand-switch-20261129-1"
+    <link rel="stylesheet" href="assets/css/components.css?v=vector-arrows-20261211-1"
         data-transition-critical>
-    <link rel="stylesheet" href="assets/css/responsive.css?v=mobile-reveal-20261203-1"
+    <link rel="stylesheet" href="assets/css/responsive.css?v=vector-arrows-20261211-1"
         data-transition-critical>
     <link rel="stylesheet" href="assets/css/assistant-chat.css?v=assistant-location-map-20261209-1">
     <link rel="stylesheet" href="assets/css/preloader.css?v=brand-effects-1"
@@ -46,7 +46,7 @@
     <script defer src="assets/js/space-mosaic.js?v=space-mosaic-7"></script>
     <script defer src="assets/js/faq-accordion.js"></script>
     <script defer src="assets/js/location-hours.js?v=hours-location-map-20261209-1"></script>
-    <script defer src="assets/js/animations.js?v=hero-parallax-20261203-1"></script>
+    <script defer src="assets/js/animations.js?v=scroll-reveal-once-20261211-1"></script>
     <script defer src="assets/js/service-request.js"></script>
     <script defer src="assets/js/assistant-chat.js?v=assistant-20261118-6"></script>
 </head>
@@ -70,7 +70,7 @@
                     alt="" width="1152" height="768" decoding="async" fetchpriority="high">
             </div>
             <p class="brand-transition__name" id="brand-transition-name">
-                <span class="brand-transition__name-brand">MONICA LYRA</span>
+                <span class="brand-transition__name-brand">MÔNICA LYRA</span>
                 <span class="brand-transition__name-destination" data-transition-brand-name>ESTHÉTIQUE</span>
             </p>
             <p class="brand-transition__status" id="brand-transition-status">
@@ -110,7 +110,12 @@
                 <div class="site-experience-switch site-experience-switch--mobile" role="group"
                     aria-label="Trocar de marca">
                     <a href="beaute/" data-brand-transition="beaute" aria-label="Ir para Beauté">
-                        Ir para Beauté<span aria-hidden="true">→</span>
+                        Ir para Beauté
+                        <svg class="brand-switch-arrow" width="11" height="11" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"
+                            focusable="false">
+                            <path d="M5 12h14m-6-6 6 6-6 6" />
+                        </svg>
                     </a>
                 </div>
                 <a class="button button--outline" href="#contato" data-whatsapp-link>
@@ -550,7 +555,7 @@
                                 <dd><time datetime="07:00">7h</time> às <time datetime="13:00">13h</time></dd>
                             </div>
                             <div class="hours-row hours-row--appointment">
-                                <dt>Seg., qua., sex. e sáb.</dt>
+                                <dt>Segunda, quarta, sexta e sábado</dt>
                                 <dd>Sob agendamento</dd>
                             </div>
                             <div class="hours-row">
@@ -570,7 +575,11 @@
                                     d="M8.8 8.5c.3-.6.5-.6.8-.6h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.5.8 1.3 1.5 2.1 1.9.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .3-.1.8-.4 1.1-.4.4-1.1.7-1.8.6-.8-.1-1.8-.5-2.9-1.2-1.3-.8-2.4-2.1-2.8-2.8-.5-.8-.8-1.7-.7-2.3.1-.4.4-.8.9-1Z" />
                             </svg>
                             <span>Agendar pelo WhatsApp</span>
-                            <span class="hours-cta-arrow" aria-hidden="true">↗</span>
+                            <span class="hours-cta-arrow icon-arrow" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" focusable="false">
+                                    <path d="M4 20 20 4M7 4h13v13" />
+                                </svg>
+                            </span>
                         </a>
                     </div>
                     <div class="location-content reveal reveal--up reveal-delay-2">
@@ -681,7 +690,7 @@
                             <option value="Terça-feira, das 13h às 19h30">Terça-feira — 13h às 19h30</option>
                             <option value="Quinta-feira, das 7h às 13h">Quinta-feira — 7h às 13h</option>
                             <option value="Segunda, quarta, sexta ou sábado — somente com hora marcada">
-                                Seg., qua., sex. ou sáb. — somente com hora marcada
+                                Seg, qua., sex. ou sáb. — somente com hora marcada
                             </option>
                             <option value="Somente informações, sem preferência">Somente informações, sem preferência</option>
                         </select>

@@ -48,7 +48,7 @@
     }
 
     function getLabel(brand) {
-        return brand === "beaute" ? "MONICA LYRA - BEAUTÉ" : "MONICA LYRA - ESTHÉTIQUE";
+        return brand === "beaute" ? "MÔNICA LYRA - BEAUTÉ" : "MÔNICA LYRA - ESTHÉTIQUE";
     }
 
     function getOverlay() {

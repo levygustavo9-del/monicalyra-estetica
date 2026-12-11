@@ -26,7 +26,7 @@
             }
 
             .site-experience-switch a,
-            .site-experience-switch span {
+            .site-experience-switch > span[aria-current="page"] {
                 padding: 6px 7px;
             }
 
@@ -184,10 +184,10 @@
                 white-space: nowrap;
             }
 
-            .site-experience-switch--mobile a span {
-                padding: 0;
-                font-size: 11px;
-                line-height: 1;
+            .site-experience-switch--mobile a > svg {
+                width: 11px;
+                height: 11px;
+                flex: 0 0 11px;
             }
 
             .site-experience-switch--mobile a:focus-visible {
@@ -328,15 +328,18 @@
             }
 
             .card-arrow {
-                right: 14px;
-                bottom: 14px;
+                padding: 0 14px 14px;
+            }
+
+            .card-arrow svg {
                 width: 32px;
                 height: 32px;
+                padding: 8px;
             }
 
             .treatment-card:last-child:nth-child(odd) .card-arrow {
-                right: 17px;
-                bottom: 24px;
+                padding-right: 17px;
+                padding-bottom: 24px;
             }
 
             .about {
@@ -783,8 +786,10 @@
                 letter-spacing: .015em;
             }
 
-            .site-experience-switch--mobile a span {
-                font-size: 10px;
+            .site-experience-switch--mobile a > svg {
+                width: 10px;
+                height: 10px;
+                flex-basis: 10px;
             }
         }
 
@@ -895,10 +900,6 @@
             }
 
             .differentials {
-                display: none;
-            }
-
-            .testimonials#depoimentos {
                 display: none;
             }
 
