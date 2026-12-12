@@ -29,30 +29,29 @@
             clientName: "Conteúdo demonstrativo · sem cliente"
         }
     ] : [
-        // Replace these clearly marked templates with client content only after authorization.
         {
-            id: "modelo-01",
+            id: "demo-aurora",
             demo: true,
-            procedure: "[Nome do procedimento]",
-            detail: "[Descrição confirmada do procedimento ou resultado]",
-            clientName: "[Identificação autorizada da cliente]",
-            testimonial: "[Inserir depoimento real autorizado]"
+            procedure: "Protocolo Aurora (fictício)",
+            detail: "Procedimento inventado apenas para demonstrar esta seção; não é um serviço real.",
+            clientName: "Lara Monteiro · personagem fictícia",
+            testimonial: "Exemplo fictício: gostei de conversar sobre minhas expectativas e esclarecer minhas dúvidas."
         },
         {
-            id: "modelo-02",
+            id: "demo-brisa",
             demo: true,
-            procedure: "[Nome do procedimento]",
-            detail: "[Informação complementar confirmada]",
-            clientName: "[Identificação autorizada da cliente]",
-            testimonial: "[Inserir depoimento real autorizado]"
+            procedure: "Ritual Brisa de Seda (fictício)",
+            detail: "Nome e descrição fictícios, incluídos somente como exemplo visual.",
+            clientName: "Nina Vasconcelos · personagem fictícia",
+            testimonial: "Exemplo fictício: a explicação foi clara e me ajudou a entender as possibilidades."
         },
         {
-            id: "modelo-03",
+            id: "demo-luz",
             demo: true,
-            procedure: "[Nome do procedimento]",
-            detail: "[Descrição confirmada do procedimento ou resultado]",
-            clientName: "[Identificação autorizada da cliente]",
-            testimonial: "[Inserir depoimento real autorizado]"
+            procedure: "Plano Luz Serena (fictício)",
+            detail: "Procedimento imaginário para compor o modelo; não corresponde a uma técnica oferecida.",
+            clientName: "Maya Duarte · personagem fictícia",
+            testimonial: "Exemplo fictício: gostei de participar do planejamento e falar sobre o que eu esperava."
         }
     ];
     const track = carousel.querySelector("[data-experience-track]");
@@ -116,7 +115,39 @@
         const figure = document.createElement("figure");
         figure.className = "result-photo";
 
-        if (experience.demo) {
+        if (experience.demo && !isBeaute) {
+            const placeholder = document.createElement("div");
+            placeholder.className = "result-photo-placeholder result-photo-placeholder--demo";
+            placeholder.setAttribute("role", "img");
+            placeholder.setAttribute(
+                "aria-label",
+                `Ilustração vetorial fictícia de ${experience.clientName}, etapa ${label.toLowerCase()}. Não representa pessoa ou resultado real.`
+            );
+
+            const portrait = document.createElement("span");
+            portrait.className = "result-demo-portrait";
+            portrait.dataset.person = String(index + 1);
+            portrait.dataset.phase = label.toLowerCase();
+            portrait.setAttribute("aria-hidden", "true");
+            [
+                "halo",
+                "shoulders",
+                "neck",
+                "hair",
+                "face",
+                "features"
+            ].forEach((part) => {
+                const element = document.createElement("span");
+                element.className = `result-demo-portrait__${part}`;
+                portrait.append(element);
+            });
+
+            const caption = document.createElement("span");
+            caption.className = "result-demo-caption";
+            caption.textContent = "Ilustração fictícia · sem resultado real";
+            placeholder.append(portrait, caption);
+            figure.append(placeholder);
+        } else if (experience.demo) {
             const placeholder = document.createElement("div");
             placeholder.className = "result-photo-placeholder";
             placeholder.setAttribute("role", "img");
@@ -168,7 +199,7 @@
             notice.className = "result-demo-notice";
             notice.textContent = isBeaute
                 ? `Referência ilustrativa ${String(index + 1).padStart(2, "0")} · substituir`
-                : `Modelo demonstrativo ${String(index + 1).padStart(2, "0")} · substituir`;
+                : `Exemplo fictício ${String(index + 1).padStart(2, "0")} · não é resultado real`;
             details.append(notice);
         }
 
@@ -258,7 +289,7 @@
         sectionNote.textContent = isBeaute
             ? "Os cartões são apenas referências de estrutura e não representam trabalhos realizados. Inclua fotografias autorais somente após confirmação e autorização."
             : validExperiences.some((experience) => experience.demo)
-                ? "Os cartões identificados como modelos são apenas demonstrativos e não representam clientes, procedimentos ou resultados reais. Substitua-os por conteúdo autorizado antes de publicar."
+                ? "Nomes, procedimentos, ilustrações e depoimentos são fictícios. Este modelo não representa clientes, serviços realizados ou resultados reais; substitua-o por conteúdo autorizado antes de publicar."
                 : "Resultados são individuais e variam de cliente para cliente. Fotografias comparativas devem manter o enquadramento e não ser alteradas digitalmente.";
     }
     wrapper.replaceChildren(...validExperiences.map((experience, index) => {

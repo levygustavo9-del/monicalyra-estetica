@@ -31,10 +31,9 @@
     showSlide(activeIndex);
 
     let rotation;
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const startRotation = () => {
-        if (rotation || document.hidden || motionPreference.matches) {
+        if (rotation || document.hidden) {
             return;
         }
 
@@ -55,14 +54,6 @@
         }
 
         startRotation();
-    });
-
-    motionPreference.addEventListener("change", () => {
-        if (motionPreference.matches) {
-            stopRotation();
-        } else {
-            startRotation();
-        }
     });
 
     startRotation();
