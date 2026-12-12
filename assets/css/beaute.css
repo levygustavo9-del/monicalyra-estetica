@@ -1478,7 +1478,7 @@ body.beaute-site {
     height: 100vh;
     height: 100svh;
     min-height: 0;
-    align-items: flex-end;
+    align-items: center;
     overflow: hidden;
     isolation: isolate;
     color: var(--bt-paper);
@@ -1508,10 +1508,10 @@ body.beaute-site {
 }
 
 .beaute-site .contact-cta--beaute .contact-cta__copy h2 {
-    max-width: 620px;
+    max-width: 700px;
     margin-bottom: clamp(8px, 1.6svh, 16px);
     color: var(--bt-paper);
-    font-size: clamp(32px, min(3.45vw, 7.1svh), 54px);
+    font-size: clamp(42px, min(4.4vw, 8svh), 70px);
 }
 
 .beaute-site .contact-cta--beaute .contact-cta__brand {
@@ -1545,8 +1545,10 @@ body.beaute-site {
 }
 
 .beaute-site .contact-cta--beaute .contact-cta__button {
-    min-height: clamp(46px, 6.8svh, 52px);
-    margin-top: clamp(12px, 2.3svh, 22px);
+    min-height: clamp(58px, 8svh, 68px);
+    margin-top: clamp(16px, 2.5svh, 28px);
+    padding-inline: clamp(28px, 3vw, 42px);
+    font-size: clamp(14px, 1.1vw, 16px);
     border-color: var(--bt-paper);
     color: var(--bt-ink);
     background: var(--bt-paper);
@@ -1575,12 +1577,13 @@ body.beaute-site {
     }
 
     .beaute-site .contact-cta--beaute .contact-cta__copy h2 {
-        font-size: clamp(32px, min(10vw, 6svh), 52px);
+        font-size: clamp(36px, min(11vw, 7svh), 58px);
     }
 
     .beaute-site .contact-cta--beaute .contact-cta__button {
-        min-height: clamp(46px, 6svh, 52px);
-        margin-top: clamp(12px, 2.4svh, 20px);
+        min-height: clamp(52px, 6.8svh, 60px);
+        margin-top: clamp(14px, 2.4svh, 22px);
+        font-size: 14px;
     }
 
     .beaute-site .contact-cta--beaute .contact-cta__image,

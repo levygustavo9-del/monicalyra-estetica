@@ -39,14 +39,16 @@
         {
             id: "maquiagem",
             label: "Maquiagem",
-            description: "Maquiagem é uma das áreas de atuação Beauté de Mônica. Para conversar sobre proposta, disponibilidade e valores, fale diretamente com ela."
+            description: "Uma produção que valoriza seus traços e sua personalidade. A Beauté oferece maquiagem para diferentes ocasiões, como noivas, madrinhas, editoriais e ensaios. Converse com a equipe para alinhar proposta, data e valores."
         },
         {
             id: "cabelo-penteado",
             label: "Cabelos e penteados",
-            description: "Cabelos e penteados fazem parte da atuação Beauté de Mônica. A conversa com ela ajuda a alinhar o serviço desejado, disponibilidade e valores."
+            description: "Cabelos e penteados com formas, texturas e acabamentos pensados para seu estilo e ocasião. Converse com a equipe para alinhar a produção, a data e os valores."
         }
     ];
+
+    const beautyOccasionPattern = /\b(noiva|noivas|madrinha|madrinhas|editorial|editoriais|ensaio|ensaios)\b/;
 
     const needMatches = [
         {
@@ -107,6 +109,7 @@
 
     const inSubdirectory = /\/(?:pages|beaute)\//i.test(window.location.pathname);
     const siteRoot = new URL(inSubdirectory ? "../" : "./", document.baseURI);
+    const isBeautyPage = document.body.dataset.serviceArea === "beaute";
     const imageUrl = (imagePath) => new URL(imagePath.replace(/^\.\//, ""), siteRoot).href;
 
     const launcher = createElement("button", "assistant-launcher");
@@ -236,7 +239,7 @@
         invite.classList.add("is-dismissed");
         invite.setAttribute("aria-hidden", "true");
         launcher.removeAttribute("aria-describedby");
-    } else if (!isMobile || isEsthetique) {
+    } else if (!isMobile || isEsthetique || isBeautyPage) {
         invite.setAttribute("aria-hidden", "false");
         const delay = isMobile ? 5000 : 850;
         inviteTimer = window.setTimeout(() => invite.classList.add("is-visible"), delay);
@@ -404,8 +407,10 @@
     const showWelcome = () => {
         input.placeholder = "Seu primeiro nome";
         input.setAttribute("aria-label", "Seu primeiro nome");
-        const bubble = addMessage("assistant",
-            "Olá! Que bom ter você por aqui. ✨\n\nSou a assistente virtual da Mônica Lyra e estou aqui para te ajudar a conhecer nossos tratamentos, esclarecer suas dúvidas e encontrar o que você procura.\n\nAntes de começarmos, como posso te chamar?");
+        const welcomeMessage = isBeautyPage
+            ? "Olá! Que bom ter você por aqui. ✨\n\nSou a assistente virtual da Mônica Lyra Beauté. Posso te ajudar a conhecer produções de maquiagem, cabelos e penteados para noivas, madrinhas, editoriais e ensaios, além de orientar sobre o pré-atendimento.\n\nAntes de começarmos, como posso te chamar?"
+            : "Olá! Que bom ter você por aqui. ✨\n\nSou a assistente virtual da Mônica Lyra e estou aqui para te ajudar a conhecer nossos tratamentos, esclarecer suas dúvidas e encontrar o que você procura.\n\nAntes de começarmos, como posso te chamar?";
+        const bubble = addMessage("assistant", welcomeMessage);
         addQuickReplies(bubble, [
             { label: "Prefiro seguir sem informar", action: "skip-name" }
         ]);
@@ -419,14 +424,23 @@
     };
 
     const addHomeOptions = (bubble) => {
-        addQuickReplies(bubble, [
-            { label: "Conhecer tratamentos", action: "treatments" },
-            { label: "Encontrar algo para o que desejo melhorar", action: "need" },
-            { label: "Conhecer a Beauté", action: "beauty" },
-            { label: "Tirar uma dúvida", action: "questions" },
-            { label: "Consultar valores ou agendar", action: "booking" },
-            { label: "Fazer pré-cadastro", action: "pre-registration" }
-        ], "assistant-quick-replies--home");
+        const options = isBeautyPage
+            ? [
+                { label: "Conhecer serviços Beauté", action: "beauty" },
+                { label: "Encontrar uma produção para minha ocasião", action: "need" },
+                { label: "Tirar uma dúvida", action: "questions" },
+                { label: "Consultar valores ou disponibilidade", action: "booking" },
+                { label: "Iniciar pré-atendimento", action: "pre-registration" }
+            ]
+            : [
+                { label: "Conhecer tratamentos", action: "treatments" },
+                { label: "Encontrar algo para o que desejo melhorar", action: "need" },
+                { label: "Conhecer a Beauté", action: "beauty" },
+                { label: "Tirar uma dúvida", action: "questions" },
+                { label: "Consultar valores ou agendar", action: "booking" },
+                { label: "Fazer pré-cadastro", action: "pre-registration" }
+            ];
+        addQuickReplies(bubble, options, "assistant-quick-replies--home");
     };
 
     const showTreatmentCategories = () => {
@@ -565,17 +579,23 @@
     };
 
     const showBeautyServices = () => {
-        addMessage("assistant", "Que bom! Na Beauté, a Mônica atua com maquiagem, cabelos e penteados. O que você gostaria de conhecer?");
+        addMessage("assistant", "Na Beauté, você encontra produções de maquiagem, cabelos e penteados para ocasiões como casamentos, editoriais e ensaios. Qual serviço gostaria de conhecer?");
         const bubble = thread.lastElementChild.querySelector(".assistant-message-bubble");
         addQuickReplies(bubble, beautyServices.map(({ id, label }) => ({
             label,
             action: "beauty-service",
             value: id
         })), "assistant-quick-replies--catalog");
-        addQuickReplies(bubble, [
-            { label: "Conhecer Estética", action: "aesthetic" },
-            { label: "Menu principal", action: "home" }
-        ]);
+        const returnOptions = isBeautyPage
+            ? [
+                { label: "Consultar valores ou disponibilidade", action: "booking" },
+                { label: "Menu principal", action: "home" }
+            ]
+            : [
+                { label: "Conhecer Estética", action: "aesthetic" },
+                { label: "Menu principal", action: "home" }
+            ];
+        addQuickReplies(bubble, returnOptions);
     };
 
     const showBeautyService = (serviceId) => {
@@ -612,6 +632,22 @@
     };
 
     const showNeedPrompt = () => {
+        if (isBeautyPage) {
+            const bubble = addMessage("assistant",
+                "Qual é a ocasião da produção? Na Beauté, você pode conhecer opções de maquiagem, cabelos e penteados para noivas, madrinhas, editoriais e ensaios.");
+            addQuickReplies(bubble, [
+                { label: "Maquiagem", action: "beauty-service", value: "maquiagem" },
+                { label: "Cabelos e penteados", action: "beauty-service", value: "cabelo-penteado" },
+                { label: "Noiva ou madrinha", action: "beauty" },
+                { label: "Editorial ou ensaio", action: "beauty" },
+                { label: "Consultar disponibilidade", action: "booking" },
+                { label: "Menu principal", action: "home" }
+            ], "assistant-quick-replies--catalog");
+            input.placeholder = "Descreva sua ocasião";
+            input.setAttribute("aria-label", "Descreva sua ocasião");
+            return;
+        }
+
         addMessage("assistant",
             "Entendi. O que você gostaria de melhorar ou conhecer? Posso mostrar serviços relacionados, mas a escolha e a indicação dependem sempre de uma avaliação profissional.");
         const bubble = thread.lastElementChild.querySelector(".assistant-message-bubble");
@@ -997,6 +1033,11 @@
     };
 
     const respondToNeed = (text, normalizedText) => {
+        if (isBeautyPage) {
+            showNeedPrompt();
+            return;
+        }
+
         const matchingIds = new Set();
         needMatches.forEach(({ pattern, ids }) => {
             if (pattern.test(normalizedText)) {
@@ -1063,26 +1104,37 @@
         }
 
         if (/\b(horario|horarios|funciona|aberto|atendimento)\b/.test(normalizedText)) {
-            const bubble = addMessage("assistant",
-                "O site informa atendimento às terças, das 13h às 19h30, e às quintas, das 7h às 13h. Nos outros dias, o atendimento é com hora marcada; aos domingos, a clínica fecha. A disponibilidade pode ser confirmada com a Mônica.");
+            const answer = isBeautyPage
+                ? "Na Beauté, o atendimento é exclusivamente mediante agendamento. A equipe pode confirmar as datas e a disponibilidade pelo pré-atendimento."
+                : "O site informa atendimento às terças, das 13h às 19h30, e às quintas, das 7h às 13h. Nos outros dias, o atendimento é com hora marcada; aos domingos, a clínica fecha. A disponibilidade pode ser confirmada com a Mônica.";
+            const bubble = addMessage("assistant", answer);
             addIntakeLink(bubble);
             addReturnOptions(bubble);
             return;
         }
 
-        if (/\b(endereco|localizacao|onde fica|onde e a clinica|como chegar)\b/.test(normalizedText)) {
-            const bubble = addMessage("assistant",
-                "Não encontrei o endereço da clínica nas informações do site. A Mônica pode te passar a localização correta.");
+        if (/\b(endereco|localizacao|onde fica|onde e a clinica|como chegar|onde(?: a beaute)? atende|onde atendem|quais cidades|regioes|atende em|atendem em|maceio|milagres|sao paulo|barra de sao miguel)\b/.test(normalizedText)) {
+            const answer = isBeautyPage
+                ? "A Beauté informa atendimento em Maceió, São Miguel dos Milagres, Barra de São Miguel e São Paulo. Confirme com a equipe o local específico para sua ocasião."
+                : "Não encontrei o endereço da clínica nas informações do site. A Mônica pode te passar a localização correta.";
+            const bubble = addMessage("assistant", answer);
             addIntakeLink(bubble);
             addReturnOptions(bubble);
             return;
         }
 
         if (/\b(avaliacao|consulta|preciso de uma avaliacao)\b/.test(normalizedText)) {
-            const bubble = addMessage("assistant",
-                "A avaliação individual é um momento para conversar sobre seus objetivos e conhecer as possibilidades com segurança. Por aqui, não consigo dizer qual serviço é indicado para você.");
+            const answer = isBeautyPage
+                ? "No pré-atendimento, você pode compartilhar sua ocasião e os detalhes da produção que procura. A equipe confirma as possibilidades e a disponibilidade; o envio do formulário não confirma um agendamento."
+                : "A avaliação individual é um momento para conversar sobre seus objetivos e conhecer as possibilidades com segurança. Por aqui, não consigo dizer qual serviço é indicado para você.";
+            const bubble = addMessage("assistant", answer);
             addIntakeLink(bubble);
             addReturnOptions(bubble);
+            return;
+        }
+
+        if (isBeautyPage && beautyOccasionPattern.test(normalizedText)) {
+            showBeautyServices();
             return;
         }
 
@@ -1144,12 +1196,19 @@
             case "questions":
                 addMessage("assistant", "Claro! Posso te ajudar com algumas informações rápidas ou você pode escrever uma pergunta específica.");
                 const questionBubble = thread.lastElementChild.querySelector(".assistant-message-bubble");
-                addQuickReplies(questionBubble, [
-                    { label: "Horários de atendimento", action: "faq", value: "Qual é o horário de atendimento?" },
-                    { label: "Endereço da clínica", action: "faq", value: "Qual é o endereço da clínica?" },
-                    { label: "Preciso de uma avaliação?", action: "faq", value: "Preciso de uma avaliação?" },
-                    { label: "Como funciona um tratamento?", action: "treatments" }
-                ], "assistant-quick-replies--catalog");
+                const questions = isBeautyPage
+                    ? [
+                        { label: "Quais serviços Beauté estão disponíveis?", action: "beauty" },
+                        { label: "Onde a Beauté atende?", action: "faq", value: "Onde a Beauté atende?" },
+                        { label: "Como consultar a disponibilidade?", action: "faq", value: "Qual é o horário de atendimento?" }
+                    ]
+                    : [
+                        { label: "Horários de atendimento", action: "faq", value: "Qual é o horário de atendimento?" },
+                        { label: "Endereço da clínica", action: "faq", value: "Qual é o endereço da clínica?" },
+                        { label: "Preciso de uma avaliação?", action: "faq", value: "Preciso de uma avaliação?" },
+                        { label: "Como funciona um tratamento?", action: "treatments" }
+                    ];
+                addQuickReplies(questionBubble, questions, "assistant-quick-replies--catalog");
                 break;
             case "faq":
                 respondToQuestion(value);
@@ -1203,6 +1262,7 @@
         const normalizedText = normalize(message);
         const resemblesRequest = /[?]/.test(message)
             || /\b(preco|precos|valor|valores|orcamento|agendar|agendamento|horario|endereco|tratamento|mancha|flacidez|queda|pele|maquiagem|penteado)\b/.test(normalizedText)
+            || (isBeautyPage && beautyOccasionPattern.test(normalizedText))
             || Boolean(findTreatmentMention(normalizedText))
             || needMatches.some(({ pattern }) => pattern.test(normalizedText));
 

@@ -559,8 +559,6 @@ img {
     overflow: hidden;
 }
 
-
-
 .about-visual img {
     position: absolute;
     inset: 0;
@@ -1926,8 +1924,7 @@ img {
     }
 
     .journey-marker,
-    .journey-marker::after,
-    .about-visual img {
+    .journey-marker::after {
         transition: none;
     }
 }
@@ -2156,6 +2153,151 @@ img {
     text-transform: uppercase;
 }
 
+.result-photo-placeholder--demo {
+    padding: 0;
+    background: #e8dbd0;
+}
+
+.result-demo-portrait {
+    --portrait-skin: #c98f71;
+    --portrait-hair: #392722;
+    --portrait-clothing: #947568;
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    background: linear-gradient(150deg, #e8d8ca, #c8a995);
+}
+
+.result-demo-portrait[data-person="2"] {
+    --portrait-skin: #e0b395;
+    --portrait-hair: #352a27;
+    --portrait-clothing: #7e8d83;
+    background: linear-gradient(150deg, #e5e5dc, #b8c0b3);
+}
+
+.result-demo-portrait[data-person="3"] {
+    --portrait-skin: #a96f54;
+    --portrait-hair: #201b1a;
+    --portrait-clothing: #8d6a80;
+    background: linear-gradient(150deg, #eadbd7, #c3a9aa);
+}
+
+.result-demo-portrait[data-phase="depois"] {
+    filter: brightness(1.035) saturate(1.04);
+}
+
+.result-demo-portrait__halo,
+.result-demo-portrait__shoulders,
+.result-demo-portrait__neck,
+.result-demo-portrait__hair,
+.result-demo-portrait__face,
+.result-demo-portrait__features {
+    position: absolute;
+    display: block;
+}
+
+.result-demo-portrait__halo {
+    top: 9%;
+    left: 12%;
+    width: 76%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgba(255, 253, 250, .25);
+}
+
+.result-demo-portrait__shoulders {
+    z-index: 1;
+    bottom: -7%;
+    left: 10%;
+    width: 80%;
+    height: 39%;
+    border-radius: 50% 50% 0 0;
+    background: var(--portrait-clothing);
+}
+
+.result-demo-portrait__neck {
+    z-index: 2;
+    top: 56%;
+    left: 42%;
+    width: 16%;
+    height: 18%;
+    border-radius: 0 0 42% 42%;
+    background: var(--portrait-skin);
+}
+
+.result-demo-portrait__hair {
+    z-index: 3;
+    top: 17%;
+    left: 23%;
+    width: 54%;
+    height: 57%;
+    border-radius: 48% 48% 40% 40%;
+    background: var(--portrait-hair);
+}
+
+.result-demo-portrait__face {
+    z-index: 4;
+    top: 21%;
+    left: 31%;
+    width: 38%;
+    height: 47%;
+    border-radius: 47% 47% 45% 45%;
+    background: var(--portrait-skin);
+    box-shadow: inset 0 -12px 18px rgba(80, 43, 32, .12);
+}
+
+.result-demo-portrait__features {
+    z-index: 5;
+    top: 39%;
+    left: 36%;
+    width: 28%;
+    height: 21%;
+    background:
+        radial-gradient(ellipse at 24% 25%, #45312c 0 5%, transparent 6%),
+        radial-gradient(ellipse at 76% 25%, #45312c 0 5%, transparent 6%);
+}
+
+.result-demo-portrait__features::before,
+.result-demo-portrait__features::after {
+    position: absolute;
+    left: 50%;
+    content: "";
+    transform: translateX(-50%);
+}
+
+.result-demo-portrait__features::before {
+    top: 35%;
+    width: 10%;
+    height: 34%;
+    border-right: 1px solid rgba(74, 45, 37, .48);
+    border-radius: 50%;
+}
+
+.result-demo-portrait__features::after {
+    bottom: 5%;
+    width: 25%;
+    height: 10%;
+    border-bottom: 2px solid #8e554e;
+    border-radius: 50%;
+}
+
+.result-demo-caption {
+    position: absolute;
+    z-index: 6;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    padding: 6px;
+    color: var(--ink);
+    background: rgba(255, 253, 250, .92);
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
 .result-photo:first-child .result-photo-placeholder {
     background: var(--cream);
 }
@@ -2314,13 +2456,13 @@ img {
 }
 
 .contact-cta.contact-cta--esthetique {
-    --contact-cta-background: var(--cream);
-    --contact-cta-ink: var(--ink);
-    --contact-cta-copy: var(--ink-soft);
-    --contact-cta-button-background: var(--ink);
-    --contact-cta-button-ink: var(--white);
+    --contact-cta-background: var(--ink);
+    --contact-cta-ink: var(--white);
+    --contact-cta-copy: rgba(255, 253, 250, .9);
+    --contact-cta-button-background: var(--cream);
+    --contact-cta-button-ink: var(--ink);
     --contact-cta-button-hover-background: transparent;
-    --contact-cta-button-hover-ink: var(--ink);
+    --contact-cta-button-hover-ink: var(--white);
     position: relative;
     display: flex;
     width: 100%;
@@ -2329,8 +2471,8 @@ img {
     min-height: 0;
     overflow: hidden;
     isolation: isolate;
-    color: var(--ink);
-    background: var(--cream);
+    color: var(--white);
+    background: var(--ink);
 }
 
 .contact-cta--esthetique::after {
@@ -2338,8 +2480,9 @@ img {
     z-index: 1;
     inset: 0;
     background:
-        linear-gradient(90deg, rgba(247, 243, 237, .28) 0%, rgba(247, 243, 237, .12) 42%, transparent 68%),
-        linear-gradient(0deg, var(--ink) 0%, rgba(95, 45, 20, .64) 12%, transparent 36%);
+        linear-gradient(90deg, rgba(28, 19, 14, .78) 0%, rgba(28, 19, 14, .58) 42%,
+            rgba(28, 19, 14, .12) 68%, transparent 82%),
+        linear-gradient(0deg, rgba(28, 19, 14, .66) 0%, transparent 42%);
     content: "";
     pointer-events: none;
 }
@@ -2351,7 +2494,7 @@ img {
     width: 100%;
     height: 100%;
     min-height: 0;
-    background: var(--cream);
+    background: var(--ink);
 }
 
 .contact-cta--esthetique .contact-cta__image picture,
@@ -2376,24 +2519,24 @@ img {
     align-items: flex-start;
     justify-content: center;
     padding: clamp(20px, 5svh, 64px) clamp(24px, 6vw, 92px);
-    color: var(--ink);
+    color: var(--white);
 }
 
 .contact-cta--esthetique .contact-cta__brand {
     margin-bottom: clamp(8px, 2.2svh, 18px);
-    color: var(--ink-soft);
+    color: var(--sand);
 }
 
 .contact-cta--esthetique .contact-cta__copy h2 {
     max-width: 620px;
     margin-bottom: clamp(8px, 1.5svh, 16px);
-    color: var(--ink);
+    color: var(--white);
     font-size: clamp(32px, min(4.2vw, 8svh), 66px);
 }
 
 .contact-cta--esthetique .contact-cta__copy p {
     max-width: 490px;
-    color: var(--ink-soft);
+    color: rgba(255, 253, 250, .9);
     font-size: clamp(14px, 1.2vw, 17px);
 }
 
