@@ -963,6 +963,12 @@ img {
     line-height: 1.7;
 }
 
+@media (min-width: 761px) {
+    .about-accordion-copy {
+        font-size: 15px;
+    }
+}
+
 
 
 .about-accordion-copy:last-child {

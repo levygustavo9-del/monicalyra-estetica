@@ -149,8 +149,9 @@
     const messagePreview = document.querySelector("#beaute-message-preview");
     const messageField = document.querySelector("#beaute-message");
     const copyButton = document.querySelector("[data-copy-message]");
+    const whatsappLink = document.querySelector("#beaute-whatsapp-link");
 
-    if (inquiryForm && formStatus && messagePreview && messageField) {
+    if (inquiryForm && formStatus && messagePreview && messageField && whatsappLink) {
         inquiryForm.querySelectorAll("input, select, textarea").forEach((field) => {
             const error = inquiryForm.querySelector(`#${field.id}-error`);
             if (!error) {
@@ -200,8 +201,9 @@
             ].join("\n");
 
             messageField.value = message;
+            whatsappLink.href = `https://wa.me/5511992748218?text=${encodeURIComponent(message)}`;
             messagePreview.hidden = false;
-            formStatus.textContent = "Mensagem preparada neste navegador. Ela não foi enviada nem armazenada. Copie e revise antes de falar pelo Instagram oficial.";
+            formStatus.textContent = "Mensagem preparada neste navegador. Revise os dados e abra o WhatsApp para enviá-la.";
             messagePreview.scrollIntoView({ behavior: "smooth", block: "nearest" });
         });
     }
@@ -211,7 +213,7 @@
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(messageField.value).then(
                     () => {
-                        formStatus.textContent = "Mensagem copiada. Abra o Instagram oficial para revisá-la e entrar em contato.";
+                        formStatus.textContent = "Mensagem copiada. Abra o WhatsApp para revisá-la e enviar.";
                     },
                     () => {
                         messageField.focus();
@@ -224,7 +226,7 @@
 
             messageField.focus();
             messageField.select();
-            formStatus.textContent = "A mensagem está selecionada. Copie-a e abra o Instagram oficial para entrar em contato.";
+            formStatus.textContent = "A mensagem está selecionada. Copie-a e abra o WhatsApp para enviar.";
         });
     }
 
