@@ -1328,6 +1328,10 @@ body.beaute-site {
     line-height: 1.9;
 }
 
+.beaute-site .faq-contact-link {
+    color: var(--bt-white);
+}
+
 .beaute-regions {
     text-align: center;
     background:
@@ -3923,21 +3927,24 @@ html[data-brand="beaute"] {
 
 .beaute-site .beaute-team-dialog__inner {
     display: grid;
-    min-height: 500px;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .beaute-site .beaute-team-dialog__visual {
+    display: grid;
     min-width: 0;
     min-height: 0;
+    place-items: center;
     background: var(--bt-cream);
 }
 
 .beaute-site .beaute-team-dialog__visual img {
+    display: block;
     width: 100%;
-    height: 100%;
-    min-height: 500px;
-    object-fit: cover;
+    height: auto;
+    min-height: 0;
+    object-fit: contain;
 }
 
 .beaute-site .beaute-team-dialog__details {
@@ -4125,12 +4132,6 @@ html[data-brand="beaute"] {
 
     .beaute-site .beaute-team-dialog__inner {
         grid-template-columns: minmax(0, 1fr);
-    }
-
-    .beaute-site .beaute-team-dialog__visual img {
-        height: auto;
-        min-height: 0;
-        max-height: 36dvh;
     }
 
     .beaute-site .beaute-team-dialog__details {
@@ -4752,13 +4753,6 @@ html[data-brand="beaute"] {
     .beaute-site .beaute-team-dialog__visual {
         display: grid;
         place-items: center;
-    }
-
-    .beaute-site .beaute-team-dialog__visual img {
-        height: auto;
-        min-height: 0;
-        max-height: min(50dvh, 500px);
-        object-fit: contain;
     }
 
     .beaute-site .beaute-team-card--team .beaute-team-tile img {
