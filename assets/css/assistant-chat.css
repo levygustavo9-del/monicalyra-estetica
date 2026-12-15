@@ -258,8 +258,6 @@ body.location-map-in-view .assistant-launcher:not([aria-expanded="true"]) {
     overflow-y: auto;
     padding: 18px 15px;
     overscroll-behavior: contain;
-    scrollbar-color: rgba(173, 106, 61, .38) transparent;
-    scrollbar-width: thin;
 }
 
 .assistant-message {
@@ -410,6 +408,33 @@ body.location-map-in-view .assistant-launcher:not([aria-expanded="true"]) {
     line-height: 1.65;
 }
 
+.assistant-treatment-explanation {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.assistant-treatment-safety {
+    padding: 8px 9px;
+    border-left: 1px solid var(--bronze);
+    background: var(--cream);
+}
+
+.assistant-treatment-safety h4 {
+    margin: 0 0 4px;
+    color: var(--ink);
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.assistant-treatment-safety p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
 .assistant-treatment-detail {
     border-top: 1px solid var(--line);
 }
@@ -424,6 +449,16 @@ body.location-map-in-view .assistant-launcher:not([aria-expanded="true"]) {
 
 .assistant-treatment-detail p {
     margin: 7px 0 3px;
+    color: var(--ink-soft);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.assistant-treatment-list {
+    display: grid;
+    gap: 4px;
+    margin: 7px 0 3px;
+    padding-left: 16px;
     color: var(--ink-soft);
     font-size: 10px;
     line-height: 1.7;

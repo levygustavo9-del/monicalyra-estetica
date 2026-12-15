@@ -557,17 +557,53 @@
         cardHeading.append(image, headingText);
         card.append(cardHeading, createElement("p", "assistant-treatment-summary", treatment.summary));
 
+        const treatmentDetails = treatment.details || {};
+        const appendDetail = (label, value, className = "assistant-treatment-detail") => {
+            const items = Array.isArray(value)
+                ? value.filter((item) => typeof item === "string" && item.trim())
+                : [];
+            const copy = typeof value === "string" ? value.trim() : "";
+            if (!copy && !items.length) {
+                return;
+            }
+
+            const detail = createElement("details", className);
+            const summary = createElement("summary", "", label);
+            const content = items.length ? createElement("ul", "assistant-treatment-list") : createElement("p");
+            if (items.length) {
+                items.forEach((item) => content.append(createElement("li", "", item)));
+            } else {
+                content.textContent = copy;
+            }
+            detail.append(summary, content);
+            card.append(detail);
+        };
+
+        if (typeof treatmentDetails.what === "string" && treatmentDetails.what.trim()) {
+            card.append(createElement("p", "assistant-treatment-explanation", treatmentDetails.what));
+        }
+        if (typeof treatmentDetails.consider === "string" && treatmentDetails.consider.trim()) {
+            const safety = createElement("section", "assistant-treatment-safety");
+            safety.append(
+                createElement("h4", "", "Informações importantes de segurança"),
+                createElement("p", "", treatmentDetails.consider)
+            );
+            card.append(safety);
+        }
+
         const detailSections = [
-            ["O que é", treatment.details.what],
-            ["Quando pode ser conversado", treatment.details.when],
-            ["Como funciona o planejamento", treatment.details.planning],
-            ["O que considerar", treatment.details.consider]
+            ["Para quem pode fazer sentido", treatmentDetails.indications || treatmentDetails.when],
+            ["Benefícios possíveis", treatmentDetails.benefits],
+            ["Regiões relacionadas", treatmentDetails.areas],
+            ["Como é o planejamento", treatmentDetails.planning],
+            ["Quando os resultados aparecem", treatmentDetails.results],
+            ["Quanto tempo podem durar", treatmentDetails.duration],
+            ["Sessões e acompanhamento", treatmentDetails.sessions],
+            ["Cuidados após o procedimento", treatmentDetails.aftercare],
+            ["Contraindicações e precauções", treatmentDetails.contraindications]
         ];
         detailSections.forEach(([label, copy]) => {
-            const details = createElement("details", "assistant-treatment-detail");
-            const summary = createElement("summary", "", label);
-            details.append(summary, createElement("p", "", copy));
-            card.append(details);
+            appendDetail(label, copy);
         });
         bubble.append(card);
 

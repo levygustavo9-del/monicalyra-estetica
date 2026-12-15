@@ -50,11 +50,11 @@ O controlador aguarda a imagem principal e a logo (incluindo decodificação qua
 
 - Navegação por âncoras e menu mobile acessível por teclado.
 - Alternância entre Esthétique e Beauté com transição cinematográfica e tela de entrada identificada para cada marca.
-- Carrossel de procedimentos que agrupa automaticamente os cards em páginas de cinco, com informações individuais em janelas acessíveis.
+- Carrossel de procedimentos que agrupa automaticamente os cards em páginas de cinco, com filtros por objetivo estético e informações individuais em janelas acessíveis.
 - Animações discretas de entrada ao rolar a página, respeitando a preferência de movimento reduzido do sistema; os efeitos cinematográficos de parallax permanecem ativos.
 - Seção editorial da jornada de atendimento com linha do tempo e etapas editáveis em `assets/js/procedure-journey.js`.
 - Mosaico editorial do espaço com transições sequenciais entre fotografia e palavras; pausa fora da tela.
-- Tratamentos, logo e ilustração usam versões WebP; os PNG originais foram preservados.
+- Tratamentos, ilustrações e a logo atual usam versões WebP.
 - Transição compartilhada entre Esthétique e Beauté, com cortina cinematográfica, monitoramento de recursos críticos e revelação coordenada das Hero Sections.
 - Formulário com validação nativa de nome, e-mail e mensagem.
 - Ano do rodapé atualizado automaticamente.
@@ -67,7 +67,7 @@ O controlador aguarda a imagem principal e a logo (incluindo decodificação qua
 
 O botão flutuante é implementado por `assets/js/assistant-chat.js` e `assets/css/assistant-chat.css`, nas páginas do site. A conversa acontece apenas no navegador e não usa IA. Com autorização da visitante, o chat também conduz o pré-cadastro com os mesmos campos do formulário de contato; os dados ficam temporariamente na memória da página e são incluídos em uma mensagem pré-preenchida do WhatsApp para revisão. O site não armazena as respostas nem envia a mensagem automaticamente. Informações sobre horários e endereço só são exibidas quando confirmadas no conteúdo do site; preços, disponibilidade, contraindicações e dúvidas individuais são encaminhados à Mônica.
 
-O catálogo continua sendo mantido em `assets/js/treatments.js`. Esse arquivo também o disponibiliza para o chat, que usa os textos e as imagens cadastrados ali. Ao incluir um tratamento, associe seu `id` a um grupo em `treatmentCategories` e, se apropriado, a palavras-chave em `needMatches` dentro de `assistant-chat.js`. Os serviços Beauté confirmados e suas palavras-chave são mantidos em `beautyServices` e `needMatches`. O telefone não é duplicado no chat: ele é lido de `assets/js/main.js`.
+O catálogo continua sendo mantido em `assets/js/treatments.js`. Esse arquivo também o disponibiliza para o chat, que usa os textos e as imagens cadastrados ali. Para os filtros da página Esthétique, associe cada procedimento a uma ou mais categorias pela propriedade `categories`; as opções e seus rótulos ficam centralizados no array `treatmentFilters` no mesmo arquivo. Uma opção sem procedimentos associados não é exibida. Ao incluir um tratamento, associe seu `id` a um grupo em `treatmentCategories` e, se apropriado, a palavras-chave em `needMatches` dentro de `assistant-chat.js`. Os serviços Beauté confirmados e suas palavras-chave são mantidos em `beautyServices` e `needMatches`. O telefone não é duplicado no chat: ele é lido de `assets/js/main.js`.
 
 ### Experiências e resultados
 

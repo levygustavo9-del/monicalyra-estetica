@@ -233,7 +233,7 @@ body.beaute-site {
 .beaute-hero {
     position: relative;
     display: grid;
-    min-height: min(790px, calc(100svh - 96px));
+    min-height: min(790px, calc(100svh - 140px));
     grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
     overflow: hidden;
     color: var(--bt-white);
@@ -1895,7 +1895,7 @@ body.beaute-site {
     }
 
     .beaute-hero {
-        min-height: min(760px, calc(100svh - 78px));
+        min-height: min(760px, calc(100svh - 90px));
         grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
     }
 
@@ -2448,7 +2448,7 @@ html[data-brand="beaute"] {
 }
 
 .beaute-site .site-header.is-over-hero .brand-logo {
-    width: 152px;
+    width: 140px;
     filter: brightness(0) invert(1) drop-shadow(0 2px 5px rgba(20, 12, 8, .7));
 }
 
@@ -2547,14 +2547,14 @@ html[data-brand="beaute"] {
     }
 
     .beaute-site .desktop-nav {
-        height: calc(100vh - 78px);
-        height: calc(100dvh - 78px);
+        height: calc(100vh - 90px);
+        height: calc(100dvh - 90px);
         overflow-y: auto;
         overscroll-behavior: contain;
     }
 
     .beaute-site .site-header.is-over-hero .brand-logo {
-        width: 112px;
+        width: 90px;
     }
 
     .beaute-site .site-header.is-over-hero .desktop-nav > a {
@@ -2935,12 +2935,7 @@ html[data-brand="beaute"] {
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;
-    scrollbar-width: none;
     touch-action: pan-y;
-}
-
-.beaute-site .beaute-editorial-albums__track::-webkit-scrollbar {
-    display: none;
 }
 
 .beaute-site .beaute-editorial-album {

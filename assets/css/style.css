@@ -23,11 +23,36 @@
     box-sizing: border-box;
 }
 
+* {
+    scrollbar-color: var(--bronze) var(--cream);
+    scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: var(--cream);
+}
+
+*::-webkit-scrollbar-thumb {
+    border: 2px solid var(--cream);
+    border-radius: 999px;
+    background: var(--bronze);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--ink-soft);
+}
+
 
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 116px;
+    scroll-padding-top: 140px;
 }
 
 
@@ -149,7 +174,7 @@ img {
 /* Hero */
 .hero {
     position: relative;
-    min-height: min(720px, calc(100svh - 116px));
+    min-height: min(720px, calc(100svh - 140px));
     overflow: hidden;
     background: var(--ink);
     color: var(--white);
@@ -206,7 +231,7 @@ img {
     position: relative;
     z-index: 3;
     display: flex;
-    min-height: min(720px, calc(100svh - 116px));
+    min-height: min(720px, calc(100svh - 140px));
     align-items: center;
     padding-block: 84px;
 }
@@ -376,6 +401,77 @@ img {
     margin-bottom: 4px;
 }
 
+.section#tratamentos .section-heading {
+    margin-bottom: 0;
+}
+
+.treatment-filters {
+    min-width: 0;
+    margin-block: clamp(20px, 2.5vw, 32px) clamp(18px, 2.2vw, 28px);
+}
+
+.treatment-filters-track {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: clamp(8px, .8vw, 10px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 3px 6px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.treatment-filter {
+    display: inline-flex;
+    min-height: 44px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    border: 1px solid var(--sand);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .3s var(--ease-smooth), border-color .3s var(--ease-smooth),
+        color .3s var(--ease-smooth);
+}
+
+.treatment-filter.is-active {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--white);
+}
+
+.treatment-filter:focus-visible {
+    outline: 2px solid var(--bronze);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .treatment-filter:not(.is-active):hover {
+        border-color: var(--bronze-light);
+        background: var(--cream);
+        color: var(--ink);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .treatment-filters-track {
+        scroll-behavior: auto;
+    }
+
+    .treatment-filter {
+        transition: none;
+    }
+}
 
 
 .treatments-grid {
@@ -409,6 +505,18 @@ img {
 
 :where(.treatments-grid[data-card-count="1"]) .treatment-card {
     grid-column: span 6;
+}
+
+.treatments-grid[data-filtered="true"][data-card-count="1"] .treatment-card {
+    grid-column: 3 / span 2;
+}
+
+.treatments-grid[data-filtered="true"][data-card-count="2"] .treatment-card:first-child {
+    grid-column: 2 / span 2;
+}
+
+.treatments-grid[data-filtered="true"][data-card-count="2"] .treatment-card:last-child {
+    grid-column: 4 / span 2;
 }
 
 
