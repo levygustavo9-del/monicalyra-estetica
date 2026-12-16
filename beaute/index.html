@@ -36,10 +36,10 @@
         data-transition-critical>
     <link rel="stylesheet" href="../assets/css/assistant-chat.css?v=site-scrollbars-20261215-1">
     <link rel="stylesheet" href="../assets/css/beaute.css?v=site-scrollbars-20261215-1">
-    <link rel="stylesheet" href="../assets/css/preloader.css?v=brand-effects-1"
+    <link rel="stylesheet" href="../assets/css/preloader.css?v=reference-sequence-1"
         data-transition-critical>
     <script defer src="../assets/js/navigation.js"></script>
-    <script defer src="../assets/js/brand-transition.js?v=brand-effects-1"></script>
+    <script defer src="../assets/js/brand-transition.js?v=reference-sequence-1"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
     <script defer src="../assets/js/animations.js?v=scroll-reveal-once-20261211-1"></script>
     <script defer src="../assets/js/treatments-carousel.js?v=beaute-layout-1"></script>
@@ -56,27 +56,35 @@
     <div class="brand-transition-overlay" data-brand-transition-overlay role="dialog" aria-modal="true"
         aria-labelledby="brand-transition-name" aria-describedby="brand-transition-status" tabindex="-1"
         aria-hidden="true">
-        <div class="brand-transition__composition">
+        <div class="brand-transition__composition" data-transition-composition>
             <div class="brand-transition__mark">
-                <svg class="brand-transition__rings" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-                    <circle class="brand-transition__track" cx="100" cy="100" r="90"></circle>
-                    <circle class="brand-transition__inner-ring" cx="100" cy="100" r="78"></circle>
-                    <circle class="brand-transition__progress" data-transition-progress cx="100" cy="100" r="90"
-                        transform="rotate(-90 100 100)"></circle>
-                    <g class="brand-transition__orbit">
-                        <circle class="brand-transition__orbit-dot" cx="100" cy="10" r="2"></circle>
+                <svg class="brand-transition__rings" viewBox="0 0 230 230" fill="none" stroke="currentColor"
+                    aria-hidden="true" focusable="false">
+                    <circle class="brand-transition__track" cx="115" cy="115" r="114" stroke-width="1"
+                        opacity=".18"></circle>
+                    <circle class="brand-transition__progress" data-transition-ring cx="115" cy="115" r="114"
+                        stroke-width="1.3" stroke-linecap="round" transform="rotate(-90 115 115)"></circle>
+                    <g class="brand-transition__orbit" data-transition-dot fill="currentColor" stroke="none">
+                        <circle cx="115" cy="1" r="5" opacity=".19"></circle>
+                        <circle cx="115" cy="1" r="2.5"></circle>
+                    </g>
+                    <g transform="translate(115 115) scale(.316) translate(-269 -170)">
+                        <path class="brand-transition__signature" data-transition-signature stroke-width="11"
+                            stroke-linejoin="round" stroke-linecap="round"
+                            d="M62 159 C112 100 196 88 195 207 C195 233 193 270 192 291
+                            C201 268 249 198 265 201 C280 203 276 237 283 254
+                            C292 247 304 230 317 222 C309 326 394 269 421 121
+                            C435 23 398 16 378 94 C353 173 346 258 368 285
+                            C390 315 443 271 476 232"></path>
                     </g>
                 </svg>
-                <img class="brand-transition__logo" data-transition-logo src="../imagens/logo-monica-lyra.webp?v=logo-current-20261215-1"
-                    alt="" width="1946" height="1946" decoding="async" fetchpriority="high">
             </div>
             <p class="brand-transition__name" id="brand-transition-name">
                 <span class="brand-transition__name-brand">MÔNICA LYRA</span>
                 <span class="brand-transition__name-destination" data-transition-brand-name>BEAUTÉ</span>
             </p>
-            <p class="brand-transition__status" id="brand-transition-status">
-                PREPARANDO SUA EXPERIÊNCIA
-            </p>
+            <p class="brand-transition__effect" data-transition-effect>Embelezar é a nossa arte.</p>
+            <p class="brand-transition__status" id="brand-transition-status">Preparando sua experiência Mônica Lyra Beauté.</p>
             <p class="brand-transition__announcement" data-transition-announcement role="status" aria-live="polite"
                 aria-atomic="true"></p>
         </div>

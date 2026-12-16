@@ -1,49 +1,90 @@
+@font-face {
+    font-family: MLBodoni;
+    src: url("../fonts/brand-transition/BodoniModa_400Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: MLCormorant;
+    src: url("../fonts/brand-transition/CormorantGaramond_400Regular_Italic.ttf") format("truetype");
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: MLRaleway;
+    src: url("../fonts/brand-transition/Raleway_400Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
 :root {
-    --brand-transition-light-surface: var(--paper, var(--bt-paper));
-    --brand-transition-light-ink: var(--ink, var(--bt-ink));
-    --brand-transition-light-accent: var(--bronze-light, var(--bt-bronze-light));
-    --brand-transition-dark-surface: var(--bt-ink, var(--ink));
-    --brand-transition-dark-ink: var(--bt-white, var(--white));
-    --brand-transition-dark-accent: var(--bt-bronze-light, var(--bronze-light));
-    --brand-transition-ease: cubic-bezier(.76, 0, .24, 1);
+    --brand-transition-light-surface: #FAF7F2;
+    --brand-transition-light-center: #EFE2D2;
+    --brand-transition-light-ink: #5F2D14;
+    --brand-transition-light-accent: #AC7145;
+    --brand-transition-light-text: #5F2D14;
+    --brand-transition-dark-surface: #30160F;
+    --brand-transition-dark-center: #643521;
+    --brand-transition-dark-ink: #FFF0DF;
+    --brand-transition-dark-accent: #E6B98F;
+    --brand-transition-dark-text: #E6B98F;
+    --brand-transition-ease: cubic-bezier(.45, 0, .25, 1);
 }
 
 .brand-transition-overlay {
     --brand-transition-surface: var(--brand-transition-light-surface);
     --brand-transition-ink: var(--brand-transition-light-ink);
     --brand-transition-accent: var(--brand-transition-light-accent);
-    --brand-transition-logo-filter: brightness(.72) contrast(1.06);
+    --brand-transition-text: var(--brand-transition-light-text);
     position: fixed;
-    z-index: 2000;
+    z-index: 2147483647;
     inset: 0;
     display: grid;
     place-items: center;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     color: var(--brand-transition-ink);
     background:
-        radial-gradient(ellipse at 50% 43%, rgba(232, 217, 200, .55), transparent 68%),
-        repeating-linear-gradient(0deg, rgba(173, 106, 61, .009) 0 1px, transparent 1px 4px),
-        var(--brand-transition-surface);
+        radial-gradient(ellipse 54% 76% at 50% 40%, var(--brand-transition-light-center), var(--brand-transition-surface));
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateY(100%);
+    transform: none;
     transition:
-        transform 850ms var(--brand-transition-ease),
-        opacity 650ms ease,
-        visibility 0s linear 850ms;
-    will-change: auto;
+        opacity 800ms ease-in-out,
+        visibility 0s linear 800ms;
+    will-change: opacity;
 }
 
 html[data-brand-transition-target="beaute"] .brand-transition-overlay {
     --brand-transition-surface: var(--brand-transition-dark-surface);
     --brand-transition-ink: var(--brand-transition-dark-ink);
     --brand-transition-accent: var(--brand-transition-dark-accent);
-    --brand-transition-logo-filter: brightness(1) contrast(1);
+    --brand-transition-text: var(--brand-transition-dark-text);
     background:
-        radial-gradient(ellipse at 50% 43%, rgba(173, 106, 61, .3), transparent 68%),
-        repeating-linear-gradient(0deg, rgba(232, 217, 200, .006) 0 1px, transparent 1px 4px),
-        var(--brand-transition-surface);
+        radial-gradient(ellipse 54% 76% at 50% 40%, var(--brand-transition-dark-center), var(--brand-transition-surface));
+}
+
+html[data-brand-transition-state="covered"]::before {
+    position: fixed;
+    z-index: 2147483646;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 54% 76% at 50% 40%, #EFE2D2, #FAF7F2);
+    content: "";
+    pointer-events: none;
+}
+
+html[data-brand-transition-target="beaute"][data-brand-transition-state="covered"]::before {
+    background:
+        radial-gradient(ellipse 54% 76% at 50% 40%, #643521, #30160F);
 }
 
 html[data-brand-transition-state="covering"] .brand-transition-overlay,
@@ -54,27 +95,22 @@ html[data-brand-transition-state="revealing"] .brand-transition-overlay {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
-    transform: translateY(0);
-    will-change: transform, opacity;
     transition:
-        transform 850ms var(--brand-transition-ease),
-        opacity 650ms ease,
+        opacity 800ms ease-in-out,
         visibility 0s;
 }
 
 html.brand-transition-cover-parked .brand-transition-overlay {
-    opacity: 1;
-    transform: translateY(100%);
+    opacity: 0;
+    visibility: hidden;
     transition: none;
 }
 
 html[data-brand-transition-state="revealing"] .brand-transition-overlay {
     opacity: 0;
-    transform: translateY(-100%);
     transition:
-        transform 900ms var(--brand-transition-ease),
-        opacity 700ms ease 160ms,
-        visibility 0s linear 900ms;
+        opacity 820ms ease-in-out 160ms,
+        visibility 0s linear 980ms;
 }
 
 html[data-brand-transition-state="idle"] .brand-transition-overlay,
@@ -82,146 +118,113 @@ html[data-brand-transition-state="complete"] .brand-transition-overlay {
     visibility: hidden;
     opacity: 0;
     pointer-events: none;
-    transform: translateY(-100%);
     transition:
-        transform 0s linear 900ms,
-        opacity 0s linear 900ms,
-        visibility 0s linear 900ms;
+        opacity 0s linear 980ms,
+        visibility 0s linear 980ms;
 }
 
 html[data-brand-transition-state="idle"] .brand-transition-overlay {
-    transform: translateY(100%);
     transition: none;
 }
 
 .brand-transition__composition {
+    box-sizing: border-box;
     display: flex;
-    width: min(100% - 40px, 360px);
+    width: 100%;
+    padding: env(safe-area-inset-top) 18px env(safe-area-inset-bottom);
     flex-direction: column;
     align-items: center;
+    gap: min(1.5vh, 12px);
     text-align: center;
     user-select: none;
 }
 
+html[data-brand-transition-state="covering"] .brand-transition__composition {
+    visibility: hidden;
+    opacity: 0;
+}
+
 .brand-transition__mark {
-    position: relative;
     display: grid;
-    width: clamp(160px, 16vw, 196px);
-    aspect-ratio: 1;
     place-items: center;
 }
 
 .brand-transition__rings {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    display: block;
+    width: min(clamp(165px, 47vw, 230px), 36vh);
+    height: auto;
+    margin-bottom: min(2vh, 19px);
     overflow: visible;
     color: var(--brand-transition-accent);
 }
 
 .brand-transition__track,
-.brand-transition__progress,
-.brand-transition__inner-ring {
+.brand-transition__progress {
     fill: none;
     stroke: currentColor;
-    stroke-width: .9;
-}
-
-.brand-transition__track,
-.brand-transition__inner-ring {
-    opacity: .24;
-}
-
-.brand-transition__inner-ring {
-    opacity: .16;
 }
 
 .brand-transition__progress {
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-dasharray: 565.49;
-    stroke-dashoffset: 565.49;
-    transition: stroke-dashoffset 550ms ease;
+    stroke-dasharray: 716.283;
+    stroke-dashoffset: 716.283;
+    opacity: 0;
 }
 
 .brand-transition__orbit {
-    transform-origin: 100px 100px;
-    animation: brand-transition-orbit 7s linear infinite;
-    animation-delay: var(--brand-transition-orbit-delay, 0s);
-    animation-play-state: paused;
+    transform-origin: 115px 115px;
+    opacity: 0;
 }
 
-.brand-transition__orbit-dot {
-    fill: currentColor;
-    filter: drop-shadow(0 0 4px currentColor);
-}
-
-.brand-transition__logo {
-    position: relative;
-    z-index: 1;
-    display: block;
-    width: min(218px, 122%);
-    height: auto;
-    max-height: 132px;
-    object-fit: contain;
-    opacity: 1;
-    filter: var(--brand-transition-logo-filter);
-    transform: scale(1);
-}
-
-html.brand-transition-initial .brand-transition__logo {
-    animation: brand-transition-logo-in 900ms cubic-bezier(.22, 1, .36, 1) both;
+.brand-transition__signature {
+    fill: none;
+    stroke: var(--brand-transition-ink);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transform-origin: center;
 }
 
 .brand-transition__name {
     display: grid;
     justify-items: center;
-    gap: 5px;
-    margin: 24px 0 0;
-    color: var(--brand-transition-ink);
-    font-family: var(--serif, var(--bt-serif));
-    font-weight: 400;
-    line-height: 1.1;
+    gap: 2px;
+    margin: 0;
+    line-height: 1.3;
     text-transform: uppercase;
 }
 
 .brand-transition__name-brand {
-    font-family: var(--sans, var(--bt-sans));
-    font-size: 11px;
-    font-weight: 600;
+    color: var(--brand-transition-text);
+    font-family: MLRaleway, sans-serif;
+    font-size: min(clamp(11px, 3vw, 14px), 3vh);
+    font-weight: 400;
     letter-spacing: .28em;
+    opacity: 0;
 }
 
 .brand-transition__name-destination {
-    font-size: clamp(28px, 2.6vw, 36px);
-    letter-spacing: .22em;
+    color: var(--brand-transition-ink);
+    font-family: MLBodoni, "Times New Roman", serif;
+    font-size: min(clamp(24px, 8.4vw, 52px), 8vh);
+    font-weight: 400;
+    letter-spacing: .08em;
+    line-height: 1.23;
+    white-space: nowrap;
+    opacity: 0;
 }
 
-.brand-transition__status {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin: 13px 0 0;
-    color: var(--brand-transition-accent);
-    font-family: var(--sans, var(--bt-sans));
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .16em;
-    line-height: 1.6;
-    text-transform: uppercase;
+.brand-transition__effect {
+    margin: 0;
+    color: var(--brand-transition-text);
+    font-family: MLCormorant, Georgia, serif;
+    font-size: min(clamp(18px, 5.6vw, 30px), 5vh);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.3;
+    opacity: 0;
 }
 
-.brand-transition__status::before {
-    width: 4px;
-    height: 4px;
-    flex: 0 0 4px;
-    border-radius: 50%;
-    background: currentColor;
-    content: "";
-}
-
+.brand-transition__status,
 .brand-transition__announcement {
     position: absolute;
     width: 1px;
@@ -232,26 +235,6 @@ html.brand-transition-initial .brand-transition__logo {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
-}
-
-html[data-brand-transition-state="covering"] .brand-transition__orbit,
-html[data-brand-transition-state="covered"] .brand-transition__orbit,
-html[data-brand-transition-state="navigating"] .brand-transition__orbit,
-html[data-brand-transition-state="loading"] .brand-transition__orbit,
-html[data-brand-transition-state="revealing"] .brand-transition__orbit {
-    animation-play-state: running;
-}
-
-html.brand-transition-reaction :is(.site-header, .beaute-header, main, .site-footer, .beaute-footer) {
-    animation: brand-transition-page-reaction 450ms ease both;
-}
-
-@keyframes brand-transition-page-reaction {
-    to {
-        opacity: .88;
-        filter: brightness(.84);
-        transform: scale(.985);
-    }
 }
 
 html[data-brand-transition-state="covering"] body,
@@ -361,61 +344,4 @@ html[data-brand-transition-state="complete"] .beaute-hero .beaute-hero__descript
 html[data-brand-transition-state="revealing"] .beaute-hero .beaute-hero__actions,
 html[data-brand-transition-state="complete"] .beaute-hero .beaute-hero__actions {
     transition-delay: 160ms;
-}
-
-@keyframes brand-transition-orbit {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes brand-transition-logo-in {
-    from {
-        opacity: 0;
-        filter: blur(4px) var(--brand-transition-logo-filter);
-        transform: scale(.96);
-    }
-
-    to {
-        opacity: 1;
-        filter: var(--brand-transition-logo-filter);
-        transform: scale(1);
-    }
-}
-
-@media (max-width: 600px) {
-    .brand-transition__mark {
-        width: clamp(120px, 38vw, 145px);
-    }
-
-    .brand-transition__logo {
-        width: min(180px, 126%);
-        max-height: 110px;
-    }
-
-    .brand-transition__name {
-        margin-top: 20px;
-    }
-
-    .brand-transition__name-destination {
-        font-size: 24px;
-    }
-
-    .brand-transition__status {
-        gap: 8px;
-        font-size: 11px;
-        letter-spacing: .12em;
-    }
-
-    html.brand-transition-reaction :is(.site-header, .beaute-header, main, .site-footer, .beaute-footer) {
-        animation-name: brand-transition-page-reaction-mobile;
-    }
-}
-
-@keyframes brand-transition-page-reaction-mobile {
-    to {
-        opacity: .88;
-        filter: brightness(.84);
-        transform: scale(.985);
-    }
 }
