@@ -5,10 +5,13 @@
     const STORAGE_KEY = "monica-brand-transition-v3";
     const URL_TARGET = "brand-transition-to";
     const URL_STARTED = "brand-transition-started";
-    const COVER_FALLBACK_MS = 1100;
-    const LOAD_TIMEOUT_MS = 3500;
+    const TRANSITION_DURATION_MS = 5500;
+    const COVER_DURATION_MS = 800;
+    const COMPOSITION_HOLD_MS = 3700;
+    const COVER_FALLBACK_MS = 1000;
+    const LOAD_TIMEOUT_MS = 900;
     const REVEAL_FALLBACK_MS = 1150;
-    const REACTION_FALLBACK_MS = 600;
+    const REVEAL_EASING = "cubic-bezier(.45, 0, .25, 1)";
     const allowedStates = {
         idle: ["covering", "loading", "complete"],
         covering: ["covered", "complete"],
@@ -21,10 +24,27 @@
 
     let state = root.dataset.brandTransitionState || "idle";
     let active = false;
-    let resourcesActive = false;
     let lockSnapshot = null;
     let prefetched = new Set();
     let originalFocus = null;
+    let transitionFontsReady;
+
+    function loadTransitionFonts() {
+        if (!document.fonts || typeof document.fonts.load !== "function") {
+            return Promise.resolve(true);
+        }
+        if (!transitionFontsReady) {
+            transitionFontsReady = Promise.all([
+                document.fonts.load('400 28px "MLBodoni"'),
+                document.fonts.load('400 italic 24px "MLCormorant"'),
+                document.fonts.load('400 12px "MLRaleway"')
+            ]).then(() => true, error => {
+                console.warn("Brand transition fonts could not be loaded.", error);
+                return false;
+            });
+        }
+        return transitionFontsReady;
+    }
 
     function setState(next) {
         if (state !== next && !(allowedStates[state] || []).includes(next)) {
@@ -65,9 +85,14 @@
         const name = overlay.querySelector("[data-transition-brand-name]");
         const status = overlay.querySelector("#brand-transition-status");
         const announcement = overlay.querySelector("[data-transition-announcement]");
-        const mark = overlay.querySelector("[data-transition-logo]");
+        const effect = overlay.querySelector("[data-transition-effect]");
         if (name) {
             name.textContent = brand === "beaute" ? "BEAUTÉ" : "ESTHÉTIQUE";
+        }
+        if (effect) {
+            effect.textContent = brand === "beaute"
+                ? "Embelezar é a nossa arte."
+                : "Realçando a sua essência.";
         }
         if (status) {
             status.textContent = brand === "beaute" ? "CARREGANDO BEAUTÉ" : "CARREGANDO ESTHÉTIQUE";
@@ -75,20 +100,7 @@
         if (announcement) {
             announcement.textContent = `Preparando sua experiência: ${getLabel(brand)}.`;
         }
-        if (mark) {
-            mark.alt = "";
-        }
-        root.style.setProperty("--brand-transition-orbit-delay", getOrbitDelay());
         return true;
-    }
-
-    function getOrbitDelay() {
-        const startedAt = Number(root.dataset.brandTransitionStartedAt);
-        if (!Number.isFinite(startedAt) || startedAt <= 0) {
-            return "0s";
-        }
-
-        return `${-((Date.now() - startedAt) % 10000) / 1000}s`;
     }
 
     function setOverlayVisible(visible) {
@@ -160,32 +172,6 @@
             }
         }
         lockSnapshot = null;
-    }
-
-    function waitForAnimation(element, fallbackMs) {
-        if (!element) {
-            return Promise.resolve();
-        }
-
-        return new Promise(resolve => {
-            let settled = false;
-            const finish = () => {
-                if (settled) {
-                    return;
-                }
-                settled = true;
-                clearTimeout(timer);
-                element.removeEventListener("animationend", onEnd);
-                resolve();
-            };
-            const onEnd = event => {
-                if (event.target === element) {
-                    finish();
-                }
-            };
-            const timer = window.setTimeout(finish, fallbackMs);
-            element.addEventListener("animationend", onEnd);
-        });
     }
 
     function waitForTransition(element, propertyName, fallbackMs) {
@@ -264,11 +250,9 @@
 
     function waitForCriticalResources() {
         const hero = document.querySelector("[data-transition-critical-image]");
-        const logo = getOverlay()?.querySelector("[data-transition-logo]");
         const stylesheets = Array.from(document.querySelectorAll("link[data-transition-critical]"));
         const jobs = [
             { name: "imagem principal", promise: waitForImage(hero) },
-            { name: "logo", promise: waitForImage(logo) },
             ...stylesheets.map((link, index) => ({
                 name: `folha de estilos ${index + 1}`,
                 promise: waitForStylesheet(link)
@@ -278,34 +262,17 @@
         if (document.fonts && typeof document.fonts.load === "function") {
             jobs.push({
                 name: "tipografia",
-                promise: Promise.all([
-                    document.fonts.load('400 28px "Italiana"'),
-                    document.fonts.load('600 12px "Manrope"')
-                ]).then(() => true, () => false)
+                promise: loadTransitionFonts()
             });
         }
 
         const pending = new Set(jobs.map(job => job.name));
-        const circle = getOverlay()?.querySelector("[data-transition-progress]");
-        const circumference = 2 * Math.PI * 90;
-        let finished = 0;
-        if (circle) {
-            circle.style.strokeDasharray = String(circumference);
-            circle.style.strokeDashoffset = String(circumference);
-        }
-
         const tasks = jobs.map(({ name, promise }) =>
             Promise.resolve(promise).then(
                 ok => ({ name, ok: Boolean(ok) }),
                 () => ({ name, ok: false })
             ).then(result => {
                 pending.delete(name);
-                if (resourcesActive && result.ok && circle) {
-                    finished += 1;
-                    circle.style.strokeDashoffset = String(
-                        circumference * (1 - finished / jobs.length)
-                    );
-                }
                 return result;
             })
         );
@@ -359,23 +326,101 @@
         }
     }
 
-    async function revealPage(isArrival) {
-        resourcesActive = true;
-        await waitForCriticalResources();
-        resourcesActive = false;
+    function animateOnTimeline(element, frames, start, end, easing = REVEAL_EASING) {
+        const scale = TRANSITION_DURATION_MS / 5500;
+        return element.animate(frames, {
+            delay: Math.max(0, (start - COVER_DURATION_MS) * scale),
+            duration: (end - start) * scale,
+            easing,
+            fill: "both"
+        });
+    }
 
-        if (!active && state !== "loading") {
+    function drawOnTimeline(element, start, end) {
+        if (!element) {
             return;
         }
 
-        if (!active && state !== "loading") {
+        const length = element.getTotalLength();
+        element.style.strokeDasharray = String(length);
+        animateOnTimeline(
+            element,
+            [{ strokeDashoffset: String(length) }, { strokeDashoffset: "0" }],
+            start,
+            end
+        );
+        animateOnTimeline(element, [{ opacity: 0 }, { opacity: 1 }], start, start + 140);
+    }
+
+    function animateCompositionIn(overlay) {
+        const signature = overlay.querySelector("[data-transition-signature]");
+        const ring = overlay.querySelector("[data-transition-ring]");
+        const dot = overlay.querySelector("[data-transition-dot]");
+        const brandName = overlay.querySelector(".brand-transition__name-brand");
+        const destinationName = overlay.querySelector("[data-transition-brand-name]");
+        const effect = overlay.querySelector("[data-transition-effect]");
+
+        drawOnTimeline(signature, 800, 2450);
+        if (signature) {
+            animateOnTimeline(signature, [{ transform: "scale(.94)" }, { transform: "scale(1)" }], 800, 2450);
+        }
+        drawOnTimeline(ring, 880, 3450);
+        if (dot) {
+            animateOnTimeline(dot, [{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }], 880, 3450, "linear");
+            animateOnTimeline(
+                dot,
+                [{ opacity: 0 }, { opacity: 1, offset: .09 }, { opacity: 1, offset: .9 }, { opacity: 0 }],
+                880,
+                3540,
+                "linear"
+            );
+        }
+
+        for (const [element, start, end, distance] of [
+            [brandName, 1600, 2400, 12],
+            [destinationName, 2000, 3000, 18],
+            [effect, 2600, 3500, 12]
+        ]) {
+            if (element) {
+                animateOnTimeline(
+                    element,
+                    [
+                        { opacity: 0, transform: `translateY(${distance}px)` },
+                        { opacity: 1, transform: "translateY(0)" }
+                    ],
+                    start,
+                    end
+                );
+            }
+        }
+    }
+
+    async function revealPage(isArrival) {
+        const overlay = getOverlay();
+        const composition = overlay?.querySelector("[data-transition-composition]");
+
+        animateCompositionIn(overlay);
+        await new Promise(resolve => window.setTimeout(resolve, COMPOSITION_HOLD_MS));
+        await waitForCriticalResources();
+
+        if (!active || state !== "loading") {
             return;
+        }
+
+        if (composition) {
+            composition.animate(
+                [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(1.035)" }],
+                {
+                    duration: 590,
+                    easing: REVEAL_EASING,
+                    fill: "both"
+                }
+            );
         }
 
         setState("revealing");
         dispatchRevealEvent();
-        const overlay = getOverlay();
-        await waitForTransition(overlay, "transform", REVEAL_FALLBACK_MS);
+        await waitForTransition(overlay, "opacity", REVEAL_FALLBACK_MS);
 
         setState("complete");
         setOverlayVisible(false);
@@ -409,10 +454,14 @@
         setOverlayVisible(true);
         lockPage();
         focusOverlay();
+        void loadTransitionFonts();
         if (isArrival) {
             root.classList.add("brand-transition-arrival");
         }
-        void revealPage(isArrival);
+        void revealPage(isArrival).catch(error => {
+            console.error("Brand transition animation failed.", error);
+            window.__brandTransitionFailSafe();
+        });
     }
 
     function savePendingTransition(brand, startedAt, destinationUrl) {
@@ -471,24 +520,14 @@
         setOverlayVisible(true);
         lockPage();
         focusOverlay();
-        root.classList.add("brand-transition-reaction", "brand-transition-cover-parked");
-
         if (!setState("covering")) {
             active = false;
             unlockPage();
             return;
         }
 
-        const reactionTarget = document.querySelector("main");
-        await waitForAnimation(reactionTarget, REACTION_FALLBACK_MS);
-
-        if (!active || state !== "covering") {
-            return;
-        }
-
         const overlay = getOverlay();
-        root.classList.remove("brand-transition-cover-parked");
-        await waitForTransition(overlay, "transform", COVER_FALLBACK_MS);
+        await waitForTransition(overlay, "opacity", COVER_FALLBACK_MS);
 
         if (!active || state !== "covering") {
             return;
@@ -561,7 +600,6 @@
         }
 
         clearPendingTransition();
-        resourcesActive = false;
         active = false;
         unlockPage();
         setOverlayVisible(false);
@@ -580,7 +618,6 @@
     }
 
     window.__brandTransitionFailSafe = () => {
-        resourcesActive = false;
         active = false;
         if (state !== "complete") {
             setState("complete");
