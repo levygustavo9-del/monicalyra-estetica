@@ -3076,6 +3076,31 @@ html[data-brand="beaute"] {
     transition: color .25s ease, border-color .25s ease;
 }
 
+.beaute-site .beaute-editorial-link,
+.beaute-site .beaute-editorial-arrow,
+.beaute-site .beaute-editorial-pause,
+.beaute-site .beaute-editorial-feature__open,
+.beaute-site .beaute-editorial-feature__more,
+.beaute-site .beaute-editorial-album__open,
+.beaute-site .beaute-portfolio-dialog__close,
+.beaute-site .beaute-portfolio-dialog__arrow,
+.beaute-site .beaute-portfolio-dialog__thumbnail,
+.beaute-site .beaute-editorial-feature__slide img,
+.beaute-site .beaute-editorial-album__image img,
+.beaute-site .beaute-portfolio-dialog__image,
+.beaute-site .beaute-portfolio-dialog__thumbnail img {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.beaute-site .beaute-editorial-feature__slide img,
+.beaute-site .beaute-editorial-album__image img,
+.beaute-site .beaute-portfolio-dialog__image,
+.beaute-site .beaute-portfolio-dialog__thumbnail img {
+    -webkit-user-drag: none;
+}
+
 .beaute-site .beaute-editorial-link:hover {
     border-color: var(--bt-bronze-light);
     color: var(--bt-bronze);
