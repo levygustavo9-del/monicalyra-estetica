@@ -910,6 +910,7 @@
             const thumbnail = document.createElement("img");
             thumbnail.alt = "";
             thumbnail.decoding = "async";
+            thumbnail.draggable = false;
             setImageSource(thumbnail, photo.src, "", photo.position, index === 0 ? "eager" : "lazy");
             button.append(thumbnail);
             button.addEventListener("click", () => showDialogPhoto(index));
