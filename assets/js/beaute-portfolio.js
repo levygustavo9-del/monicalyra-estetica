@@ -7,7 +7,7 @@
 
     const FEATURE_CYCLE_INTERVAL = 2000;
     const FEATURE_TRANSITION_DURATION = 800;
-    const ALBUM_SCROLL_SPEED = 36;
+    const ALBUM_SCROLL_SPEED = 74;
     const ALBUM_SCROLL_MANUAL_SETTLE = 450;
     // Add only productions with confirmed credits, local photos and image-use authorization.
     const works = [
@@ -314,6 +314,7 @@
     let albumAnimationFrame = 0;
     let albumResumeTimer = 0;
     let lastAlbumFrameTime = 0;
+    let albumScrollRemainder = 0;
     let activeWork = null;
     let activeAlbum = null;
     let activeTrigger = null;
@@ -466,6 +467,7 @@
         albumAnimationFrame = 0;
         albumResumeTimer = 0;
         lastAlbumFrameTime = 0;
+        albumScrollRemainder = 0;
     }
 
     function startAlbumMotion() {
@@ -478,6 +480,7 @@
         }
 
         lastAlbumFrameTime = 0;
+        albumScrollRemainder = 0;
         const moveFrame = (timestamp) => {
             albumAnimationFrame = 0;
             if (!shouldRunAlbumMotion()) {
@@ -487,8 +490,13 @@
 
             if (lastAlbumFrameTime) {
                 const elapsedSeconds = Math.min((timestamp - lastAlbumFrameTime) / 1000, 0.05);
-                albumTrack.scrollLeft += elapsedSeconds * ALBUM_SCROLL_SPEED;
-                normalizeAlbumScroll();
+                albumScrollRemainder += elapsedSeconds * ALBUM_SCROLL_SPEED;
+                const pixelStep = Math.floor(albumScrollRemainder);
+                if (pixelStep > 0) {
+                    albumTrack.scrollLeft += pixelStep;
+                    albumScrollRemainder -= pixelStep;
+                    normalizeAlbumScroll();
+                }
             }
             lastAlbumFrameTime = timestamp;
             albumAnimationFrame = window.requestAnimationFrame(moveFrame);
