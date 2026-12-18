@@ -26,7 +26,7 @@
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Italianno&family=Manrope:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="preload" as="image" href="imgs/beaute-hero.webp" media="(min-width: 761px)" fetchpriority="high">
-    <link rel="preload" as="image" href="imgs/hero-mobile.png" media="(max-width: 760px)" fetchpriority="high">
+    <link rel="preload" as="image" href="imgs/hero-mobile.webp" media="(max-width: 760px)" fetchpriority="high">
     <link rel="preload" as="image" href="../imagens/logo-monica-lyra.webp?v=logo-current-20261215-1" fetchpriority="high">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
     <link rel="stylesheet" href="../assets/css/style.css?v=site-scrollbars-20261215-1" data-transition-critical>
@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="../assets/css/responsive.css?v=brand-logo-larger-20261215-1"
         data-transition-critical>
     <link rel="stylesheet" href="../assets/css/assistant-chat.css?v=site-scrollbars-20261215-1">
-    <link rel="stylesheet" href="../assets/css/beaute.css?v=site-scrollbars-20261215-1">
+    <link rel="stylesheet" href="../assets/css/beaute.css?v=service-highlight-20261218-1">
     <link rel="stylesheet" href="../assets/css/preloader.css?v=reference-sequence-1"
         data-transition-critical>
     <script defer src="../assets/js/navigation.js"></script>
@@ -43,13 +43,13 @@
     <script defer src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
     <script defer src="../assets/js/animations.js?v=scroll-reveal-once-20261211-1"></script>
     <script defer src="../assets/js/treatments-carousel.js?v=beaute-layout-1"></script>
-    <script defer src="../assets/js/beaute-portfolio.js?v=intake-flow-20261211-2"></script>
+    <script defer src="../assets/js/beaute-portfolio.js?v=beaute-portfolio-webp-20261218-5"></script>
     <script defer src="../assets/js/procedure-journey.js?v=intake-flow-20261211-2"></script>
     <script defer src="../assets/js/space-mosaic.js?v=beaute-team-sequence-1"></script>
     <script defer src="../assets/js/faq-accordion.js"></script>
     <script defer src="../assets/js/treatments.js?v=intake-flow-20261211-2"></script>
     <script defer src="../assets/js/assistant-chat.js?v=assistant-mobile-invite-20261212-1"></script>
-    <script defer src="../assets/js/beaute.js?v=whatsapp-contact-20261214-1"></script>
+    <script defer src="../assets/js/beaute.js?v=service-highlight-20261218-1"></script>
 </head>
 
 <body class="beaute-site" data-service-area="beaute">
@@ -142,7 +142,7 @@
         <section class="hero" id="inicio" aria-labelledby="beaute-title">
             <div class="hero-photo" aria-hidden="true">
                 <picture>
-                    <source media="(max-width: 760px)" srcset="../beaute/imgs/hero-mobile.png">
+                    <source media="(max-width: 760px)" srcset="../beaute/imgs/hero-mobile.webp">
                     <img src="../beaute/imgs/beaute-hero.webp" data-transition-critical-image alt="" width="1280"
                         height="720" fetchpriority="high" decoding="async">
                 </picture>
@@ -270,8 +270,9 @@
                                 <article class="treatment-card reveal reveal--up reveal-delay-1">
                                     <div class="beaute-photo-placeholder beaute-photo-placeholder--editorial"
                                         data-photo-slot="editorial" role="img"
-                                        aria-label="Espaço reservado para fotografia autoral de editorial">
-                                        <img class="beaute-service-photo" alt="" hidden>
+                                        aria-label="Produção editorial de beleza">
+                                        <img src="imgs/editorial_service.webp" alt=""
+                                            class="beaute-service-photo" loading="lazy" decoding="async">
                                         <span class="beaute-photo-placeholder__mark">05</span>
                                     </div>
                                     <div class="treatment-content">
@@ -288,8 +289,9 @@
                                 <article class="treatment-card reveal reveal--up reveal-delay-2">
                                     <div class="beaute-photo-placeholder beaute-photo-placeholder--portrait"
                                         data-photo-slot="portrait" role="img"
-                                        aria-label="Espaço reservado para fotografia autoral de ensaio">
-                                        <img class="beaute-service-photo" alt="" hidden>
+                                        aria-label="Maquiagem sendo aplicada em ensaio fotográfico">
+                                        <img src="imgs/ensaios_service.webp" alt=""
+                                            class="beaute-service-photo" loading="lazy" decoding="async">
                                         <span class="beaute-photo-placeholder__mark">06</span>
                                     </div>
                                     <div class="treatment-content">
@@ -342,28 +344,26 @@
                             aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
                     </button>
                     <span class="beaute-eyebrow beaute-eyebrow--dark">Mônica Lyra Beauté</span>
-                    <span class="beaute-dialog__category">Detalhes do serviço</span>
+                    <span class="beaute-dialog__category" data-dialog-season>Temporada 2026/27</span>
                     <h2 class="beaute-display" id="beaute-dialog-title"></h2>
                     <p class="beaute-copy" id="beaute-dialog-description" data-dialog-description></p>
                     <div class="beaute-dialog__details">
                         <div class="beaute-dialog__detail">
                             <span class="beaute-dialog__detail-number" aria-hidden="true">01</span>
                             <div>
-                                <h3>Para sua ocasião</h3>
-                                <p data-dialog-occasion></p>
+                                <h3>Investimento</h3>
+                                <div class="beaute-dialog__values" data-dialog-values></div>
                             </div>
                         </div>
                         <div class="beaute-dialog__detail">
                             <span class="beaute-dialog__detail-number" aria-hidden="true">02</span>
                             <div>
-                                <h3>Uma produção personalizada</h3>
-                                <p data-dialog-personalization></p>
+                                <h3>Como se preparar</h3>
+                                <div class="beaute-dialog__preparation" data-dialog-preparation></div>
                             </div>
                         </div>
                     </div>
-                    <p class="beaute-dialog__note">
-                        Disponibilidade, detalhes e valores são confirmados diretamente com a profissional.
-                    </p>
+                    <p class="beaute-dialog__note" data-dialog-policy></p>
                     <a class="beaute-button beaute-button--dark" href="pre-atendimento.html" data-dialog-contact>
                         Solicitar informações
                         <span class="icon-arrow" aria-hidden="true">
@@ -765,7 +765,7 @@
             <div class="wrap">
                 <header class="hours-heading reveal reveal--down">
                     <span class="eyebrow">Localização e agenda</span>
-                    <h2 class="display" id="beaute-regions-title">Onde <em>atendemos</em></h2>
+                    <h2 class="display" id="beaute-regions-title">Onde a beleza <em>nos leva:</em></h2>
                 </header>
                 <div class="hours-layout beaute-location-layout">
                     <div class="hours-content beaute-location-regions reveal reveal--up reveal-delay-1">
@@ -783,10 +783,10 @@
                                     <dt>Maceió</dt>
                                     <dd>
                                         <a class="beaute-location-link"
-                                            href="https://www.google.com/maps/dir/?api=1&amp;destination=Macei%C3%B3%2C+Alagoas%2C+Brasil"
+                                            href="https://wa.me/5511992748218?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20a%20disponibilidade%20para%20atendimento%20em%20Macei%C3%B3."
                                             target="_blank" rel="noopener noreferrer"
-                                            aria-label="Traçar rota para Maceió, Alagoas">
-                                            <span>Traçar rota</span>
+                                            aria-label="Consultar disponibilidade pelo WhatsApp em Maceió">
+                                            <span>Consulte disponibilidade</span>
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                                 stroke-width="1.5" aria-hidden="true">
                                                 <path d="M7 17 17 7M8 7h9v9" />
@@ -798,10 +798,10 @@
                                     <dt>São Miguel dos Milagres</dt>
                                     <dd>
                                         <a class="beaute-location-link"
-                                            href="https://www.google.com/maps/dir/?api=1&amp;destination=S%C3%A3o+Miguel+dos+Milagres%2C+Alagoas%2C+Brasil"
+                                            href="https://wa.me/5511992748218?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20a%20disponibilidade%20para%20atendimento%20em%20S%C3%A3o%20Miguel%20dos%20Milagres."
                                             target="_blank" rel="noopener noreferrer"
-                                            aria-label="Traçar rota para São Miguel dos Milagres, Alagoas">
-                                            <span>Traçar rota</span>
+                                            aria-label="Consultar disponibilidade pelo WhatsApp em São Miguel dos Milagres">
+                                            <span>Consulte disponibilidade</span>
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                                 stroke-width="1.5" aria-hidden="true">
                                                 <path d="M7 17 17 7M8 7h9v9" />
@@ -813,10 +813,10 @@
                                     <dt>Barra de São Miguel</dt>
                                     <dd>
                                         <a class="beaute-location-link"
-                                            href="https://www.google.com/maps/dir/?api=1&amp;destination=Barra+de+S%C3%A3o+Miguel%2C+Alagoas%2C+Brasil"
+                                            href="https://wa.me/5511992748218?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20a%20disponibilidade%20para%20atendimento%20em%20Barra%20de%20S%C3%A3o%20Miguel."
                                             target="_blank" rel="noopener noreferrer"
-                                            aria-label="Traçar rota para Barra de São Miguel, Alagoas">
-                                            <span>Traçar rota</span>
+                                            aria-label="Consultar disponibilidade pelo WhatsApp em Barra de São Miguel">
+                                            <span>Consulte disponibilidade</span>
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                                 stroke-width="1.5" aria-hidden="true">
                                                 <path d="M7 17 17 7M8 7h9v9" />
@@ -840,10 +840,10 @@
                                     <dt>São Paulo – SP</dt>
                                     <dd>
                                         <a class="beaute-location-link"
-                                            href="https://www.google.com/maps/dir/?api=1&amp;destination=S%C3%A3o+Paulo%2C+SP%2C+Brasil"
+                                            href="https://wa.me/5511992748218?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20a%20disponibilidade%20para%20atendimento%20em%20S%C3%A3o%20Paulo."
                                             target="_blank" rel="noopener noreferrer"
-                                            aria-label="Traçar rota para São Paulo, SP">
-                                            <span>Traçar rota</span>
+                                            aria-label="Consultar disponibilidade pelo WhatsApp em São Paulo">
+                                            <span>Consulte disponibilidade</span>
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                                 stroke-width="1.5" aria-hidden="true">
                                                 <path d="M7 17 17 7M8 7h9v9" />

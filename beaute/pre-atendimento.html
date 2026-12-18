@@ -69,13 +69,18 @@
                     <select id="beaute-service" name="service" required
                         aria-describedby="beaute-service-error">
                         <option value="">Selecione</option>
-                        <option value="makeup">Maquiagem</option>
-                        <option value="hair">Penteado</option>
-                        <option value="bride">Produção para noivas</option>
-                        <option value="bridesmaid">Produção para madrinhas</option>
-                        <option value="editorial">Editorial</option>
-                        <option value="portrait">Ensaio fotográfico</option>
-                        <option value="other">Outro</option>
+                        <option value="makeup"></option>
+                        <option value="hair"></option>
+                        <option value="complete"></option>
+                        <option value="brushing"></option>
+                        <option value="brushing-babyliss"></option>
+                        <option value="bride"></option>
+                        <option value="bridesmaid"></option>
+                        <option value="guest"></option>
+                        <option value="editorial"></option>
+                        <option value="portrait"></option>
+                        <option value="group"></option>
+                        <option value="other"></option>
                     </select>
                     <p class="beaute-form-error" id="beaute-service-error"></p>
                 </div>
@@ -106,12 +111,69 @@
                         aria-describedby="beaute-people-error">
                     <p class="beaute-form-error" id="beaute-people-error"></p>
                 </div>
+                <section class="beaute-investment-summary beaute-form-field--wide"
+                    data-investment-summary hidden aria-live="polite">
+                    <h2 data-summary-title>Resumo do investimento</h2>
+                    <div data-summary-fixed>
+                        <div class="beaute-investment-summary__row">
+                            <span data-summary-service></span>
+                            <strong data-summary-total></strong>
+                        </div>
+                        <div class="beaute-investment-summary__row beaute-investment-summary__deposit">
+                            <span>Reserva de 50%</span>
+                            <strong data-summary-deposit></strong>
+                        </div>
+                        <div class="beaute-investment-summary__row">
+                            <span>Pagamento no dia</span>
+                            <strong data-summary-remaining></strong>
+                        </div>
+                    </div>
+                    <div class="beaute-investment-summary__custom" data-summary-custom hidden>
+                        <p data-summary-custom-text></p>
+                        <p data-summary-custom-note></p>
+                    </div>
+                </section>
+                <section class="beaute-group-info beaute-form-field--wide" data-group-info hidden>
+                    <h2>Condições especiais para grupos</h2>
+                    <p>Vai se preparar com suas madrinhas ou convidadas? Nossa equipe oferece condições especiais para atendimentos em grupo.</p>
+                    <label for="beaute-group-interest">
+                        <input id="beaute-group-interest" name="group-interest" type="checkbox">
+                        Quero consultar as condições especiais para grupos.
+                    </label>
+                </section>
                 <div class="beaute-form-field beaute-form-field--wide">
                     <label for="beaute-notes">Observações <span>opcional</span></label>
                     <textarea id="beaute-notes" name="notes" rows="3"
                         aria-describedby="beaute-notes-error"></textarea>
                     <p class="beaute-form-error" id="beaute-notes-error"></p>
                 </div>
+                <section class="beaute-reservation-conditions beaute-form-field--wide"
+                    aria-labelledby="beaute-reservation-title">
+                    <h2 id="beaute-reservation-title">Condições de reserva</h2>
+                    <p class="beaute-reservation-conditions__deposit">50% antecipado</p>
+                    <p>Para garantir a reserva da sua data, é necessário o pagamento antecipado de 50% do valor total contratado.</p>
+                    <p>Os 50% restantes deverão ser pagos no dia do evento.</p>
+                    <div class="beaute-reservation-conditions__divider" aria-hidden="true"></div>
+                    <h3>Política de cancelamento</h3>
+                    <p data-cancellation-policy></p>
+                </section>
+                <div class="beaute-consent beaute-form-field--wide">
+                    <label for="beaute-consent">
+                        <input id="beaute-consent" name="consent" type="checkbox" required
+                            aria-describedby="beaute-consent-error">
+                        Li e estou ciente das condições de pagamento, reserva e cancelamento.
+                    </label>
+                    <p class="beaute-form-error" id="beaute-consent-error"></p>
+                </div>
+                <details class="beaute-attendance-info beaute-form-field--wide">
+                    <summary>Informações sobre o atendimento</summary>
+                    <div>
+                        <p><strong>Horário de atendimento:</strong> <span data-attendance-hours>Das 9h às 13h.</span></p>
+                        <p><strong>Local de atendimento:</strong> <span data-attendance-location>Atendimento no local da hospedagem.</span></p>
+                        <p><strong>Acompanhamento:</strong> Após a confirmação do pagamento da reserva, a cliente será adicionada ao grupo de atendimento no WhatsApp para facilitar a comunicação com a equipe.</p>
+                        <p><strong>Temporada:</strong> <span data-attendance-season>2026/2027.</span></p>
+                    </div>
+                </details>
                 <p class="beaute-form-note beaute-form-field--wide">
                     WhatsApp oficial da Beauté: +55 (11) 99274-8218. Este formulário não envia nem armazena seus dados;
                     ele prepara uma mensagem para você revisar e enviar pelo WhatsApp.

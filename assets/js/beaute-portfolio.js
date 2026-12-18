@@ -87,12 +87,47 @@
         {
             id: "noivas",
             title: "Noivas",
-            cover: "imgs/noiva-card.png",
+            cover: "imgs/noiva-card.webp",
             coverPosition: "center 30%",
             photos: [
                 {
-                    src: "imgs/noiva-servico.webp",
-                    alt: "Noiva com vestido branco segurando um buquê",
+                    src: "imgs/noiva7-detail.webp",
+                    alt: "Retrato de noiva com penteado preso e véu",
+                    position: "center"
+                },
+                {
+                    src: "imgs/noiva8-detail.webp",
+                    alt: "Noiva com maquiagem e penteado para o grande dia",
+                    position: "center"
+                },
+                {
+                    src: "imgs/noiva1-detail.webp",
+                    alt: "Detalhe da produção de beleza para noiva",
+                    position: "center"
+                },
+                {
+                    src: "imgs/noiva2-detail.webp",
+                    alt: "Detalhe da maquiagem e penteado de noiva",
+                    position: "center"
+                },
+                {
+                    src: "imgs/noiva3-detail.webp",
+                    alt: "Detalhe da produção de beleza para noiva",
+                    position: "center"
+                },
+                {
+                    src: "imgs/noiva4-detail.webp",
+                    alt: "Detalhe do penteado e da maquiagem de noiva",
+                    position: "center"
+                },
+                {
+                    src: "imgs/noiva5-detail.webp",
+                    alt: "Detalhe da beleza da noiva em close",
+                    position: "center"
+                },
+                {
+                    src: "imgs/noiva6-detail.webp",
+                    alt: "Detalhe do acabamento da produção da noiva",
                     position: "center"
                 }
             ]
@@ -100,20 +135,14 @@
         {
             id: "madrinhas",
             title: "Madrinhas",
-            cover: "imgs/madrinha-card.png",
+            cover: "imgs/madrinha-card.webp",
             coverPosition: "center 35%",
-            photos: [
-                {
-                    src: "imgs/madrinha_servicos.webp",
-                    alt: "Madrinhas com vestidos em tons de verde reunidas em uma celebração",
-                    position: "center"
-                }
-            ]
+            photos: []
         },
         {
             id: "formaturas",
             title: "Formaturas",
-            cover: "imgs/formatura-card.png",
+            cover: "imgs/formatura-card.webp",
             coverPosition: "center 35%",
             photos: [
                 {
@@ -125,13 +154,18 @@
                     src: "imgs/formando-detail2.webp",
                     alt: "Detalhe de maquiagem e penteado para formatura com brincos longos",
                     position: "center"
+                },
+                {
+                    src: "imgs/formando-detail3.webp",
+                    alt: "Retrato de formanda com maquiagem e penteado autorais",
+                    position: "center"
                 }
             ]
         },
         {
             id: "festas-de-15-anos",
             title: "Festas de 15 anos",
-            cover: "imgs/15anos-card.png",
+            cover: "imgs/15anos-card.webp",
             coverPosition: "center 40%",
             photos: [
                 {
@@ -171,7 +205,8 @@
     const dialogTitle = section.querySelector("[data-portfolio-dialog-title]");
     const dialogOccasion = section.querySelector("[data-portfolio-dialog-occasion]");
     const dialogCredit = section.querySelector("[data-portfolio-dialog-credit]");
-    const dialogImage = section.querySelector("[data-portfolio-dialog-image]");
+    let dialogImage = section.querySelector("[data-portfolio-dialog-image]");
+    const dialogImageStage = section.querySelector(".beaute-portfolio-dialog__image-stage");
     const dialogPosition = section.querySelector("[data-portfolio-dialog-position]");
     const dialogPreviousButton = section.querySelector("[data-portfolio-dialog-previous]");
     const dialogNextButton = section.querySelector("[data-portfolio-dialog-next]");
@@ -182,7 +217,8 @@
         feature, featureMedia, featureTrack, featureEmpty, controls, progressTrack, previousButton, nextButton,
         count, albumTrack, albumControls,
         albumPreviousButton, albumNextButton, albumPauseButton, albumPauseIcon, albumPlayIcon, albumEmpty,
-        albumGallery, dialog, dialogClose, dialogTitle, dialogOccasion, dialogCredit, dialogImage, dialogPosition,
+        albumGallery, dialog, dialogClose, dialogTitle, dialogOccasion, dialogCredit, dialogImage, dialogImageStage,
+        dialogPosition,
         dialogPreviousButton, dialogNextButton, dialogThumbnails, referenceLink
     ];
 
@@ -288,6 +324,7 @@
     let dialogPointerStart = null;
     let activeAlbumIndex = 0;
     let activeDialogPhotoIndex = 0;
+    let dialogPhotoRenderToken = 0;
     let activeDialogPhotos = [];
     let suppressAlbumClick = false;
     let albumClickResetTimer = 0;
@@ -768,8 +805,62 @@
         }
 
         activeDialogPhotoIndex = index;
-        setImageSource(dialogImage, photo.src, photo.alt, photo.position, "eager");
-        dialogTitle.textContent = activeAlbum ? activeAlbum.title : (photo.person || activeWork.title);
+        const renderToken = ++dialogPhotoRenderToken;
+        const preload = new Image();
+        preload.decoding = "async";
+        preload.draggable = false;
+        preload.className = dialogImage.className;
+        preload.style.objectPosition = photo.position || "center";
+        preload.alt = photo.alt;
+
+        const restoreDisplayedPhoto = () => {
+            if (renderToken !== dialogPhotoRenderToken) {
+                return;
+            }
+
+            const displayedIndex = Number(dialogImage.dataset.photoIndex);
+            if (Number.isInteger(displayedIndex)) {
+                activeDialogPhotoIndex = displayedIndex;
+                updateDialogPhotoSelection(displayedIndex);
+            }
+        };
+        const commitPhoto = () => {
+            if (renderToken !== dialogPhotoRenderToken) {
+                return;
+            }
+
+            preload.onload = null;
+            preload.onerror = null;
+            preload.dataset.portfolioDialogImage = "";
+            preload.dataset.photoIndex = String(index);
+            dialogImage.replaceWith(preload);
+            dialogImage = preload;
+            dialogTitle.textContent = activeAlbum ? activeAlbum.title : (photo.person || activeWork.title);
+            updateDialogPhotoSelection(index);
+        };
+        const showPhotoAfterDecode = () => {
+            if (typeof preload.decode === "function") {
+                preload.decode().then(commitPhoto).catch(() => {
+                    if (renderToken === dialogPhotoRenderToken) {
+                        console.error(`Não foi possível decodificar a foto selecionada no portfólio: ${photo.src}`);
+                        restoreDisplayedPhoto();
+                    }
+                });
+                return;
+            }
+            commitPhoto();
+        };
+        preload.onload = showPhotoAfterDecode;
+        preload.onerror = () => {
+            if (renderToken === dialogPhotoRenderToken) {
+                console.error(`Não foi possível preparar a foto selecionada no portfólio: ${photo.src}`);
+                restoreDisplayedPhoto();
+            }
+        };
+        preload.src = photo.src;
+    }
+
+    function updateDialogPhotoSelection(index) {
         dialogPosition.textContent =
             `${String(index + 1).padStart(2, "0")} / ${String(activeDialogPhotos.length).padStart(2, "0")}`;
         dialogPreviousButton.disabled = activeDialogPhotos.length < 2;
@@ -777,7 +868,6 @@
         dialogThumbnails.querySelectorAll("button").forEach((button, buttonIndex) => {
             button.setAttribute("aria-pressed", String(buttonIndex === index));
         });
-        dialogImage.dataset.photoIndex = String(index);
     }
 
     function showDialogPhoto(index) {
@@ -1024,12 +1114,12 @@
     }, { passive: true });
     dialogPreviousButton.addEventListener("click", () => showDialogPhoto(activeDialogPhotoIndex - 1));
     dialogNextButton.addEventListener("click", () => showDialogPhoto(activeDialogPhotoIndex + 1));
-    dialogImage.addEventListener("pointerdown", (event) => {
-        if (event.isPrimary && event.pointerType !== "mouse") {
+    dialogImageStage.addEventListener("pointerdown", (event) => {
+        if (event.target === dialogImage && event.isPrimary && event.pointerType !== "mouse") {
             dialogPointerStart = { x: event.clientX, y: event.clientY };
         }
     });
-    dialogImage.addEventListener("pointerup", (event) => {
+    dialogImageStage.addEventListener("pointerup", (event) => {
         if (!dialogPointerStart) {
             return;
         }
@@ -1041,7 +1131,7 @@
             showDialogPhoto(activeDialogPhotoIndex + (deltaX < 0 ? 1 : -1));
         }
     });
-    dialogImage.addEventListener("pointercancel", () => {
+    dialogImageStage.addEventListener("pointercancel", () => {
         dialogPointerStart = null;
     });
     section.addEventListener("keydown", (event) => {
