@@ -99,6 +99,186 @@
         return element;
     };
 
+    const createElementNS = (tagName, className) => {
+        const element = document.createElementNS("http://www.w3.org/2000/svg", tagName);
+        if (className) element.setAttribute("class", className);
+        return element;
+    };
+
+    function createMLAssistantAnimation(root) {
+        if (!root) return null;
+        const trigger = root.querySelector(".ml-assistant__trigger");
+        if (!trigger) return null;
+
+        const supportsPointerEvents = "PointerEvent" in window;
+        const canHover = () => {
+            if (typeof window.matchMedia !== "function") return true;
+            return window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches
+                || window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        };
+        const now = () => window.performance && typeof window.performance.now === "function"
+            ? window.performance.now()
+            : Date.now();
+        const requestFrame = typeof window.requestAnimationFrame === "function"
+            ? (callback) => window.requestAnimationFrame(callback)
+            : (callback) => window.setTimeout(() => callback(now()), 16);
+        const cancelFrame = typeof window.cancelAnimationFrame === "function"
+            ? (frame) => window.cancelAnimationFrame(frame)
+            : (frame) => window.clearTimeout(frame);
+        const settings = {
+            initialDelay: 5000,
+            springFrequency: 12,
+            liftDistance: 2
+        };
+
+        let progress = 1;
+        let progressVelocity = 0;
+        let progressTarget = 1;
+        let lift = 0;
+        let frameId = null;
+        let lastFrameTime = 0;
+        let initialTimer = null;
+        let isHovered = false;
+        let isKeyboardFocused = false;
+        let isChatOpen = false;
+        let initialPeriod = false;
+        let started = false;
+        const listeners = [];
+        const listen = (target, type, handler) => {
+            target.addEventListener(type, handler);
+            listeners.push({ target, type, handler });
+        };
+
+        const clamp = (value) => Math.min(1, Math.max(0, value));
+        const smootherstep = (value) => {
+            const t = clamp(value);
+            return t * t * t * (10 + t * (-15 + 6 * t));
+        };
+
+        function render(value) {
+            progress = clamp(value);
+            const detailsOpacity = smootherstep((progress - 0.82) / 0.18);
+            root.style.setProperty("--ml-progress", progress.toFixed(6));
+            root.style.setProperty("--ml-details", detailsOpacity.toFixed(6));
+        }
+
+        function animateTo(target) {
+            progressTarget = target;
+            if (Math.abs(target - progress) < 0.0001) {
+                cancelFrame(frameId);
+                frameId = null;
+                progressVelocity = 0;
+                render(target);
+                return;
+            }
+            if (frameId !== null) return;
+            lastFrameTime = now();
+            frameId = requestFrame(tick);
+        }
+
+        function tick(now) {
+            const deltaTime = Math.min((now - lastFrameTime) / 1000, 0.032);
+            lastFrameTime = now;
+            const offset = progress - progressTarget;
+            const omega = settings.springFrequency;
+            const coefficient = progressVelocity + omega * offset;
+            const decay = Math.exp(-omega * deltaTime);
+            const nextOffset = (offset + coefficient * deltaTime) * decay;
+            progressVelocity = (progressVelocity - omega * coefficient * deltaTime) * decay;
+            render(progressTarget + nextOffset);
+
+            if (Math.abs(nextOffset) < 0.0008 && Math.abs(progressVelocity) < 0.008) {
+                progressVelocity = 0;
+                render(progressTarget);
+                frameId = null;
+                return;
+            }
+            frameId = requestFrame(tick);
+        }
+
+        function animateLift(target) {
+            lift = target;
+            root.style.setProperty("--ml-lift", `${lift}px`);
+        }
+
+        function updateState() {
+            if (!started || isChatOpen) return;
+            const shouldExpand = initialPeriod || isHovered || isKeyboardFocused;
+            animateTo(shouldExpand ? 1 : 0);
+            animateLift(isHovered ? -settings.liftDistance : 0);
+        }
+
+        function start() {
+            if (started) return;
+            started = true;
+            initialPeriod = true;
+            render(1);
+            clearTimeout(initialTimer);
+            initialTimer = window.setTimeout(() => {
+                initialPeriod = false;
+                updateState();
+            }, settings.initialDelay);
+        }
+
+        function setChatOpen(open) {
+            isChatOpen = Boolean(open);
+            clearTimeout(initialTimer);
+            initialPeriod = false;
+            isHovered = false;
+            isKeyboardFocused = false;
+            animateLift(0);
+            if (isChatOpen) {
+                animateTo(0);
+            } else {
+                progressVelocity = 0;
+                render(0);
+            }
+            trigger.setAttribute("aria-expanded", String(isChatOpen));
+            trigger.setAttribute("aria-label", isChatOpen
+                ? "Fechar atendimento virtual"
+                : "Abrir atendimento virtual");
+        }
+
+        const handlePointerEnter = (event) => {
+            if (!canHover() || (event.pointerType && event.pointerType !== "mouse") || isChatOpen) return;
+            isHovered = true;
+            updateState();
+        };
+        const handlePointerLeave = (event) => {
+            if (event.pointerType && event.pointerType !== "mouse") return;
+            isHovered = false;
+            updateState();
+        };
+        if (supportsPointerEvents) {
+            listen(trigger, "pointerenter", handlePointerEnter);
+            listen(trigger, "pointerleave", handlePointerLeave);
+        } else {
+            listen(trigger, "mouseenter", handlePointerEnter);
+            listen(trigger, "mouseleave", handlePointerLeave);
+        }
+        listen(trigger, "focus", () => {
+            if (!trigger.matches(":focus-visible")) return;
+            isKeyboardFocused = true;
+            updateState();
+        });
+        listen(trigger, "blur", () => {
+            isKeyboardFocused = false;
+            updateState();
+        });
+
+        render(1);
+        return {
+            start,
+            setChatOpen,
+            destroy() {
+                clearTimeout(initialTimer);
+                cancelFrame(frameId);
+                listeners.forEach(({ target, type, handler }) =>
+                    target.removeEventListener(type, handler));
+            }
+        };
+    }
+
     const normalize = (value) => value
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
@@ -112,23 +292,46 @@
     const isBeautyPage = document.body.dataset.serviceArea === "beaute";
     const imageUrl = (imagePath) => new URL(imagePath.replace(/^\.\//, ""), siteRoot).href;
 
-    const launcher = createElement("button", "assistant-launcher");
+    const launcher = createElement("button", "ml-assistant__trigger");
     launcher.type = "button";
     launcher.setAttribute("aria-label", "Conversar com a assistente virtual Mônica Lyra");
     launcher.setAttribute("aria-expanded", "false");
     launcher.setAttribute("aria-controls", "assistant-chat-panel");
-    launcher.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#eee7de" stroke="#bc8a62" stroke-width="1.2"/><path d="M13.2 53.8c2.4-9.5 9.4-14.4 18.8-14.4s16.4 4.9 18.8 14.4" fill="#ad6a3d"/><path d="M23.2 37.5v-6.1h17.6v6.1l-8.8 5.4z" fill="#d7b6a7"/><path d="M19.2 24.7c0-11.2 5.4-17.4 13-17.4s13 6.2 13 17.4v4.7c0 9.2-5.8 15.3-13 15.3s-13-6.1-13-15.3z" fill="#5f2d14"/><path d="M23.7 23.8c0-7.5 3.4-11.5 8.5-11.5s8.5 4 8.5 11.5v5.8c0 7.1-3.7 11.5-8.5 11.5s-8.5-4.4-8.5-11.5z" fill="#d7b6a7"/><path d="M22.4 21.3c1.2-7.7 4.6-11.1 9.8-11.1 5.3 0 8.5 3.3 9.5 9.5-3.5-.3-6.9-2.5-9.4-5.3-2.1 3.2-5.5 5.7-9.9 6.9z" fill="#5f2d14"/><path d="M28.5 29.5h.2m6.6 0h.2" stroke="#5f2d14" stroke-width="1.6" stroke-linecap="round"/><path d="M29 34.2c1.8 1.4 4.2 1.4 6 0" fill="none" stroke="#ad6a3d" stroke-width="1.2" stroke-linecap="round"/></svg>';
+    const launcherRoot = createElement("div", "ml-assistant");
+    const brand = createElement("span", "ml-assistant__brand");
+    const monogramImage = createElement("img");
+    monogramImage.src = imageUrl("imagens/monograma-ml.webp");
+    monogramImage.alt = "";
+    monogramImage.width = 1202;
+    monogramImage.height = 751;
+    monogramImage.draggable = false;
+    monogramImage.decoding = "async";
+    brand.append(monogramImage);
 
-    const invite = createElement("aside", "assistant-invite");
-    invite.id = "assistant-chat-invite";
-    invite.setAttribute("aria-label", "Convite para conversar com a assistente virtual");
-    const inviteCopy = createElement("span", "", "Olá! Posso te ajudar por aqui? ✨");
-    const inviteDismiss = createElement("button", "assistant-invite-dismiss");
-    inviteDismiss.type = "button";
-    inviteDismiss.setAttribute("aria-label", "Dispensar convite do assistente");
-    inviteDismiss.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>';
-    invite.append(inviteCopy, inviteDismiss);
-    launcher.setAttribute("aria-describedby", invite.id);
+    const details = createElement("span", "ml-assistant__details");
+    details.setAttribute("aria-hidden", "true");
+    const divider = createElement("span", "ml-assistant__divider");
+    const text = createElement("span", "ml-assistant__text", "Posso ajudar?");
+    const icon = createElementNS("svg", "ml-assistant__icon");
+    icon.setAttribute("viewBox", "0 0 28 28");
+    icon.setAttribute("fill", "none");
+    icon.setAttribute("aria-hidden", "true");
+    icon.setAttribute("focusable", "false");
+    icon.innerHTML = '<path d="M4.1 19.8A11.3 11.3 0 1 1 8.1 23.8L2.8 25.2 4.1 19.8Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="14" r="1.15" fill="currentColor"/><circle cx="14" cy="14" r="1.15" fill="currentColor"/><circle cx="18" cy="14" r="1.15" fill="currentColor"/>';
+    details.append(divider, text, icon);
+    launcher.append(brand, details);
+    launcherRoot.append(launcher);
+    const assistantAnimation = createMLAssistantAnimation(launcherRoot);
+
+    const startAssistantAfterTransition = () => {
+        assistantAnimation?.start();
+    };
+
+    window.addEventListener("brand-transition-complete", startAssistantAfterTransition, { once: true });
+    const transitionState = document.documentElement.dataset.brandTransitionState;
+    if (!transitionState || transitionState === "idle" || transitionState === "complete") {
+        window.requestAnimationFrame(startAssistantAfterTransition);
+    }
 
     const panel = createElement("section", "assistant-chat-panel");
     panel.id = "assistant-chat-panel";
@@ -139,7 +342,12 @@
 
     const header = createElement("header", "assistant-chat-header");
     const identity = createElement("div", "assistant-chat-identity");
-    const identityMonogram = createElement("span", "assistant-chat-monogram", "ml");
+    const identityMonogram = createElement("span", "assistant-chat-monogram");
+    const identityImage = createElement("img", "assistant-chat-monogram-image");
+    identityImage.src = monogramImage.src;
+    identityImage.alt = "";
+    identityImage.draggable = false;
+    identityMonogram.append(identityImage);
     identityMonogram.setAttribute("aria-hidden", "true");
     const identityText = createElement("div", "assistant-chat-identity-text");
     const title = createElement("h2", "", "Mônica Lyra");
@@ -193,7 +401,7 @@
         "Não envie dados pessoais ou informações de saúde.");
 
     panel.append(header, thread, form, privacyNote);
-    document.body.append(launcher, invite, panel);
+    document.body.append(launcherRoot, panel);
 
     let activeTreatmentId = "";
     let activeBeautyService = "";
@@ -207,48 +415,6 @@
     let turnTimer = 0;
     let typingIndicator = null;
     let isThinking = false;
-    const inviteStorageKey = "monica-lyra-assistant-invite-dismissed";
-    let inviteTimer = 0;
-
-    const readInviteDismissal = () => {
-        try {
-            return window.sessionStorage.getItem(inviteStorageKey) === "true";
-        } catch (error) {
-            console.warn("Não foi possível lembrar a dispensa do convite nesta sessão.", error);
-            return false;
-        }
-    };
-
-    const hideInvite = () => {
-        window.clearTimeout(inviteTimer);
-        invite.classList.remove("is-visible");
-        invite.classList.add("is-dismissed");
-        invite.setAttribute("aria-hidden", "true");
-        launcher.removeAttribute("aria-describedby");
-        try {
-            window.sessionStorage.setItem(inviteStorageKey, "true");
-        } catch (error) {
-            console.warn("Não foi possível lembrar a dispensa do convite nesta sessão.", error);
-        }
-    };
-
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    const isEsthetique = document.body.dataset.serviceArea === "estetica";
-
-    if (readInviteDismissal()) {
-        invite.classList.add("is-dismissed");
-        invite.setAttribute("aria-hidden", "true");
-        launcher.removeAttribute("aria-describedby");
-    } else if (!isMobile || isEsthetique || isBeautyPage) {
-        invite.setAttribute("aria-hidden", "false");
-        const delay = isMobile ? 5000 : 850;
-        inviteTimer = window.setTimeout(() => invite.classList.add("is-visible"), delay);
-    } else {
-        invite.classList.add("is-dismissed");
-        invite.setAttribute("aria-hidden", "true");
-        launcher.removeAttribute("aria-describedby");
-    }
-
     const scrollToLatest = () => {
         thread.scrollTop = thread.scrollHeight;
     };
@@ -408,8 +574,8 @@
         input.placeholder = "Seu primeiro nome";
         input.setAttribute("aria-label", "Seu primeiro nome");
         const welcomeMessage = isBeautyPage
-            ? "Olá! Que bom ter você por aqui. ✨\n\nSou a assistente virtual da Mônica Lyra Beauté. Posso te ajudar a conhecer produções de maquiagem, cabelos e penteados para noivas, madrinhas, editoriais e ensaios, além de orientar sobre o pré-atendimento.\n\nAntes de começarmos, como posso te chamar?"
-            : "Olá! Que bom ter você por aqui. ✨\n\nSou a assistente virtual da Mônica Lyra e estou aqui para te ajudar a conhecer nossos tratamentos, esclarecer suas dúvidas e encontrar o que você procura.\n\nAntes de começarmos, como posso te chamar?";
+            ? "Olá! Que bom ter você por aqui.\n\nSou a assistente virtual da Mônica Lyra Beauté. Posso te ajudar a conhecer produções de maquiagem, cabelos e penteados para noivas, madrinhas, editoriais e ensaios, além de orientar sobre o pré-atendimento.\n\nAntes de começarmos, como posso te chamar?"
+            : "Olá! Que bom ter você por aqui.\n\nSou a assistente virtual da Mônica Lyra e estou aqui para te ajudar a conhecer nossos tratamentos, esclarecer suas dúvidas e encontrar o que você procura.\n\nAntes de começarmos, como posso te chamar?";
         const bubble = addMessage("assistant", welcomeMessage);
         addQuickReplies(bubble, [
             { label: "Prefiro seguir sem informar", action: "skip-name" }
@@ -1338,11 +1504,11 @@
     };
 
     const openChat = () => {
-        hideInvite();
         panel.classList.add("is-open");
         panel.setAttribute("aria-hidden", "false");
         panel.inert = false;
         launcher.setAttribute("aria-expanded", "true");
+        assistantAnimation?.setChatOpen(true);
         window.requestAnimationFrame(() => {
             const focusTarget = window.matchMedia("(max-width: 600px)").matches
                 ? closeButton
@@ -1356,13 +1522,13 @@
         panel.setAttribute("aria-hidden", "true");
         panel.inert = true;
         launcher.setAttribute("aria-expanded", "false");
+        assistantAnimation?.setChatOpen(false);
         if (returnFocus) {
             launcher.focus();
         }
     };
 
     launcher.addEventListener("click", openChat);
-    inviteDismiss.addEventListener("click", hideInvite);
     minimizeButton.addEventListener("click", () => closeChat());
     closeButton.addEventListener("click", () => closeChat());
     resetButton.addEventListener("click", () => handleAction("restart"));

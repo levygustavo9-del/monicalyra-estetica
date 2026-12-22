@@ -1133,21 +1133,6 @@
                 display: none;
             }
 
-            .assistant-launcher {
-                right: 16px;
-                bottom: max(16px, env(safe-area-inset-bottom));
-                width: 52px;
-                height: 52px;
-            }
-
-            .assistant-launcher svg {
-                width: 48px;
-                height: 48px;
-            }
-
-            .assistant-invite {
-                display: none;
-            }
         }
 
 @media (max-width: 768px) {
