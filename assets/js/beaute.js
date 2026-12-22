@@ -49,6 +49,12 @@
 
     window.beauteServicePrices = beauteServicePrices;
 
+    const locationRoute = document.querySelector("[data-location-route]");
+    if (locationRoute) {
+        const destination = encodeURIComponent(locationRoute.dataset.locationRoute);
+        locationRoute.href = `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
+    }
+
     const BEAUTE_PRICES = {
         makeup: 32500,
         hair: 32500,

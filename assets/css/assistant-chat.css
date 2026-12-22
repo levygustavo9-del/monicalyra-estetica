@@ -1,138 +1,152 @@
-.assistant-launcher {
+.ml-assistant {
+    --assistant-size: 56px;
+    --ml-progress: 1;
+    --ml-details: 1;
+    --ml-lift: 0px;
     position: fixed;
     z-index: 40;
-    right: 24px;
-    bottom: max(52px, env(safe-area-inset-bottom));
-    display: grid;
-    width: 64px;
-    height: 64px;
-    place-items: center;
-    padding: 0;
-    border: 1px solid rgba(188, 138, 98, .58);
-    border-radius: 50%;
-    background: var(--paper);
-    box-shadow: 0 8px 24px rgba(58, 41, 33, .16);
-    color: var(--white);
-    cursor: pointer;
-    transition: box-shadow .3s var(--ease-smooth), transform .3s var(--ease-smooth);
-}
-
-.assistant-launcher::before {
-    position: absolute;
-    z-index: -1;
-    inset: -4px;
-    border: 1px solid rgba(173, 106, 61, .28);
-    border-radius: inherit;
-    content: "";
-    animation: assistant-launcher-pulse 4.8s ease-out infinite;
-}
-
-.assistant-launcher::after {
-    position: absolute;
-    right: -1px;
-    bottom: -1px;
-    display: grid;
-    width: 21px;
-    height: 21px;
-    place-items: center;
-    border: 2px solid var(--paper);
-    border-radius: 50%;
-    background: var(--bronze);
-    color: var(--white);
-    content: "✦";
-    font-size: 11px;
-    line-height: 1;
-}
-
-.assistant-launcher:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 11px 28px rgba(58, 41, 33, .21);
-}
-
-.assistant-launcher svg {
-    width: 56px;
-    height: 56px;
-}
-
-.assistant-invite {
-    position: fixed;
-    z-index: 39;
-    right: 98px;
-    bottom: max(55px, calc(env(safe-area-inset-bottom) + 10px));
+    right: max(28px, env(safe-area-inset-right, 0px));
+    bottom: calc(28px + env(safe-area-inset-bottom, 0px));
     display: flex;
-    max-width: min(270px, calc(100vw - 120px));
+    width: max-content;
+    max-width: calc(100vw - 56px);
     align-items: center;
-    gap: 8px;
-    padding: 11px 10px 11px 14px;
-    border: 1px solid rgba(82, 60, 46, .11);
-    border-radius: 4px;
-    background: var(--white);
-    box-shadow: 0 8px 26px rgba(58, 41, 33, .12);
-    color: var(--ink);
-    font-size: 11px;
-    line-height: 1.5;
+    justify-content: flex-end;
+    pointer-events: none;
+}
+
+html[data-brand-transition-state="loading"] .ml-assistant,
+html[data-brand-transition-state="covered"] .ml-assistant,
+html[data-brand-transition-state="covering"] .ml-assistant,
+html[data-brand-transition-state="revealing"] .ml-assistant {
+    opacity: 0;
+}
+
+body.location-map-in-view .ml-assistant:not(:has(.ml-assistant__trigger[aria-expanded="true"])) {
     opacity: 0;
     pointer-events: none;
-    transform: translateY(6px);
-    transition: opacity .3s ease, transform .35s var(--ease-smooth), visibility 0s linear .35s;
     visibility: hidden;
 }
 
-.assistant-invite::after {
+.ml-assistant__trigger {
+    --s: var(--assistant-size);
+    position: relative;
+    display: block;
+    width: calc(var(--s) * (1 + 3.681818 * var(--ml-progress)));
+    height: var(--s);
+    min-width: var(--s);
+    min-height: var(--s);
+    max-width: 100%;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #fffaf3;
+    color: var(--ink);
+    box-shadow: 0 4px 14px rgba(35, 17, 8, .14), 0 1px 4px rgba(35, 17, 8, .06);
+    font-family: var(--sans);
+    appearance: none;
+    cursor: pointer;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transform: translateY(var(--ml-lift));
+    transform-origin: right center;
+    transition: box-shadow 300ms var(--ease-smooth), transform 360ms var(--ease-smooth);
+}
+
+.ml-assistant__brand {
     position: absolute;
     top: 50%;
-    right: -5px;
-    width: 9px;
-    height: 9px;
-    border-top: 1px solid rgba(82, 60, 46, .11);
-    border-right: 1px solid rgba(82, 60, 46, .11);
-    background: var(--white);
-    content: "";
-    transform: translateY(-50%) rotate(45deg);
-}
-
-.assistant-invite.is-visible {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0);
-    transition: opacity .3s ease, transform .35s var(--ease-smooth);
-    visibility: visible;
-}
-
-.assistant-invite.is-dismissed {
-    display: none;
-}
-
-body.location-map-in-view .assistant-invite,
-body.location-map-in-view .assistant-launcher:not([aria-expanded="true"]) {
-    opacity: 0;
+    left: calc(var(--s) * (.5 + .219697 * var(--ml-progress)));
+    width: calc(var(--s) * (.659091 + .143939 * var(--ml-progress)));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
     pointer-events: none;
-    visibility: hidden;
+    z-index: 2;
 }
 
-.assistant-invite-dismiss {
-    display: grid;
-    width: 26px;
-    height: 26px;
-    flex: 0 0 auto;
-    place-items: center;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--ink-soft);
-    cursor: pointer;
-    transition: background .25s ease, color .25s ease;
+.ml-assistant__brand img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
 }
 
-.assistant-invite-dismiss:hover {
-    background: rgba(238, 231, 222, .55);
-    color: var(--bronze);
+.ml-assistant__details {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(var(--s) * 4.681818);
+    height: 100%;
+    display: block;
+    opacity: var(--ml-details);
+    transform: translateX(calc(var(--s) * -.26515 * (1 - var(--ml-progress))));
+    white-space: nowrap;
+    pointer-events: none;
 }
 
-.assistant-invite-dismiss svg {
-    width: 14px;
-    height: 14px;
+.ml-assistant__divider {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--s) * 1.340909);
+    width: 1px;
+    height: calc(var(--s) * .409091);
+    background: #d9c4ae;
+    transform: translateY(-50%);
+    border-radius: 999px;
+}
+
+.ml-assistant__text {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--s) * 1.590909);
+    display: block;
+    font-family: var(--sans);
+    font-size: calc(var(--s) * .30303);
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--ink);
+    transform: translateY(-50%);
+    letter-spacing: -.015em;
+}
+
+.ml-assistant__icon {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--s) * 4.151515);
+    display: block;
+    width: calc(var(--s) * .39);
+    height: calc(var(--s) * .39);
+    color: var(--ink);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.ml-assistant__trigger:focus-visible {
+    outline: 2px solid var(--bronze);
+    outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .ml-assistant__trigger:hover {
+        box-shadow: 0 7px 20px rgba(35, 17, 8, .17), 0 2px 5px rgba(35, 17, 8, .07);
+    }
 }
 
 .assistant-chat-panel {
@@ -192,10 +206,18 @@ body.location-map-in-view .assistant-launcher:not([aria-expanded="true"]) {
     place-items: center;
     border: 1px solid rgba(215, 182, 167, .65);
     border-radius: 50%;
-    color: #e5c4a4;
-    font-family: var(--serif);
-    font-size: 25px;
-    line-height: 1;
+    background: #f9f5ee;
+}
+
+.assistant-chat-monogram-image {
+    display: block;
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+    object-position: center;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
 }
 
 .assistant-chat-identity-text {
@@ -569,8 +591,7 @@ body.location-map-in-view .assistant-launcher:not([aria-expanded="true"]) {
 }
 
 .assistant-chat-panel :focus-visible,
-.assistant-launcher:focus-visible,
-.assistant-invite-dismiss:focus-visible,
+.ml-assistant__trigger:focus-visible,
 .assistant-quick-reply:focus-visible,
 .assistant-chat-form :focus-visible,
 .assistant-chat-panel a:focus-visible {
@@ -629,39 +650,25 @@ body.location-map-in-view .assistant-launcher:not([aria-expanded="true"]) {
     }
 }
 
-@keyframes assistant-launcher-pulse {
-    0%, 100% {
-        opacity: .5;
-        transform: scale(1);
+@media (max-width: 1024px) {
+    .ml-assistant {
+        --assistant-size: 50px;
+        right: max(22px, env(safe-area-inset-right, 0px));
+        bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+        max-width: calc(100vw - 44px);
     }
+}
 
-    65% {
-        opacity: 0;
-        transform: scale(1.13);
+@media (max-width: 768px) {
+    .ml-assistant {
+        --assistant-size: 48px;
+        right: max(16px, env(safe-area-inset-right, 0px));
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        max-width: calc(100vw - 32px);
     }
 }
 
 @media (max-width: 600px) {
-    .assistant-launcher {
-        right: max(16px, env(safe-area-inset-right));
-        bottom: max(40px, calc(env(safe-area-inset-bottom) + 24px));
-        width: 60px;
-        height: 60px;
-    }
-
-    .assistant-launcher svg {
-        width: 52px;
-        height: 52px;
-    }
-
-    .assistant-invite {
-        right: max(84px, calc(env(safe-area-inset-right) + 68px));
-        bottom: max(49px, calc(env(safe-area-inset-bottom) + 33px));
-        max-width: min(250px, calc(100vw - 108px));
-        padding: 9px 8px 9px 11px;
-        font-size: 10px;
-    }
-
     .assistant-chat-panel {
         left: max(8px, env(safe-area-inset-left));
         right: max(8px, env(safe-area-inset-right));
@@ -692,6 +699,13 @@ body.location-map-in-view .assistant-launcher:not([aria-expanded="true"]) {
 }
 
 @media (max-width: 360px) {
+    .ml-assistant {
+        --assistant-size: 44px;
+        right: max(14px, env(safe-area-inset-right, 0px));
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        max-width: calc(100vw - 28px);
+    }
+
     .assistant-chat-header-actions {
         gap: 0;
     }
@@ -714,9 +728,6 @@ body.location-map-in-view .assistant-launcher:not([aria-expanded="true"]) {
 
 @media (prefers-reduced-motion: reduce) {
     .assistant-chat-panel,
-    .assistant-invite,
-    .assistant-launcher,
-    .assistant-launcher::before,
     .assistant-chat-icon-button,
     .assistant-quick-reply,
     .assistant-intake-link,
